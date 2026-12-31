@@ -183,6 +183,7 @@ dl.spec dd{margin:0}
 .drawer h3{font-family:var(--f-serif);font-size:14px;letter-spacing:.2em;color:var(--muted);margin:24px 0 8px;font-weight:400;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .drawer h3 small{letter-spacing:0;font-size:12px}
 .drawer p{margin:0;max-width:62ch}
+.scene.line{font-weight:700;font-size:20px}
 .scene{border-left:2px solid var(--fg);padding:4px 0 4px 14px;font-family:var(--f-serif);font-size:18px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
 .tags button{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px}
@@ -526,38 +527,39 @@ const P = [ // poster palettes [a,b,ink]
 ];
 const T = [
   {t:"순풍산부인과",o:"Soonpoong Clinic",y:1998,ye:2000,k:"drama",r:"KR",by:"SBS",cast:"오지명, 선우용여, 박영규, 김성은, 송혜교",col:["h1"],p:4,img:"soonpoong-clinic",d:"산부인과 원장 오지명 가족과 이웃들의 일상을 그린 시트콤. 김병욱 PD의 대표작으로 저녁 시간대 시트콤 붐을 이끌었습니다.",s:"미달이네 식구가 모인 저녁 식탁.",ord:0},
-  {t:"8월의 크리스마스",o:"Christmas in August",y:1998,k:"movie",r:"KR",by:"감독 허진호",cast:"한석규, 심은하",col:["h1"],p:5,img:"christmas-in-august",d:"시한부 판정을 받고 작은 사진관을 지키는 정원과, 사진을 맡기러 오는 주차단속원 다림. 담담하게 흘러가는 마지막 여름의 사랑 이야기입니다.",s:"사진관 유리창 너머로 보이는 다림.",ord:1},
+  {t:"8월의 크리스마스",o:"Christmas in August",y:1998,k:"movie",r:"KR",by:"감독 허진호",cast:"한석규, 심은하",col:["h1"],p:5,img:"christmas-in-august",d:"시한부 판정을 받고 작은 사진관을 지키는 정원과, 사진을 맡기러 오는 주차단속원 다림. 담담하게 흘러가는 마지막 여름의 사랑 이야기입니다.",s:"사진관 유리창 너머로 보이는 다림.",ord:1,ln:"사랑을 간직한 채 떠날 수 있게 해 준 당신께 고맙다는 말을 남깁니다."},
   {t:"토마토",o:"Tomato",y:1999,k:"drama",r:"KR",by:"SBS",eps:16,cast:"김희선, 김석훈",col:["h1"],p:7,img:"tomato",d:"구두 디자이너를 꿈꾸는 밝은 여주인공 한이와 재벌 2세 세준의 로맨스. 김희선의 헤어핀이 전국적으로 유행했습니다.",s:"머리에 줄줄이 꽂은 '김희선 핀'.",ord:0},
   {t:"쉬리",o:"Shiri",y:1999,k:"movie",r:"KR",by:"감독 강제규",cast:"한석규, 김윤진, 최민식, 송강호",col:["h1"],p:6,img:"shiri",d:"서울에 잠입한 북한 특수공작원과 이를 쫓는 정보요원들의 이야기. '한국형 블록버스터'의 시작을 알린 작품입니다.",s:"수족관 앞의 키싱 구라미.",ord:1},
-  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["h1"],p:11,img:"autumn-in-my-heart",d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\"",ord:0},
+  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["h1"],p:11,img:"autumn-in-my-heart",d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\"",ord:0,ln:"얼마면 돼? 얼마면 되겠냐?"},
   {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["h1"],p:6,img:"jsa",d:"판문점에서 일어난 총격 사건의 진실을 쫓으며 드러나는 남북 병사들의 우정. 박상연의 소설 'DMZ'가 원작입니다.",s:"초코파이를 나눠 먹던 초소의 밤.",ord:1},
   {t:"호텔리어",o:"Hotelier",y:2001,k:"drama",r:"KR",by:"MBC",eps:16,cast:"배용준, 송윤아, 김승우, 송혜교",col:["h1"],p:5,img:"hotelier",d:"서울의 한 특급 호텔을 배경으로 호텔리어들과 호텔 인수를 노리는 기업 사냥꾼의 사랑과 일을 그렸습니다.",s:"호텔 로비의 회전문.",ord:0},
-  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["h1"],p:1,img:"my-sassy-girl",d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\"",ord:1},
+  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["h1"],p:1,img:"my-sassy-girl",d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\"",ord:1,ln:"너, 죽을래?"},
   {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["h2"],p:0,img:"winter-sonata",d:"첫사랑 준상을 사고로 잃은 유진 앞에 그와 똑같이 생긴 남자가 나타납니다. 일본에서 '욘사마' 열풍을 일으키며 한류의 상징이 되었습니다.",s:"남이섬 메타세쿼이아 길, 그리고 목도리.",ord:0},
   {t:"집으로...",o:"The Way Home",y:2002,k:"movie",r:"KR",by:"감독 이정향",cast:"김을분, 유승호",col:["h2"],p:5,img:"the-way-home",d:"도시에서 자란 일곱 살 상우가 말 못 하는 시골 외할머니 집에 맡겨지며 조금씩 마음을 여는 이야기입니다.",s:"외할머니가 정성껏 삶아 준 닭백숙.",ord:1},
-  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["h2"],p:4,img:"jewel-in-the-palace",d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\"",ord:0},
-  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["h2"],p:9,img:"memories-of-murder",d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선.",ord:1},
-  {t:"파리의 연인",o:"Lovers in Paris",y:2004,k:"drama",r:"KR",by:"SBS",eps:20,cast:"박신양, 김정은, 이동건",p:7,img:"lovers-in-paris",d:"파리에서 가사도우미로 일하던 유학생 강태영과 재벌 2세 한기주의 신데렐라 로맨스입니다.",s:"\"애기야, 가자.\"",ord:0,col:["h2"]},
-  {t:"내 머리 속의 지우개",o:"A Moment to Remember",y:2004,k:"movie",r:"KR",by:"감독 이재한",cast:"정우성, 손예진",p:0,img:"a-moment-to-remember",d:"젊은 나이에 알츠하이머를 앓게 된 수진과 그녀를 지키는 철수. 일본 드라마 '퓨어 소울'이 원작입니다.",s:"편의점 콜라 한 캔의 첫 만남.",ord:1,col:["h2"]},
+  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["h2"],p:4,img:"jewel-in-the-palace",d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\"",ord:0,ln:"홍시 맛이 나서 홍시라 생각한 것이온데…"},
+  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["h2"],p:9,img:"memories-of-murder",d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선.",ord:1,ln:"밥은 먹고 다니냐?"},
+  {t:"파리의 연인",o:"Lovers in Paris",y:2004,k:"drama",r:"KR",by:"SBS",eps:20,cast:"박신양, 김정은, 이동건",p:7,img:"lovers-in-paris",d:"파리에서 가사도우미로 일하던 유학생 강태영과 재벌 2세 한기주의 신데렐라 로맨스입니다.",s:"파리에서 시작된 두 사람의 만남.",ord:0,col:["h2"],ln:"애기야, 가자."},
+  {t:"내 머리 속의 지우개",o:"A Moment to Remember",y:2004,k:"movie",r:"KR",by:"감독 이재한",cast:"정우성, 손예진",p:0,img:"a-moment-to-remember",d:"젊은 나이에 알츠하이머를 앓게 된 수진과 그녀를 지키는 철수. 일본 드라마 '퓨어 소울'이 원작입니다.",s:"편의점 콜라 한 캔의 첫 만남.",ord:1,col:["h2"],ln:"내 머릿속에 지우개가 있대."},
   {t:"내 이름은 김삼순",o:"My Lovely Sam-soon",y:2005,k:"drama",r:"KR",by:"MBC",eps:16,cast:"김선아, 현빈",p:4,img:"my-lovely-sam-soon",d:"서른 살 파티시에 김삼순과 레스토랑 사장 현진헌의 계약 연애. 솔직하고 당당한 여주인공으로 로맨틱 코미디의 공식을 바꿨습니다.",s:"남산 계단의 마지막 장면.",ord:0,col:["h2"]},
-  {t:"웰컴 투 동막골",o:"Welcome to Dongmakgol",y:2005,k:"movie",r:"KR",by:"감독 박광현",cast:"신하균, 정재영, 강혜정",p:3,img:"welcome-to-dongmakgol",d:"한국전쟁 중 길을 잃은 국군과 인민군, 연합군 병사가 외딴 산골 마을 동막골에서 만나며 벌어지는 이야기. 장진의 연극이 원작입니다.",s:"팝콘처럼 쏟아지는 옥수수.",ord:1,col:["h2"]},
+  {t:"웰컴 투 동막골",o:"Welcome to Dongmakgol",y:2005,k:"movie",r:"KR",by:"감독 박광현",cast:"신하균, 정재영, 강혜정",p:3,img:"welcome-to-dongmakgol",d:"한국전쟁 중 길을 잃은 국군과 인민군, 연합군 병사가 외딴 산골 마을 동막골에서 만나며 벌어지는 이야기. 장진의 연극이 원작입니다.",s:"팝콘처럼 쏟아지는 옥수수.",ord:1,col:["h2"],ln:"뭘 많이 멕여야지 뭐."},
   {t:"궁",o:"Princess Hours",y:2006,k:"drama",r:"KR",by:"MBC",eps:24,cast:"윤은혜, 주지훈, 김정훈, 송지효",col:["h3"],p:2,img:"princess-hours",d:"21세기 대한민국이 입헌군주국이라면? 평범한 여고생 채경이 황태자 신과 정략결혼을 하며 궁에 들어갑니다. 박소희 작가의 만화가 원작입니다.",s:"교복 위에 걸친 황실 예복.",ord:0},
   {t:"미녀는 괴로워",o:"200 Pounds Beauty",y:2006,k:"movie",r:"KR",by:"감독 김용화",cast:"김아중, 주진모",p:1,img:"200-pounds-beauty",d:"노래 실력은 최고지만 무대 뒤에서 대신 노래하던 한나가 전신 성형 뒤 '제니'로 다시 태어나는 이야기. 일본 만화가 원작입니다.",s:"무대 위에서 부르는 '마리아'.",ord:1,col:["h3"]},
-  {t:"커피프린스 1호점",o:"The 1st Shop of Coffee Prince",y:2007,k:"drama",r:"KR",by:"MBC",eps:17,cast:"윤은혜, 공유",p:3,img:"coffee-prince",d:"생계를 위해 남장을 하고 커피숍에 취직한 고은찬과 사장 최한결. 이선미 작가의 소설이 원작입니다.",s:"홍대 앞 하얀 2층 카페.",ord:0,col:["h3"]},
+  {t:"커피프린스 1호점",o:"The 1st Shop of Coffee Prince",y:2007,k:"drama",r:"KR",by:"MBC",eps:17,cast:"윤은혜, 공유",p:3,img:"coffee-prince",d:"생계를 위해 남장을 하고 커피숍에 취직한 고은찬과 사장 최한결. 이선미 작가의 소설이 원작입니다.",s:"홍대 앞 하얀 2층 카페.",ord:0,col:["h3"],ln:"네가 남자건 외계인이건 이제 상관 안 해."},
   {t:"식객",o:"Le Grand Chef",y:2007,k:"movie",r:"KR",by:"감독 전윤수",cast:"김강우, 임원희, 이하나",p:9,img:"le-grand-chef",d:"조선 마지막 대령숙수의 칼을 두고 열린 요리 대회에서 맞붙는 두 요리사의 이야기. 허영만 작가의 만화가 원작입니다.",s:"한 그릇에 담긴 정성.",ord:1,col:["h3"]},
-  {t:"베토벤 바이러스",o:"Beethoven Virus",y:2008,k:"drama",r:"KR",by:"MBC",eps:18,cast:"김명민, 이지아, 장근석",p:10,img:"beethoven-virus",d:"괴팍한 천재 지휘자 강마에와 저마다 사연을 가진 아마추어 단원들이 오케스트라를 만들어 가는 이야기입니다.",s:"\"똥, 덩, 어, 리!\"",ord:0,col:["h3"]},
+  {t:"베토벤 바이러스",o:"Beethoven Virus",y:2008,k:"drama",r:"KR",by:"MBC",eps:18,cast:"김명민, 이지아, 장근석",p:10,img:"beethoven-virus",d:"괴팍한 천재 지휘자 강마에와 저마다 사연을 가진 아마추어 단원들이 오케스트라를 만들어 가는 이야기입니다.",s:"지휘봉을 든 강마에의 첫 리허설.",ord:0,col:["h3"],ln:"똥, 덩, 어, 리!"},
   {t:"과속스캔들",o:"Scandal Makers",y:2008,k:"movie",r:"KR",by:"감독 강형철",cast:"차태현, 박보영, 왕석현",p:11,img:"scandal-makers",d:"잘나가는 라디오 DJ 남현수 앞에 자기가 딸이라는 정남과 손자 기동이 나타나며 벌어지는 코미디입니다.",s:"라디오 부스 앞에 나타난 정남과 기동.",ord:1,col:["h3"]},
   {t:"꽃보다 남자",o:"Boys Over Flowers",y:2009,k:"drama",r:"KR",by:"KBS2",eps:25,cast:"구혜선, 이민호, 김현중, 김범, 김준",col:["h3"],p:7,img:"boys-over-flowers",d:"세탁소 집 딸 금잔디가 상위 1% 학생들이 다니는 신화고에 들어가 재벌가 아들 넷의 모임 F4와 부딪히며 벌어지는 이야기. 카미오 요코의 일본 만화가 원작이며, 대만·일본·중국에서도 드라마로 만들어졌습니다.",s:"F4가 처음 등장하는 학교 복도.",ord:0,versions:[{"c":"대만","t":"유성화원","o":"Meteor Garden","y":2001,"by":"CTS","cast":"서희원, 언승욱, 주유민, 오건호, 주효천","img":"meteor-garden-2001","d":"원작 만화를 처음 드라마로 만든 대만판. 아시아에 F4 열풍을 일으켰고, 주연 네 명은 실제 그룹 F4로 데뷔했습니다."},{"c":"일본","t":"꽃보다 남자","o":"Hana Yori Dango","y":2005,"by":"TBS","eps":9,"cast":"이노우에 마오, 마츠모토 준, 오구리 슌, 마츠다 쇼타, 아베 츠요시","img":"hana-yori-dango","d":"원작의 나라 일본에서 만든 드라마판. 2007년 시즌 2와 2008년 극장판까지 이어졌습니다."},{"c":"중국","t":"유성화원","o":"Meteor Garden","y":2018,"by":"후난위성TV","cast":"선웨, 왕허디, 관훙, 우시쩌, 량징캉","img":"meteor-garden-2018","d":"대만판의 제목을 이어받아 새롭게 만든 중국판. 원작의 이야기를 2010년대 대학가로 옮겨 왔습니다."}]},
   {t:"국가대표",o:"Take Off",y:2009,k:"movie",r:"KR",by:"감독 김용화",cast:"하정우, 성동일, 김지석, 김동욱",p:0,img:"take-off",d:"급하게 꾸려진 한국 스키점프 국가대표팀. 저마다 사연 많은 선수들이 하늘을 나는 꿈에 도전합니다.",s:"'Butterfly'가 흐르는 점프 장면.",ord:1,col:["h3"]},
-  {t:"시크릿 가든",o:"Secret Garden",y:2010,k:"drama",r:"KR",by:"SBS",eps:20,cast:"현빈, 하지원, 윤상현, 김사랑",p:8,img:"secret-garden",d:"까칠한 백화점 사장 김주원과 스턴트우먼 길라임의 몸이 바뀌며 시작되는 판타지 로맨스입니다.",s:"\"이게 최선입니까? 확실해요?\"",ord:0,col:["h4"]},
-  {t:"아저씨",o:"The Man from Nowhere",y:2010,k:"movie",r:"KR",by:"감독 이정범",cast:"원빈, 김새론",p:10,img:"the-man-from-nowhere",d:"세상과 담을 쌓고 살던 전당포 주인 태식이 유일하게 마음을 연 옆집 소녀 소미를 구하기 위해 나섭니다.",s:"거울 앞에서 머리를 미는 장면.",ord:1,col:["h4"]},
+  {t:"시크릿 가든",o:"Secret Garden",y:2010,k:"drama",r:"KR",by:"SBS",eps:20,cast:"현빈, 하지원, 윤상현, 김사랑",p:8,img:"secret-garden",d:"까칠한 백화점 사장 김주원과 스턴트우먼 길라임의 몸이 바뀌며 시작되는 판타지 로맨스입니다.",s:"몸이 바뀐 김주원과 길라임.",ord:0,col:["h4"],ln:"이게 최선입니까? 확실해요?"},
+  {t:"아저씨",o:"The Man from Nowhere",y:2010,k:"movie",r:"KR",by:"감독 이정범",cast:"원빈, 김새론",p:10,img:"the-man-from-nowhere",d:"세상과 담을 쌓고 살던 전당포 주인 태식이 유일하게 마음을 연 옆집 소녀 소미를 구하기 위해 나섭니다.",s:"거울 앞에서 머리를 미는 장면.",ord:1,col:["h4"],ln:"금니 빼고 모조리 씹어 먹어 줄게."},
   {t:"최고의 사랑",o:"The Greatest Love",y:2011,k:"drama",r:"KR",by:"MBC",eps:16,cast:"차승원, 공효진, 윤계상, 유인나",p:4,img:"the-greatest-love",d:"한물간 걸그룹 출신 구애정과 최고의 톱스타 독고진의 티격태격 로맨스. 홍정은·홍미란 작가의 작품입니다.",s:"독고진의 \"띵똥!\"",ord:0,col:["h4"]},
   {t:"써니",o:"Sunny",y:2011,k:"movie",r:"KR",by:"감독 강형철",cast:"유호정, 심은경, 강소라, 진희경",p:1,img:"sunny",d:"학창 시절 칠공주 '써니'의 친구들이 25년 만에 다시 모이는 이야기. 1980년대와 현재를 오갑니다.",s:"'Sunny'에 맞춰 추는 춤.",ord:1,col:["h4"]},
   {t:"응답하라 1997",o:"Reply 1997",y:2012,k:"drama",r:"KR",by:"tvN",eps:16,cast:"정은지, 서인국",p:0,img:"reply-1997",d:"1990년대 후반 부산, H.O.T.와 젝스키스 팬덤 속에서 자란 고등학생들의 첫사랑과 우정을 그렸습니다.",s:"'토니오빠'를 외치던 시원이.",ord:0,col:["h4"]},
   {t:"건축학개론",o:"Architecture 101",y:2012,k:"movie",r:"KR",by:"감독 이용주",cast:"엄태웅, 한가인, 이제훈, 수지",p:5,img:"architecture-101",d:"건축가 승민 앞에 15년 만에 나타난 첫사랑 서연. 대학 시절 '건축학개론' 수업에서 시작된 기억이 다시 펼쳐집니다.",s:"이어폰 한쪽으로 나눠 듣던 '기억의 습작'.",ord:1,col:["h4"]},
-  {t:"상속자들",o:"The Heirs",y:2013,k:"drama",r:"KR",by:"SBS",eps:20,cast:"이민호, 박신혜, 김우빈",p:2,img:"the-heirs",d:"상위 1% 고등학생들의 세계에 들어간 가난한 소녀 차은상과 재벌 상속자 김탄의 이야기. 김은숙 작가의 작품입니다.",s:"\"나 너 좋아하냐?\"",ord:0,col:["h4"]},
+  {t:"상속자들",o:"The Heirs",y:2013,k:"drama",r:"KR",by:"SBS",eps:20,cast:"이민호, 박신혜, 김우빈",p:2,img:"the-heirs",d:"상위 1% 고등학생들의 세계에 들어간 가난한 소녀 차은상과 재벌 상속자 김탄의 이야기. 김은숙 작가의 작품입니다.",s:"상위 1% 학교에 들어선 차은상.",ord:0,col:["h4"],ln:"나 너 좋아하냐?"},
   {t:"7번방의 선물",o:"Miracle in Cell No.7",y:2013,k:"movie",r:"KR",by:"감독 이환경",cast:"류승룡, 갈소원, 박신혜",p:11,img:"miracle-in-cell-no-7",d:"억울한 누명으로 교도소 7번방에 들어간 딸바보 용구와, 딸 예승이를 몰래 데려오려는 감방 동료들의 이야기입니다.",s:"세일러문 가방을 멘 예승이.",ord:1,col:["h4"]}
 ];
+
 
 T.forEach((x,i)=>x.id="t"+i);
 
@@ -968,7 +970,7 @@ function openItem(id,keep){
   const mine=(myReviews()[x.id]||[]).slice().reverse().map(r=>({...r,mine:true}));
   const all=[...mine];
   const avg=all.length?all.reduce((a,r)=>a+r.r,0)/all.length:0;
-  const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",eps:null,...o}))];
+  const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",ln:null,eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
   dr.innerHTML=`
     <div class="win-title"><span class="wt-ic" aria-hidden="true"></span><span class="wt-t">${esc(v.t)}.txt - 작품 정보</span><span class="wt-btns"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
@@ -987,6 +989,7 @@ function openItem(id,keep){
     </dl>
     <h3>${S.ver?`${v.c}판 소개`:"줄거리"}</h3><p>${esc(v.d)}</p>
     ${v.s?`<h3>그때 그 장면</h3><p class="scene">${esc(v.s)}</p>`:""}
+    ${v.ln?`<h3>이 대사 안 해 본 사람 있나?</h3><p class="scene line">“${esc(v.ln)}”</p>`:""}
     <div class="tags">${x.col.filter(c=>/^h[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
     <h3 id="rvHead">관객 후기</h3>
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag me">내 후기</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
