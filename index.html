@@ -111,6 +111,10 @@ section.catalog{padding-block:28px 60px}
 .poster .pt .fmt{border:1px solid currentColor;border-radius:2px;padding:1px 4px}
 .poster .ttl{font-family:var(--f-kr);font-size:clamp(22px,2.3vw,30px);line-height:1.08;letter-spacing:-.02em;position:relative;text-wrap:balance;word-break:keep-all}
 .poster .orig{font-family:var(--f-display);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:8px}
+.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.poster.has-img::before{display:none}
+.poster.has-img > :not(.pimg):not(.wish){visibility:hidden}
+.poster .wish{z-index:1;color:#ff4f8f;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .poster .yr{position:absolute;right:-6px;bottom:-14px;font-family:var(--f-display);font-weight:900;font-size:76px;letter-spacing:-.06em;opacity:.16;line-height:1}
 .poster .wish{position:absolute;top:36px;right:10px;font-size:15px}
 .card .cap{display:flex;justify-content:space-between;gap:8px;font-size:13px}
@@ -219,7 +223,7 @@ dl.spec dd{margin:0}
       <div>
         <p class="label">Featured · 1997 — 2008</p>
         <h1>It's <em id="hYear">2003</em> and you're watching TV.</h1>
-        <p class="sub">밤 10시 미니시리즈, 토요일 비디오 대여점, 케이블에서 돌려 보던 미드까지. 세기말과 2000년대를 채운 드라마와 영화 40편을 테이프처럼 되감아 봅니다.</p>
+        <p class="sub">밤 10시 미니시리즈, 토요일 비디오 대여점, 케이블에서 돌려 보던 미드까지. 세기말과 2000년대를 채운 드라마와 영화 48편을 테이프처럼 되감아 봅니다.</p>
         <div class="tape" id="tape">
           <div class="hint"><span class="label">Drag to run the tape</span><span class="label osd" id="tapeNote">◀◀ / ▶▶</span></div>
           <div class="reel" id="reel" role="slider" tabindex="0" aria-label="연도 선택" aria-valuemin="1997" aria-valuemax="2008" aria-valuenow="2003">
@@ -292,6 +296,7 @@ dl.spec dd{margin:0}
 
 <script>
 const COLS = {
+  yearly:{n:"그해의 드라마 1998–2003", d:"해마다 안방극장을 휩쓴 화제작"},
   hallyu:{n:"It's 2002 and you're watching 한류", d:"아시아를 흔든 원조 한류 드라마"},
   romcom:{n:"로코의 시대", d:"계약 연애, 남장, 정략결혼"},
   tears:{n:"휴지 한 통 준비", d:"눈물 없이는 못 보던 멜로"},
@@ -310,13 +315,13 @@ const P = [ // poster palettes [a,b,ink]
 ];
 const T = [
   // 한국 드라마
-  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["hallyu","tears"],p:11,
+  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["yearly","hallyu","tears"],p:11,img:"autumn-in-my-heart",
    d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\""},
-  {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["hallyu","tears"],p:0,
+  {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["yearly","hallyu","tears"],p:0,img:"winter-sonata",
    d:"첫사랑 준상을 사고로 잃은 유진 앞에 그와 똑같이 생긴 남자가 나타납니다. 일본에서 '욘사마' 열풍을 일으키며 한류의 상징이 되었습니다.",s:"남이섬 메타세쿼이아 길, 그리고 목도리."},
   {t:"천국의 계단",o:"Stairway to Heaven",y:2003,k:"drama",r:"KR",by:"SBS",eps:20,cast:"권상우, 최지우",col:["hallyu","tears"],p:2,
    d:"어린 시절부터 서로만 바라본 송주와 정서가 계모와 의붓 남매의 방해 속에서 다시 만나는 비극적 멜로입니다.",s:"놀이공원 회전목마 앞의 재회."},
-  {t:"올인",o:"All In",y:2003,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 송혜교",col:["hallyu"],p:9,
+  {t:"올인",o:"All In",y:2003,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 송혜교",col:["yearly","hallyu"],p:9,img:"all-in",
    d:"프로 갬블러 차민수의 삶에서 모티브를 얻은 김인하의 파란만장한 일대기. 제주도 섭지코지 세트장이 관광 명소가 되었습니다.",s:"섭지코지 언덕 위의 성당 세트."},
   {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["hallyu"],p:4,
    d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\""},
@@ -334,6 +339,22 @@ const T = [
    d:"21세기 대한민국이 입헌군주국이라면? 평범한 여고생 채경이 황태자 신과 정략결혼을 합니다. 박소희 작가의 만화가 원작입니다.",s:"교복 위에 걸친 황실 예복."},
   {t:"커피프린스 1호점",o:"The 1st Shop of Coffee Prince",y:2007,k:"drama",r:"KR",by:"MBC",eps:17,cast:"윤은혜, 공유",col:["romcom"],p:3,
    d:"생계를 위해 남장을 하고 커피숍에 취직한 고은찬과 사장 최한결. 이선미 작가의 소설이 원작입니다.",s:"홍대 앞 하얀 2층 카페."},
+  {t:"순풍산부인과",o:"Soonpoong Clinic",y:1998,ye:2000,k:"drama",r:"KR",by:"SBS",cast:"오지명, 선우용여, 박영규, 김성은, 송혜교",col:["yearly"],p:4,img:"soonpoong-clinic",
+   d:"산부인과 원장 오지명 가족과 이웃들의 일상을 그린 시트콤. 김병욱 PD의 대표작으로 저녁 시간대 시트콤 붐을 이끌었습니다.",s:"미달이네 식구가 모인 저녁 식탁."},
+  {t:"보고 또 보고",o:"See and See Again",y:1998,ye:1999,k:"drama",r:"KR",by:"MBC",cast:"김지수, 정보석, 윤해영, 허준호",col:["yearly"],p:11,img:"see-and-see-again",
+   d:"자매가 각각 형제와 결혼하는 '겹사돈'으로 얽힌 두 집안의 이야기. 임성한 작가의 일일드라마로 온 가족이 함께 보던 작품입니다.",s:"저녁마다 온 가족이 모이던 일일극."},
+  {t:"토마토",o:"Tomato",y:1999,k:"drama",r:"KR",by:"SBS",eps:16,cast:"김희선, 김석훈",col:["yearly","romcom"],p:7,img:"tomato",
+   d:"구두 디자이너를 꿈꾸는 밝은 여주인공 한이와 재벌 2세 세준의 로맨스. 김희선의 헤어핀이 전국적으로 유행했습니다.",s:"머리에 줄줄이 꽂은 '김희선 핀'."},
+  {t:"청춘의 덫",o:"Trap of Youth",y:1999,k:"drama",r:"KR",by:"SBS",eps:24,cast:"심은하, 이종원, 유호정, 전광렬",col:["yearly","tears"],p:10,img:"trap-of-youth",
+   d:"출세를 위해 자신과 딸을 버린 연인에게 복수를 결심하는 윤희의 이야기. 김수현 작가가 1978년작을 새로 쓴 작품입니다.",s:"\"당신, 부숴 버릴 거야.\""},
+  {t:"이브의 모든 것",o:"All About Eve",y:2000,k:"drama",r:"KR",by:"MBC",eps:20,cast:"채림, 김소연, 장동건, 한재석",col:["yearly"],p:6,img:"all-about-eve",
+   d:"방송국 아나운서 자리를 두고 맞붙는 선미와 영미의 경쟁과 사랑. 야망에 찬 영미 캐릭터가 큰 화제가 되었습니다.",s:"뉴스 스튜디오 앞의 두 라이벌."},
+  {t:"호텔리어",o:"Hotelier",y:2001,k:"drama",r:"KR",by:"MBC",eps:16,cast:"배용준, 송윤아, 김승우, 송혜교",col:["yearly","hallyu"],p:5,img:"hotelier",
+   d:"서울의 한 특급 호텔을 배경으로 호텔리어들과 호텔 인수를 노리는 기업 사냥꾼의 사랑과 일을 그렸습니다.",s:"호텔 로비의 회전문."},
+  {t:"아름다운 날들",o:"Beautiful Days",y:2001,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 최지우, 류시원",col:["yearly","hallyu","tears"],p:0,img:"beautiful-days",
+   d:"재벌가의 두 형제와 어린 시절 상처를 품은 연수, 그리고 출생의 비밀이 얽힌 정통 멜로드라마입니다.",s:"피아노 앞에 선 연수."},
+  {t:"명랑소녀 성공기",o:"Sunshine Hunting",y:2002,k:"drama",r:"KR",by:"SBS",eps:16,cast:"장나라, 장혁",col:["yearly","romcom"],p:1,img:"sunshine-hunting",
+   d:"시골에서 올라온 씩씩한 소녀 양순과 차가운 재벌 3세 한기태의 로맨틱 코미디. 장나라의 사투리 연기가 사랑받았습니다.",s:"보따리 하나 들고 상경한 양순."},
   // 한국 영화
   {t:"시월애",o:"Il Mare",y:2000,k:"movie",r:"KR",by:"감독 이현승",cast:"이정재, 전지현",col:["video","tears"],p:5,
    d:"바닷가 집 '일 마레'의 우편함을 통해 2년의 시차를 두고 편지를 주고받는 두 사람. 2006년 할리우드에서 '레이크 하우스'로 리메이크되었습니다.",s:"바다 위에 떠 있는 듯한 유리집."},
@@ -407,7 +428,8 @@ const inYear=(x,y)=>y>=x.y&&y<=(x.ye||x.y);
 
 function poster(x){
   const [a,b,ink]=P[x.p%P.length];
-  return `<div class="poster" style="--a:${a};--b:${b};--ink:${ink}">
+  const im=x.img?`<img class="pimg" src="posters/${x.img}.jpg" alt="${esc(x.t)} 포스터" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:"";
+  return `<div class="poster${x.img?" has-img":""}" style="--a:${a};--b:${b};--ink:${ink}">${im}
     <div class="pt"><span>${esc(x.k==="drama"?(x.by):x.r)}</span><span class="fmt">${x.k==="drama"?"TV":"FILM"}</span></div>
     ${S.wish.has(x.id)?'<span class="wish" aria-label="찜한 작품">♥</span>':""}
     <div><div class="ttl">${esc(x.t)}</div><div class="orig">${esc(x.o)}</div></div>
