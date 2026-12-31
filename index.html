@@ -10,7 +10,7 @@
 <style>
 /* Layout: 원형 전시실(3D 갤러리)이 첫 화면, '목록'으로 바꾸면 컬렉션 목록과 작품 그리드 */
 :root{
-  --bg:#f1eaf4; --surface:#fcfaff; --fg:#1d1724; --muted:#76697f; --line:#dccfe3; --accent:#1d1724; --accent-ink:#f1eaf4; --pink:#e0457b;
+  --bg:#f2f1ee; --surface:#fbfaf8; --fg:#141414; --muted:#6b6a66; --line:#d9d7d1; --accent:#141414; --accent-ink:#f2f1ee; --pink:#e0457b;
   --chrome:linear-gradient(180deg,#ffffff 0%,#c9c3d6 38%,#7d7690 52%,#e9e5f1 66%,#ffffff 100%);
   --f-serif:"Gowun Batang","Noto Serif KR",Georgia,serif;
   --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
@@ -19,8 +19,8 @@
   --f-osd:"VT323",ui-monospace,"Consolas",monospace;
   --hdr:66px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1722;--surface:#251f2c;--fg:#f1eaf6;--muted:#a597ae;--line:#3a3144;--accent:#f1eaf6;--accent-ink:#1c1722;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1722;--surface:#251f2c;--fg:#f1eaf6;--muted:#a597ae;--line:#3a3144;--accent:#f1eaf6;--accent-ink:#1c1722;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131416;--surface:#1b1c1f;--fg:#ecebe7;--muted:#9a9993;--line:#2c2d31;--accent:#ecebe7;--accent-ink:#131416;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131416;--surface:#1b1c1f;--fg:#ecebe7;--muted:#9a9993;--line:#2c2d31;--accent:#ecebe7;--accent-ink:#131416;color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -280,21 +280,30 @@ dl.spec dd{margin:0}
 .dk-keys{display:flex;gap:4px;margin-top:8px}
 .dk-keys i{flex:1;font-style:normal;height:26px;display:grid;place-items:center;font-size:11px;color:#3b414d;border-radius:4px 4px 6px 6px;background:linear-gradient(#f6f7f9,#c9ced6);box-shadow:0 3px 0 #7b828e;transition:transform .15s,box-shadow .15s}
 .deck.playing #dkPlay{transform:translateY(3px);box-shadow:0 0 0 #7b828e;background:linear-gradient(#ffe36b,#f2b705)}
-.tape{position:relative;width:250px;height:160px;flex:none;border-radius:10px;cursor:grab;touch-action:none;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),#2d2f38;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 14px 22px -10px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.4,1.2,.5,1);z-index:4;color:#1b1b1b;text-align:left}
+.tape{position:relative;width:264px;height:168px;flex:none;border-radius:9px;cursor:grab;touch-action:none;padding:0;display:block;background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),rgba(46,46,50,.82);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 16px 24px -12px rgba(40,20,20,.55);transition:transform .7s cubic-bezier(.4,1.2,.5,1);z-index:4;color:#2b2520;text-align:left;overflow:visible}
 .tape.drag{cursor:grabbing;transition:none}
 .tape.in{position:absolute;left:50%;top:50%;transition:none;z-index:1;cursor:default}
-.tp-label{display:flex;flex-direction:column;background:linear-gradient(#fff5d6,#ffe9a8);border-radius:4px;padding:6px 9px 5px;border-top:6px solid #e0457b}
-.tp-row{display:flex;justify-content:space-between;font-family:var(--f-display);font-size:8px;letter-spacing:.24em;color:#c0306a}
-.tp-title{font-family:var(--f-display);font-weight:900;font-size:17px;letter-spacing:-.01em;line-height:1.2}
-.tp-sub{font-family:var(--f-serif);font-size:10px;color:#444}
-.tp-win{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 22px;padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
-.reel{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle,#2d2f38 0 4px,transparent 4.5px),repeating-conic-gradient(#f2f2f2 0 20deg,#bdbdbd 20deg 60deg);box-shadow:0 0 0 3px #6b4a2e}
-.tp-film{flex:1;height:14px;border-radius:3px;background:linear-gradient(#6b4a2e,#4a3220)}
+.tape.in .tp-ribbon{display:none}
+.sc{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2f2,#8d8d92 70%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.sc::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#555;transform:rotate(35deg)}
+.s1{left:6px;top:6px}.s2{right:6px;top:6px}.s3{left:6px;bottom:6px}.s4{right:6px;bottom:6px}
+.tp-label{position:absolute;left:16px;right:16px;top:10px;height:104px;border-radius:4px;overflow:hidden;background:#efe7d3;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tp-lines{display:flex;flex-direction:column;justify-content:flex-end;height:46px;padding:0 10px 4px;background:repeating-linear-gradient(transparent 0 13px,rgba(140,115,90,.35) 13px 14px)}
+.tp-title{font-family:var(--f-display);font-weight:900;font-size:14px;line-height:1.1;color:#2b2520}
+.tp-sub{font-family:var(--f-serif);font-size:9.5px;color:#5a5048}
+.tp-band{position:absolute;left:0;right:0;bottom:6px;height:46px;background:#d6a064;display:flex;align-items:center;gap:8px;padding:0 8px}
+.tp-side{font-family:var(--f-display);font-weight:900;font-size:15px;color:#2b2520;width:16px;text-align:center}
+.tp-no{font-family:var(--f-osd);font-size:13px;color:#2b2520;margin-left:auto}
+.tp-win{display:flex;align-items:center;justify-content:space-between;flex:1;max-width:150px;margin:0 auto;height:34px;padding:0 10px;border-radius:6px;background:linear-gradient(#24211e,#151311);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+.tp-arrow{font-size:10px;color:#d6a064}
+.reel{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle,#151311 0 4px,transparent 4.5px),repeating-conic-gradient(#f4f1ea 0 22deg,#b9b3a8 22deg 60deg);box-shadow:0 0 0 2px #e9e4da}
+.tp-bottom{position:absolute;left:22%;right:22%;bottom:0;height:30px;background:rgba(18,18,20,.55);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:space-around;padding:0 14%}
+.tp-bottom i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.tp-ribbon{position:absolute;left:38%;top:calc(100% - 4px);width:140px;height:70px;pointer-events:none}
 .tape.spin .reel{animation:reel 1s linear infinite}
 @keyframes reel{to{transform:rotate(360deg)}}
-.tp-foot{font-family:var(--f-osd);font-size:13px;color:rgba(255,255,255,.55);text-align:center;margin-top:auto}
 .gate-foot{margin:6px 0 0;font-size:13px;color:var(--muted)}
-@media (max-width:560px){.deck{width:260px}.dk-door{height:130px}.tape{width:210px;height:136px}.tp-title{font-size:15px}.gate-box{padding:20px 16px}}
+@media (max-width:560px){.deck{width:260px}.dk-door{height:130px}.tape{width:220px;height:140px}.tp-label{height:86px}.tp-lines{height:36px}.tp-band{height:40px}.tp-win{height:30px}.reel{width:20px;height:20px}.gate-box{padding:20px 16px}}
 @media (prefers-reduced-motion:reduce){.tape.spin .reel{animation:none}}
 
 /* search */
@@ -370,11 +379,6 @@ dl.spec dd{margin:0}
       <p class="src" id="capS">아날로그 감성, 우리의 시작</p>
       <button type="button" id="capBtn">작품 보기 →</button>
     </div>
-    <div class="nav-arrows">
-      <button type="button" id="prev" aria-label="이전 작품">←</button>
-      <button type="button" id="next" aria-label="다음 작품">→</button>
-    </div>
-    <p class="hint">스크롤하거나 드래그하여 이동하세요.<br>포스터를 클릭하면 자세히 볼 수 있습니다.</p>
   </section>
 
   <div class="listmode wrap" id="listmode" hidden>
@@ -432,13 +436,13 @@ dl.spec dd{margin:0}
         </div>
       </div>
       <button type="button" class="tape" id="tape" aria-label="티켓 테이프를 플레이어에 넣고 입장하기">
+        <i class="sc s1"></i><i class="sc s2"></i><i class="sc s3"></i><i class="sc s4"></i>
         <span class="tp-label">
-          <span class="tp-row"><b>ADMIT ONE</b><b>SIDE A</b></span>
-          <span class="tp-title">REWIND 2K</span>
-          <span class="tp-sub">1998 — 2013 · Nostalgia Exhibition</span>
+          <span class="tp-lines"><b class="tp-title">REWIND 2K</b><span class="tp-sub">1998 — 2013 · ADMIT ONE</span></span>
+          <span class="tp-band"><span class="tp-side">A</span><span class="tp-win"><span class="reel"></span><span class="tp-arrow">➜</span><span class="reel"></span></span><span class="tp-no">C-60</span></span>
         </span>
-        <span class="tp-win"><span class="reel"></span><span class="tp-film"></span><span class="reel"></span></span>
-        <span class="tp-foot">No. 2000 · C-60</span>
+        <span class="tp-bottom"><i></i><i></i><i></i><i></i></span>
+        <svg class="tp-ribbon" viewBox="0 0 140 70" aria-hidden="true"><path d="M58 2 C 60 22, 30 26, 34 44 S 70 60, 96 50 S 130 40, 136 66" fill="none" stroke="#2a211a" stroke-width="2.4" stroke-linecap="round"/><path d="M64 2 C 68 20, 44 30, 48 46 S 84 64, 112 58" fill="none" stroke="#3a2e24" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
       </button>
     </div>
     <p class="gate-foot" id="gateFoot">테이프를 끌어서 플레이어에 넣거나, 테이프를 눌러 주세요.</p>
@@ -650,7 +654,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=32, CAM_R=28.4, LOOK=-0.18, PY=2.05, CEIL=5.4;
+const R=22, CAM_R=16.6, LOOK=-0.5, LOOK_R=15.8, PILLAR=12.2, PY=2.05, CEIL=5.4;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -664,7 +668,7 @@ function initGallery(){
   const dl=new THREE.DirectionalLight(0xffffff,.18);dl.position.set(0,20,0);scene.add(dl);
   G.wallMat=new THREE.MeshBasicMaterial({side:THREE.BackSide});
   const wall=new THREE.Mesh(new THREE.CylinderGeometry(R,R,CEIL,160,1,true),G.wallMat);wall.position.y=CEIL/2;scene.add(wall);
-  G.floorMat=new THREE.MeshLambertMaterial({map:gridTexture()});
+  G.floorMat=new THREE.MeshLambertMaterial();
   const floor=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
   G.ceilMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
@@ -672,12 +676,14 @@ function initGallery(){
   G.frameMat=new THREE.MeshLambertMaterial({color:0xc9a25a});
   G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff});
   G.group=new THREE.Group();scene.add(G.group);
-  G.stars=sparkles();scene.add(G.stars);
-  scene.fog=new THREE.Fog(0xffffff,16,60);
+  scene.fog=new THREE.Fog(0xffffff,12,46);
+  G.pillarMat=new THREE.MeshLambertMaterial({color:0xffffff});
+  const pillar=new THREE.Mesh(new THREE.CylinderGeometry(PILLAR,PILLAR,CEIL,160,1,false),G.pillarMat);pillar.position.y=CEIL/2;scene.add(pillar);
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(PILLAR+.12,PILLAR+.12,.12,160),G.frameMat);ring.position.y=.06;scene.add(ring);
   applyTheme();
   G.theta=0;G.target=0;G.ray=new THREE.Raycaster();G.ptr=new THREE.Vector2();
   buildWall();
-  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?70:52;cam.updateProjectionMatrix()};
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?74:56;cam.updateProjectionMatrix()};
   new ResizeObserver(resize).observe(stage);resize();
   bindGallery(renderer.domElement);
   $("#loading").remove();G.ready=true;
@@ -687,7 +693,7 @@ function initGallery(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x2b2433,panel:0x3d3448,floor:0x221c29,ceil:0x2b2433,fog:0x2b2433,halo:.22,amb:.08,hemi:.42}:{wall:0xeee2f3,panel:0xffffff,floor:0xe4dcec,ceil:0xeee2f3,fog:0xeee2f3,halo:1,amb:.16,hemi:.78};
+  const c=dark?{wall:0x26272b,panel:0x3a3b40,floor:0x1f2023,ceil:0x26272b,fog:0x26272b,halo:.22,amb:.08,hemi:.42}:{wall:0xf2f1ee,panel:0xffffff,floor:0xdcdad5,ceil:0xf2f1ee,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
   const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
 }
@@ -722,7 +728,7 @@ function buildWall(){
   const items=[];let lastY=null;
   list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h)items.push({hall:h});items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
   items.push({end:true});
-  G.items=items;G.base=items.length;G.step=.105;
+  G.items=items;G.base=items.length;G.step=.112;
   G.hits=[];
   const geoP=new THREE.PlaneGeometry(PW,PH),geoQ=new THREE.PlaneGeometry(.78,.43),geoB=new THREE.BoxGeometry(1,1,1),geoY=new THREE.PlaneGeometry(1.1,1.54);
   const RB=R-.35,BT=PY+PH/2+.3;
@@ -766,7 +772,6 @@ function bindGallery(el){
   });
   const up=e=>{if(!down)return;el.classList.remove("drag");G.dragging=false;if(performance.now()-lastT>80)G.vel=0;if(moved<6){G.vel=0;const h=pick(e);if(h!=null){const it=G.items[h];goTo(h);openItem(it.x.id)}}down=null};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",()=>{down=null;G.dragging=false;el.classList.remove("drag")});
-  $("#prev").onclick=()=>{G.vel=0;step(-1)};$("#next").onclick=()=>{G.vel=0;step(1)};
   $("#capBtn").onclick=()=>{const it=G.items[curIndex()];if(!it)return;if(it.x)openItem(it.x.id);else if(it.hall){S.mode="list";S.col=it.hall.id;applyMode()}else{S.mode="list";S.col=null;applyMode()}};
 }
 function pick(e){
@@ -783,7 +788,7 @@ function loop(){
   if(G.stars&&!REDUCED)G.stars.material.opacity=.65+Math.sin(performance.now()/700)*.25;
   const a=G.theta;
   G.cam.position.set(Math.cos(a)*CAM_R,1.9,Math.sin(a)*CAM_R);
-  const la=a+LOOK;G.cam.lookAt(Math.cos(la)*R,2.0,Math.sin(la)*R);
+  const la=a+LOOK;G.cam.lookAt(Math.cos(la)*LOOK_R,2.0,Math.sin(la)*LOOK_R);
   G.renderer.render(G.scene,G.cam);
   const i=curIndex();if(i!==lastCap){lastCap=i;caption(G.items[i])}
 }
