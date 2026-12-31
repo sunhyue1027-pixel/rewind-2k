@@ -157,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .drawer::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--fg) 40%,transparent)}
 .dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .dr-top button{font-family:var(--f-serif);font-size:15px;border:1px solid var(--fg);border-radius:999px;padding:3px 14px}
-.dr-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:end}
+.dr-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:end}
 .dr-hero .poster{aspect-ratio:2/3;width:100%}
 .dr-hero.land{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 .ver-wrap{position:relative;touch-action:pan-y}
@@ -710,7 +710,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=22, CAM_R=16.4, LOOK=-0.5, LOOK_R=15.6, PILLAR=10, PY=2.4, CEIL=5.6;
+const R=19.4, CAM_R=15.1, LOOK=-0.55, LOOK_R=14.3, PILLAR=10, PY=2.4, CEIL=5.6;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -838,34 +838,18 @@ function buildHalls(){
     const m={col:HALL_COL[h.id],wall:new THREE.MeshBasicMaterial({side:THREE.BackSide}),ceil:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),pillar:new THREE.MeshLambertMaterial(),door:new THREE.MeshLambertMaterial()};G.hallMats.push(m);
     const wall=new THREE.Mesh(new THREE.CylinderGeometry(R-.03,R-.03,CEIL,96,1,true,Math.PI/2-aS,len),m.wall);wall.position.y=CEIL/2;G.group.add(wall);
     const ceil=new THREE.Mesh(new THREE.RingGeometry(PILLAR,R,96,1,aE,len),m.ceil);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL-.01;G.group.add(ceil);
-    const pil=new THREE.Mesh(new THREE.CylinderGeometry(PILLAR+.03,PILLAR+.03,CEIL,96,1,true,Math.PI/2-aS,len),m.pillar);pil.position.y=CEIL/2;G.group.add(pil);
-    // arched doorway across the corridor
-    const W=R-PILLAR,cx=CAM_R-PILLAR,hw=1.75,ah=2.9,sh=new THREE.Shape();
-    sh.moveTo(0,0);sh.lineTo(cx-hw,0);sh.lineTo(cx-hw,ah);sh.absarc(cx,ah,hw,Math.PI,0,true);sh.lineTo(cx+hw,0);sh.lineTo(W,0);sh.lineTo(W,CEIL);sh.lineTo(0,CEIL);sh.closePath();
-    const root=new THREE.Group();root.rotation.y=-aS;
-    const door=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:false,curveSegments:28}),m.door);door.position.set(PILLAR,0,-.35);root.add(door);
-    const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.6),new THREE.MeshBasicMaterial({map:tex(signCanvas(h)),transparent:true}));sign.position.set(PILLAR+cx,ah+hw+.38,.37);root.add(sign);
-    G.group.add(root);
-    // the hall's signature object on a pedestal, just past the door
-    const [kind,name]=HALL_OBJ[h.id],pa=aS-.36,pr=PILLAR+2.9;
-    const ped=new THREE.Group();ped.position.set(Math.cos(pa)*pr,0,Math.sin(pa)*pr);ped.rotation.y=-pa;
-    const base=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.05,1.1),G.pedMat);base.position.y=.525;ped.add(base);
-    const glass=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),G.glassMat);glass.position.y=1.56;ped.add(glass);
-    const ob=new THREE.Mesh(new THREE.PlaneGeometry(.92,.92),new THREE.MeshBasicMaterial({map:tex(objCanvas(kind)),transparent:true}));ob.position.set(0,1.56,0);ped.add(ob);
-    const lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.28),new THREE.MeshBasicMaterial({map:tex(labelCanvas(name,h))}));lb.position.set(0,.72,.56);ped.add(lb);
-    G.group.add(ped);
   });
   applyTheme();
 }
 const ang=i=>-i*G.step;
-const PW=1.9,PH=2.85;
+const PW=1.85,PH=2.78;
 function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=[];let lastY=null;
   list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h)items.push({hall:h});items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
   items.push({end:true});
-  G.items=items;G.base=items.length;G.step=.116;
+  G.items=items;G.base=items.length;G.step=Math.PI*2/items.length;
   G.hits=[];
   const geoP=new THREE.PlaneGeometry(PW,PH),geoQ=new THREE.PlaneGeometry(.95,.52),geoB=new THREE.BoxGeometry(1,1,1),geoY=new THREE.PlaneGeometry(1.35,1.89);
   const RB=R-.35,BT=PY+PH/2+.3;
@@ -888,13 +872,13 @@ function buildWall(){
   buildHalls();
 }
 const wrapA=a=>{const t=Math.PI*2;return ((a%t)+t)%t};
-const clampI=i=>Math.max(0,Math.min(G.items.length-1,i));
+const clampI=i=>{const n=G.items.length;return ((i%n)+n)%n};
 const idxAt=th=>clampI(Math.round(-(th+LOOK)/G.step));
 function curIndex(){return idxAt(G.theta)}
 function nearestIndex(pred){return G.items.findIndex(pred)}
-const tMin=()=>ang(G.items.length-1)-LOOK,tMax=()=>ang(0)-LOOK;
-const clampT=t=>Math.max(tMin(),Math.min(tMax(),t));
-function goTo(i,instant){G.target=ang(clampI(i))-LOOK;if(instant)G.theta=G.target}
+const tMin=()=>-Infinity,tMax=()=>Infinity;
+const clampT=t=>t;
+function goTo(i,instant){const T2=Math.PI*2;let d=(ang(clampI(i))-LOOK)-G.target;d=((d+Math.PI)%T2+T2)%T2-Math.PI;G.target+=d;if(instant)G.theta=G.target}
 function step(dir){G.vel=0;goTo(idxAt(G.target)+dir)}
 const DRAG=.0026;
 let snapT=null;
