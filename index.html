@@ -1094,14 +1094,13 @@ document.addEventListener("keydown",e=>{
 const GATE={busy:false};
 const PL={rx:50,rz:-26,tx:482,ty:150,wx:160,wy:120};
 function toPlane(dx,dy){const sc=$("#plane").getBoundingClientRect().width/700||1,ry=dy/Math.cos(PL.rx*Math.PI/180),a=-PL.rz*Math.PI/180;return [(dx*Math.cos(a)-ry*Math.sin(a))/sc,(dx*Math.sin(a)+ry*Math.cos(a))/sc]}
-function insertTape(){
+function insertTape(fromDrag){
   if(GATE.busy)return;GATE.busy=true;
   const tape=$("#tape"),deck=$("#deck");tape.classList.remove("drag");tape.classList.add("flying");tape.setAttribute("aria-disabled","true");
   const dx=PL.wx-PL.tx,dy=PL.wy-PL.ty,sc=.92;
   $("#gateFoot").textContent="테이프를 넣는 중…";
-  const steps=[[`translate3d(${dx*.45}px,${dy*.45-20}px,150px) rotateZ(-10deg) scale(.96)`,"transform .6s cubic-bezier(.3,.6,.4,1)",REDUCED?0:620],
-    [`translate3d(${dx}px,${dy}px,110px) rotateZ(0deg) scale(${sc})`,"transform .55s cubic-bezier(.4,0,.3,1)",REDUCED?0:580],
-    [`translate3d(${dx}px,${dy}px,31px) scale(${sc})`,"transform .42s cubic-bezier(.5,0,.7,1)",REDUCED?0:460]];
+  const steps=fromDrag?[[`translate3d(${dx}px,${dy}px,31px) scale(${sc})`,"transform .34s cubic-bezier(.3,0,.5,1)",REDUCED?0:360]]
+    :[[`translate3d(${dx}px,${dy}px,70px) scale(${sc})`,"transform .5s cubic-bezier(.3,.6,.4,1)",REDUCED?0:520],[`translate3d(${dx}px,${dy}px,31px) scale(${sc})`,"transform .3s cubic-bezier(.5,0,.7,1)",REDUCED?0:330]];
   let t=0;steps.forEach(([tr,tn,d])=>{setTimeout(()=>{tape.style.transition=tn;tape.style.transform=tr},t);t+=d});
   setTimeout(()=>{deck.classList.remove("open");$("#dkText").textContent="CLOSE"},t);t+=REDUCED?0:600;
   setTimeout(()=>{
@@ -1124,7 +1123,7 @@ function initGate(){
   const end=()=>{
     if(!st)return;
     const lx=(st.lx||0),ly=(st.ly||0),near=Math.hypot(PL.tx+lx-PL.wx,PL.ty+ly-PL.wy)<130;st=null;
-    if(moved<6||near)insertTape();else{tape.classList.remove("drag");tape.style.transform=""}
+    insertTape(moved>=6);
   };
   tape.addEventListener("pointerup",end);tape.addEventListener("pointercancel",()=>{st=null;tape.classList.remove("drag");tape.style.transform=""});
   tape.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();insertTape()}});
