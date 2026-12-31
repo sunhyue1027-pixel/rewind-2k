@@ -183,6 +183,14 @@ dl.spec dd{margin:0}
 .drawer h3{font-family:var(--f-serif);font-size:14px;letter-spacing:.2em;color:var(--muted);margin:24px 0 8px;font-weight:400;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .drawer h3 small{letter-spacing:0;font-size:12px}
 .drawer p{margin:0;max-width:62ch}
+.drawer .dr-hero h2{font-size:40px}
+.drawer dl.spec{font-size:16px;grid-template-columns:90px minmax(0,1fr)}
+.drawer .win-body p{font-size:17px;line-height:1.75}
+.drawer .scene{font-size:20px}
+.drawer .rv p{font-size:16px}
+.drawer .rv-h{font-size:14px}
+.drawer h3{font-size:15px}
+.drawer .dr-hero .o{font-size:15px}
 .scene.line{font-weight:700;font-size:20px}
 .scene{border-left:2px solid var(--fg);padding:4px 0 4px 14px;font-family:var(--f-serif);font-size:18px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
@@ -662,29 +670,27 @@ function plaqueCanvas(x){
 }
 function yearCanvas(y,n){
   const c=document.createElement("canvas");c.width=400;c.height=560;const g=c.getContext("2d");
-  y2kBg(g,400,560,false);
-  g.fillStyle="#e0457b";g.font="500 15px Unbounded, sans-serif";g.fillText("✦ YEAR",34,62);
-  g.font="118px NeoDunggeunmo, monospace";const yg=g.createLinearGradient(0,100,0,200);yg.addColorStop(0,"#3a2c50");yg.addColorStop(.5,"#8a7aa6");yg.addColorStop(1,"#241b33");
-  g.lineJoin="round";g.lineWidth=3;g.strokeStyle="#241b33";g.strokeText(String(y),30,192);g.fillStyle=yg;g.fillText(String(y),30,192);
-  g.fillStyle="#1d1724";g.font="italic 700 30px 'Gowun Batang', serif";g.fillText(YEAR_SUB[y]||"",36,250);
-  g.fillStyle="#3d3247";g.font="500 22px 'Noto Sans KR', sans-serif";g.fillText(`드라마 · 영화 ${n}편`,36,290);
-  const q=(QUOTES[y]||[""])[0];g.fillStyle="#241b2e";g.font="italic 700 22px 'Gowun Batang', serif";wrapLines(g,"“"+q+"”",330).slice(0,4).forEach((l,i)=>g.fillText(l,36,380+i*32));
+  g.fillStyle="#ffffff";g.fillRect(0,0,400,560);g.fillStyle="#111111";
+  g.font="500 15px Unbounded, sans-serif";g.fillText("YEAR",34,62);
+  g.font="118px NeoDunggeunmo, monospace";g.fillText(String(y),28,192);
+  g.font="700 30px 'Gowun Batang', serif";g.fillText(YEAR_SUB[y]||"",36,252);
+  g.font="22px 'Noto Sans KR', sans-serif";g.fillStyle="#444";g.fillText(`드라마 · 영화 ${n}편`,36,292);
+  g.fillStyle="#111";g.fillRect(36,330,40,2);
+  const q=(QUOTES[y]||[""])[0];g.font="italic 22px 'Gowun Batang', serif";wrapLines(g,"“"+q+"”",330).slice(0,4).forEach((l,i)=>g.fillText(l,36,380+i*32));
   return c;
 }
 function hallCanvas(h){
   const c=document.createElement("canvas");c.width=400;c.height=560;const g=c.getContext("2d");
-  y2kBg(g,400,560,true);g.fillStyle="#f6eefb";
-  if(!h){g.fillStyle="#ff8fc0";g.font="500 15px Unbounded, sans-serif";g.fillText("✦ EXIT · LOG OUT",34,62);
-    chromeText(g,"K-DRAMA",30,170,56);
-    g.fillStyle="#f6eefb";g.font="700 32px 'Gowun Batang', serif";["그 시절","우리가 사랑했던"].forEach((l,i)=>g.fillText(l,34,240+i*42));
-    g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#cdbfdb";["우리의 청춘은 드라마가 되었고,","그 드라마는 추억이 되었다."].forEach((l,i)=>g.fillText(l,34,380+i*34));
-    g.font="20px 'Noto Sans KR', sans-serif";g.fillText("1998 — 2013",34,500);return c}
-  g.fillStyle="#ff8fc0";g.font="500 15px Unbounded, sans-serif";g.fillText(`✦ HALL ${h.no.replace("관","")}`,34,62);
-  g.drawImage(objCanvas(HALL_OBJ[h.id][0]),214,70,170,170);
-  chromeText(g,h.no,26,210,118,"700","'Gowun Batang', serif");
-  chromeText(g,h.n,30,300,62,"700","'Gowun Batang', serif");
-  g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#cdbfdb";wrapLines(g,h.sub,330).forEach((l,i)=>g.fillText(l,34,360+i*32));
-  g.fillStyle="#f6eefb";g.font="22px 'Noto Sans KR', sans-serif";g.fillText(`${h.from} — ${h.to}`,34,500);
+  g.fillStyle="#ffffff";g.fillRect(0,0,400,560);g.fillStyle="#111111";
+  if(!h){g.font="500 15px Unbounded, sans-serif";g.fillText("EXIT · LOG OUT",34,62);
+    g.font="700 34px 'Gowun Batang', serif";["그 시절","우리가 사랑했던","K-DRAMA"].forEach((l,i)=>g.fillText(l,34,160+i*46));
+    g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#444";["우리의 청춘은 드라마가 되었고,","그 드라마는 추억이 되었다."].forEach((l,i)=>g.fillText(l,34,370+i*34));
+    g.fillStyle="#111";g.font="20px NeoDunggeunmo, monospace";g.fillText("1998 — 2013",34,500);return c}
+  g.font="500 15px Unbounded, sans-serif";g.fillText(`HALL ${h.no.replace("관","")}`,34,62);
+  g.font="700 118px 'Gowun Batang', serif";g.fillText(h.no,28,210);
+  g.font="700 62px 'Gowun Batang', serif";g.fillText(h.n,32,300);
+  g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#444";wrapLines(g,h.sub,330).forEach((l,i)=>g.fillText(l,34,360+i*32));
+  g.fillStyle="#111";g.font="22px NeoDunggeunmo, monospace";g.fillText(`${h.from} — ${h.to}`,34,500);
   return c;
 }
 function gridTexture(){
@@ -719,7 +725,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=19.4, CAM_R=15.1, LOOK=-0.55, LOOK_R=14.3, PILLAR=10, PY=2.4, CEIL=5.6;
+const R=24.5, CAM_R=20.6, LOOK=-0.4, LOOK_R=20.2, PILLAR=11, PY=2.4, CEIL=5.6;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -733,7 +739,7 @@ function initGallery(){
   const dl=new THREE.DirectionalLight(0xffffff,.18);dl.position.set(0,20,0);scene.add(dl);
   G.wallMat=new THREE.MeshBasicMaterial({side:THREE.BackSide});
   const wall=new THREE.Mesh(new THREE.CylinderGeometry(R,R,CEIL,160,1,true),G.wallMat);wall.position.y=CEIL/2;scene.add(wall);
-  G.floorMat=new THREE.MeshLambertMaterial();
+  G.floorMat=new THREE.MeshBasicMaterial();
   const floor=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
   G.ceilMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
@@ -758,11 +764,11 @@ function initGallery(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x26272b,panel:0x3a3b40,floor:0x1f2023,ceil:0x26272b,fog:0x26272b,halo:.22,amb:.08,hemi:.42}:{wall:0xf2f1ee,panel:0xffffff,floor:0xdcdad5,ceil:0xf2f1ee,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
+  const c=dark?{wall:0x26272b,panel:0x3a3b40,floor:0x1f2023,ceil:0x1f2023,fog:0x26272b,halo:.22,amb:.08,hemi:.42}:{wall:0xf2f1ee,panel:0xffffff,floor:0xdcdad5,ceil:0xdcdad5,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
   const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
   const shade=(hx,k)=>{const r=(hx>>16)&255,g=(hx>>8)&255,b=hx&255;return (Math.round(r*k)<<16)|(Math.round(g*k)<<8)|Math.round(b*k)};
-  (G.hallMats||[]).forEach(m=>{const base=dark?shade(m.col,.42):m.col;L(m.wall.color,base);L(m.ceil.color,base);L(m.pillar.color,shade(base,1.04>1?1:1));L(m.door.color,shade(base,.9))});
+  (G.hallMats||[]).forEach(m=>{const base=dark?shade(m.col,.42):m.col;L(m.wall.color,base);L(m.ceil.color,c.floor);L(m.pillar.color,shade(base,1.04>1?1:1));L(m.door.color,shade(base,.9))});
 }
 function disposeGroup(){G.group.children.slice().forEach(o=>{o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material&&m.material!==G.haloMat&&m.material!==G.frameMat&&m.material!==G.panelMat&&m.material!==G.pedMat&&m.material!==G.glassMat){if(m.material.map)m.material.map.dispose();m.material.dispose()}});G.group.remove(o)})}
 function posterCanvas(x,im){
