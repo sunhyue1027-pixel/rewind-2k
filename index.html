@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Unbounded:wght@500;900&family=Orbit&family=Noto+Sans+KR:wght@400;500;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Unbounded:wght@500;900&family=Orbit&family=Noto+Sans+KR:wght@400;500;700&family=VT323&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
 <style>
 /* Layout: 원형 전시실(3D 갤러리)이 첫 화면, '목록'으로 바꾸면 컬렉션 목록과 작품 그리드 */
 :root{
@@ -130,30 +130,89 @@ section.info li span:last-child{color:var(--muted)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px;font-size:13px;color:var(--muted)}
 
-/* drawer */
-.scrim{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+/* detail modal */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px)}
 .scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) 26px;border-left:1px solid var(--line)}
-.drawer.open{transform:none}
-.dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.drawer{position:fixed;left:50%;top:50%;z-index:41;width:min(800px,calc(100% - 32px));max-height:min(88vh,920px);max-height:min(88dvh,920px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);padding:26px 32px 0;opacity:0;visibility:hidden;transform:translate(-50%,-47%) scale(.97);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+.drawer.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .dr-top button{font-family:var(--f-serif);font-size:15px;border:1px solid var(--fg);border-radius:999px;padding:3px 14px}
-.dr-hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:end}
+.dr-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:end}
 .dr-hero .poster{margin:6px}
-.dr-hero .poster .ttl{font-size:19px}
-.dr-hero .poster .yr{font-size:50px}
-.dr-hero h2{font-family:var(--f-serif);font-size:32px;line-height:1.15;margin:0;word-break:keep-all;text-wrap:balance}
-.dr-hero .o{font-size:13px;color:var(--muted);margin-top:6px;font-style:italic;font-family:var(--f-serif)}
+.dr-hero:has(.poster.has-img){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.dr-hero .poster.has-img{aspect-ratio:1.87;width:calc(100% - 12px)}
+.dr-hero .poster.has-img .pimg{object-fit:cover}
+.dr-hero .poster .ttl{font-size:22px}
+.dr-hero .poster .yr{font-size:58px}
+.dr-hero h2{font-family:var(--f-serif);font-size:34px;line-height:1.15;margin:0;word-break:keep-all;text-wrap:balance}
+.dr-hero .o{font-size:14px;color:var(--muted);margin-top:6px;font-style:italic;font-family:var(--f-serif)}
+.avg{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stars{color:#e8a317;letter-spacing:2px;font-size:18px;line-height:1}
+.stars .off{color:var(--line)}
+.avg b{font-family:var(--f-serif);font-size:22px}
+.avg > span:not(.stars){font-size:13px;color:var(--muted)}
 dl.spec{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 14px;margin:24px 0;padding:16px 0;border-block:1px solid var(--line);font-size:14px}
 dl.spec dt{color:var(--muted)}
 dl.spec dd{margin:0}
-.drawer h3{font-family:var(--f-serif);font-size:14px;letter-spacing:.2em;color:var(--muted);margin:22px 0 6px;font-weight:400}
-.drawer p{margin:0;max-width:60ch}
+.drawer h3{font-family:var(--f-serif);font-size:14px;letter-spacing:.2em;color:var(--muted);margin:24px 0 8px;font-weight:400;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.drawer h3 small{letter-spacing:0;font-size:12px}
+.drawer p{margin:0;max-width:62ch}
 .scene{border-left:2px solid var(--fg);padding:4px 0 4px 14px;font-family:var(--f-serif);font-size:18px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
 .tags button{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px}
 .tags button:hover{border-color:var(--fg)}
-.wishbtn{margin-top:26px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--fg);font-family:var(--f-serif);font-weight:700;font-size:15px}
+.reviews{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.rv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.rv-h .who{font-weight:700}
+.rv-h .stars{font-size:13px}
+.rv-h .tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--muted)}
+.rv-h .tag.me{border-color:var(--fg);color:var(--fg)}
+.rv-h .del{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rv p{margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.wishbtn{margin-top:24px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--fg);font-family:var(--f-serif);font-weight:700;font-size:15px}
 .wishbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* pager review form: a Y2K translucent plastic pager with a green LCD */
+.pager{margin-top:16px;border-radius:30px;padding:14px 16px 16px;background:linear-gradient(160deg,#7fd0ea 0%,#3a9cc4 45%,#1f6f96 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(0,0,0,.22),0 14px 26px -14px rgba(0,0,0,.55);color:#0e2b3a;position:relative}
+.pager::before{content:"";position:absolute;left:18px;right:40%;top:6px;height:10px;border-radius:10px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 8px 10px;font-family:var(--f-display);font-size:10px;letter-spacing:.18em;color:#eaf8ff}
+.pg-led{width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;animation:led 1.4s steps(1) infinite}
+@keyframes led{50%{opacity:.25}}
+.lcd{border-radius:12px;padding:12px 14px;background:#b4c99c;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 0 0 3px #164c66;color:#1f3317;font-family:"Nanum Gothic Coding",var(--f-osd),monospace}
+.lcd-bar{display:flex;justify-content:space-between;font-family:var(--f-osd);font-size:16px;line-height:1;opacity:.8;margin-bottom:8px}
+.lcd label{display:block;font-size:12px;opacity:.75;margin:8px 0 2px}
+.lcd input,.lcd textarea{width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(31,51,23,.45);color:#1f3317;font:inherit;font-size:15px;padding:4px 0;outline:none;resize:none}
+.lcd input::placeholder,.lcd textarea::placeholder{color:rgba(31,51,23,.45)}
+.lcd input:focus,.lcd textarea:focus{border-bottom-style:solid;background:rgba(255,255,255,.12)}
+.lcd-stars{display:flex;gap:4px}
+.lcd-stars button{font-size:22px;line-height:1;color:rgba(31,51,23,.3);padding:2px}
+.lcd-stars button.on{color:#1f3317}
+.lcd-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;min-height:18px}
+.lcd-foot .err{font-weight:700}
+.codes{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.codes button{font-family:"Nanum Gothic Coding",monospace;font-size:12px;border:1px dashed rgba(31,51,23,.5);border-radius:4px;padding:1px 6px;color:#1f3317}
+.pg-keys{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;align-items:center}
+.pg-keys .note{margin-right:auto;font-size:11px;color:#e3f6ff;line-height:1.4}
+.pg-keys button{border-radius:999px;padding:8px 16px;font-family:var(--f-display);font-size:11px;letter-spacing:.12em;color:#0e2b3a;background:linear-gradient(#f4fbff,#bfe3f2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 0 #134a63}
+.pg-keys button:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.pg-keys .send{background:linear-gradient(#ffe36b,#f2b705)}
+
+/* scroll cue */
+.more{position:sticky;bottom:0;margin:22px -32px 0;padding:30px 0 14px;text-align:center;background:linear-gradient(to bottom,transparent,var(--bg) 55%);pointer-events:none}
+.more button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);background:var(--bg);border-radius:999px;padding:5px 14px;font-family:var(--f-serif);font-size:13px}
+.more button i{font-style:normal;display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.more.done{visibility:hidden}
+.dr-end{height:26px}
+
+@media (max-width:560px){
+  .drawer{width:calc(100% - 16px);padding:20px 18px 0;max-height:92dvh;border-radius:16px}
+  .more{margin-inline:-18px}
+  .dr-hero,.dr-hero:has(.poster.has-img){grid-template-columns:minmax(0,1fr);gap:14px}
+  .dr-hero .poster:not(.has-img){width:140px}
+  .dr-hero h2{font-size:24px}
+}
 
 /* search */
 .search{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10vh) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:rgba(10,10,10,.45)}
@@ -274,7 +333,7 @@ dl.spec dd{margin:0}
 <footer><div class="wrap"><span>© REWIND 2K. 팬이 만든 비공식 소개 페이지입니다.</span><span>PLEASE BE KIND · REWIND</span></div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="작품 상세"></aside>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drTitle"></div>
 <div class="search" id="search" hidden>
   <div class="sbox" role="dialog" aria-label="작품 검색">
     <input id="q" type="text" placeholder="제목, 배우, 연도로 검색 (예: 송혜교, 2003)" autocomplete="off">
@@ -641,15 +700,85 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}
 });
 
-/* ---------- drawer ---------- */
+/* ---------- detail modal, reviews ---------- */
+const NICK=["별빛소녀","하늘사랑♡","★천사★","비디오키드","나우누리_민","삐삐486","보라빛향기","천리안러버","♡토끼♡","라디오스타","소리바다세대","하이텔_준","비디오테이프","노란우산","은하철도","새롬이"];
+const RV={
+"가을동화":[[5,"원빈이 '얼마면 돼?' 할 때 온 가족이 같이 울었어요."],[4,"마지막 회는 지금 봐도 마음이 아파요."]],
+"겨울연가":[[5,"목도리 따라 했다가 엄마한테 혼났던 기억이 나요."],[5,"첫눈 오는 날이면 생각나는 드라마."],[4,"OST 테이프가 늘어날 때까지 들었어요."]],
+"천국의 계단":[[4,"보면서 휴지 한 통 다 썼어요."],[4,"권상우 눈빛에 반했던 중학생 시절."]],
+"올인":[[5,"이병헌 연기는 이때도 최고였어요."],[4,"제주도 성당 세트장 가 보려고 수학여행 졸랐어요."]],
+"대장금":[[5,"할머니부터 동생까지 다 같이 본 유일한 드라마."],[5,"'홍시 맛이 나서...' 학교에서 다들 따라 했어요."],[4,"음식 장면 나오면 배고파서 힘들었어요."]],
+"풀하우스":[[4,"송혜교랑 비 케미가 최고였어요."],[4,"그 바닷가 집에 살아 보는 게 꿈이었어요."]],
+"발리에서 생긴 일":[[5,"결말 보고 며칠 동안 멍했어요."],[4,"조인성, 소지섭 둘 다 너무 멋있었던 작품."]],
+"파리의 연인":[[5,"'애기야, 가자' 한동안 유행어였죠."],[3,"결말은 아직도 할 말이 많아요."]],
+"미안하다, 사랑한다":[[5,"소지섭 눈빛 연기에 그냥 무너졌어요."],[5,"'미사 폐인' 저도 그중 하나였습니다."]],
+"내 이름은 김삼순":[[5,"삼순이가 솔직해서 좋았어요. 보고 나서 케이크 사 먹었어요."],[4,"현빈한테 완전히 반했던 드라마."]],
+"궁":[[4,"교복에 황실 예복이라니, 그때 정말 신선했어요."],[4,"만화책 원작이랑 비교하며 보는 재미가 있었어요."]],
+"커피프린스 1호점":[[5,"이 드라마 보고 바리스타가 꿈이었어요."],[5,"공유, 윤은혜 케미는 지금 봐도 설레요."]],
+"순풍산부인과":[[5,"학교 끝나고 집에 오면 무조건 틀었던 시트콤."],[5,"미달이랑 의찬이만 보면 웃음이 나요."]],
+"보고 또 보고":[[4,"저녁 먹으면서 온 가족이 보던 일일극."],[3,"겹사돈 설정은 지금 봐도 놀라워요."]],
+"토마토":[[5,"김희선 헤어핀을 문방구에서 다 사 모았어요."],[4,"밝은 분위기라 보는 내내 기분 좋았던 드라마."]],
+"청춘의 덫":[[5,"'부숴 버릴 거야' 대사는 전설이죠."],[4,"보면서 같이 분노했던 드라마."]],
+"이브의 모든 것":[[4,"아나운서를 꿈꾸게 만든 드라마."],[4,"김소연 악역 연기가 소름이었어요."]],
+"호텔리어":[[4,"호텔리어라는 직업을 처음 알게 된 드라마."],[4,"어른스러운 연애 느낌이 좋았어요."]],
+"아름다운 날들":[[4,"이병헌, 최지우 조합 너무 좋았어요."],[4,"OST 들으면 그때 생각이 나요."]],
+"명랑소녀 성공기":[[5,"장나라 사투리 연기가 너무 귀여웠어요."],[4,"보면서 많이 웃었던 로맨틱 코미디."]],
+"시월애":[[5,"편지로 이어지는 설정이 너무 낭만적이었어요."],[4,"그 바닷가 집 분위기는 지금도 좋아요."]],
+"동감":[[5,"무전기로 이어지는 설정에 소름 돋았어요."],[4,"유지태, 김하늘 둘 다 풋풋해요."]],
+"공동경비구역 JSA":[[5,"마지막 사진 장면에서 울컥했어요."],[5,"송강호 연기는 이때부터 최고."]],
+"엽기적인 그녀":[[5,"비디오로 몇 번을 빌려 봤는지 몰라요."],[5,"지하철 장면은 지금 봐도 웃겨요."],[4,"전지현 때문에 긴 생머리가 유행했죠."]],
+"친구":[[5,"'니가 가라, 하와이' 친구들끼리 맨날 따라 했어요."],[4,"부산 사투리 배우려고 몇 번 봤어요."]],
+"클래식":[[5,"비 오는 날 재킷 우산 장면은 인생 장면이에요."],[5,"'너에게 난, 나에게 넌' 들으면 바로 생각나요."]],
+"살인의 추억":[[5,"마지막 장면의 눈빛을 잊을 수가 없어요."],[5,"볼 때마다 새로운 게 보이는 영화."]],
+"올드보이":[[5,"복도 장도리 장면은 지금 봐도 대단해요."],[4,"반전에 극장 안이 다 얼어붙었어요."]],
+"말죽거리 잔혹사":[[4,"옥상 장면 보고 다들 쌍절곤 샀었죠."],[4,"그 시절 교실 분위기가 실감 나요."]],
+"내 머리 속의 지우개":[[5,"보면서 엉엉 울었어요."],[4,"편의점 콜라 장면은 지금 봐도 설레요."]],
+"늑대의 유혹":[[5,"강동원 우산 장면에 극장이 난리였어요."],[4,"인터넷 소설 읽던 그 시절 감성 그대로."]],
+"왕의 남자":[[5,"이준기를 처음 보고 깜짝 놀랐던 영화."],[5,"줄타기 장면이 너무 아름다웠어요."]],
+"8월의 크리스마스":[[5,"조용한데 오래 남는 영화예요."],[5,"한석규의 미소가 너무 슬펐어요."]],
+"쉬리":[[5,"한국 영화도 이렇게 만들 수 있구나 놀랐어요."],[4,"키싱 구라미 보러 수족관에 갔었어요."]],
+"집으로":[[5,"보고 나서 바로 외할머니께 전화드렸어요."],[5,"꼬마 상우가 너무 귀여워요."]],
+"프렌즈":[[5,"영어 공부한다고 보다가 그냥 팬이 됐어요."],[5,"레이첼 머리 하고 미용실 갔던 사람 손!"]],
+"섹스 앤 더 시티":[[4,"캐리 패션 보는 재미로 봤어요."],[4,"네 친구의 우정이 부러웠던 드라마."]],
+"길모어 걸스":[[5,"대사가 빨라서 자막 따라가기 바빴어요."],[4,"엄마랑 같이 보기 좋은 드라마."]],
+"The O.C.":[[4,"케이블에서 하면 꼭 챙겨 봤어요."],[4,"세스 코헨이 최애였어요."]],
+"꽃보다 남자":[[5,"한국판 나오기 전에 이걸로 먼저 봤어요."],[4,"츠카사 캐릭터가 너무 찰떡이었어요."]],
+"노다메 칸타빌레":[[5,"이거 보고 클래식 음악을 듣기 시작했어요."],[5,"노다메의 엉뚱함이 너무 사랑스러워요."]],
+"가십걸":[[4,"문자 끝에 'XOXO' 쓰고 다녔어요."],[4,"블레어 패션은 지금 봐도 예뻐요."]],
+"매트릭스":[[5,"불릿 타임 보고 극장에서 소리 질렀어요."],[5,"빨간 약, 파란 약 얘기로 친구들이랑 밤새웠죠."]],
+"아멜리에":[[5,"색감이 너무 예뻐서 포스터 사서 붙였어요."],[4,"크렘 브륄레가 먹고 싶어지는 영화."]],
+"냉정과 열정 사이":[[5,"이 영화 보고 피렌체 여행이 꿈이 됐어요."],[4,"OST가 정말 좋아요."]],
+"금발이 너무해":[[5,"엘 우즈처럼 당당해지고 싶었어요."],[4,"핑크색이 이렇게 멋있을 수 있다니."]],
+"해리 포터와 마법사의 돌":[[5,"극장에서 보고 바로 책을 샀어요."],[5,"9와 4분의 3 승강장, 아직도 믿고 싶어요."]],
+"러브 액츄얼리":[[5,"크리스마스마다 꼭 다시 봐요."],[5,"스케치북 고백은 영원한 명장면."]],
+"10일 안에 남자친구에게 차이는 법":[[4,"노란 드레스 장면이 너무 예뻐요."],[4,"가볍게 보기 좋은 로맨틱 코미디."]],
+"퀸카로 살아남는 법":[[5,"수요일엔 핑크 입기, 친구들이랑 진짜 했어요."],[4,"레지나 캐릭터가 최고예요."]],
+"악마는 프라다를 입는다":[[5,"세룰리안 블루 독백은 명대사죠."],[5,"메릴 스트립의 카리스마가 대단해요."]]
+};
+const hashStr=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const sampleReviews=x=>(RV[x.t]||[]).map(([r,t],j)=>({n:NICK[(hashStr(x.t)+j*5)%NICK.length],r,t,sample:true}));
+const myReviews=()=>store.get("r2k-reviews",{});
+const starStr=r=>{const f=Math.round(r);return `<span class="stars" aria-label="별점 ${r.toFixed(1)}점">${"★".repeat(f)}<span class="off">${"★".repeat(5-f)}</span></span>`};
+const PAGER={stars:0};
 let lastFocus=null;
-function openItem(id){
+
+function openItem(id,keep){
   const x=T.find(t=>t.id===id);if(!x)return;
-  if(!$("#drawer").classList.contains("open"))lastFocus=document.activeElement;
+  const dr=$("#drawer");
+  if(!dr.classList.contains("open"))lastFocus=document.activeElement;
+  const prevScroll=keep?dr.scrollTop:0;
+  const draft=keep?{n:($("#pgName")||{}).value||"",t:($("#pgText")||{}).value||""}:{n:store.get("r2k-nick",""),t:""};
+  if(!keep)PAGER.stars=0;
   const on=S.wish.has(x.id);
-  $("#drawer").innerHTML=`
+  const mine=(myReviews()[x.id]||[]).slice().reverse().map(r=>({...r,mine:true}));
+  const all=[...mine,...sampleReviews(x)];
+  const avg=all.length?all.reduce((a,r)=>a+r.r,0)/all.length:0;
+  dr.innerHTML=`
     <div class="dr-top"><span class="label">${x.k==="drama"?"TV 드라마":"극장 영화"} · ${regOf(x)}</span><button type="button" id="closeDr">닫기 ✕</button></div>
-    <div class="dr-hero">${poster(x)}<div><h2>${esc(x.t)}</h2><div class="o">${esc(x.o)}</div></div></div>
+    <div class="dr-hero">${poster(x)}<div>
+      <h2 id="drTitle">${esc(x.t)}</h2><div class="o">${esc(x.o)}</div>
+      ${all.length?`<div class="avg">${starStr(avg)}<b>${avg.toFixed(1)}</b><span>후기 ${all.length}개${mine.length?` · 내 후기 ${mine.length}개`:""} · 예시 후기 포함</span></div>`:""}
+    </div></div>
     <dl class="spec">
       <dt>${x.k==="drama"?"방영":"개봉"}</dt><dd>${x.ye?`${x.y} — ${x.ye}`:x.y}</dd>
       <dt>${x.k==="drama"?"채널":"연출"}</dt><dd>${esc(x.by.replace("감독 ",""))}</dd>
@@ -659,12 +788,59 @@ function openItem(id){
     <h3>줄거리</h3><p>${esc(x.d)}</p>
     <h3>그때 그 장면</h3><p class="scene">${esc(x.s)}</p>
     <div class="tags">${x.col.map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
-    <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>`;
-  $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
-  $("#closeDr").focus();$("#closeDr").onclick=closeItem;
-  $("#wishBtn").onclick=()=>{S.wish.has(x.id)?S.wish.delete(x.id):S.wish.add(x.id);store.set("r2k-wish",[...S.wish]);renderWish();if(S.mode==="list")renderList();openItem(x.id);$("#wishBtn").focus()};
+    <h3 id="rvHead">관객 후기 <small>예시 후기는 사이트에서 만든 샘플입니다</small></h3>
+    <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag${r.mine?" me":""}">${r.mine?"내 후기":"예시 후기"}</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래 삐삐로 첫 후기를 보내 주세요.</li>`}</ul>
+    <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
+    <form class="pager" id="pager" novalidate aria-label="후기 작성">
+      <div class="pg-top"><span>REWIND·2K PAGER</span><span class="pg-led" aria-hidden="true"></span></div>
+      <div class="lcd">
+        <div class="lcd-bar" aria-hidden="true"><span>▂▄▆ ANT</span><span>MSG ${String(mine.length+1).padStart(2,"0")}</span><span>BAT ▮▮▮</span></div>
+        <label for="pgName">보내는 사람</label>
+        <input id="pgName" maxlength="12" placeholder="닉네임 (예: 별빛소녀)" value="${esc(draft.n)}">
+        <label>별점</label>
+        <div class="lcd-stars" role="radiogroup" aria-label="별점 선택">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${PAGER.stars===i}" aria-label="${i}점" data-star="${i}" class="${i<=PAGER.stars?"on":""}">★</button>`).join("")}</div>
+        <label for="pgText">메시지</label>
+        <textarea id="pgText" rows="2" maxlength="80" placeholder="이 작품, 그때 어땠나요?">${esc(draft.t)}</textarea>
+        <div class="codes" aria-label="삐삐 숫자 암호 넣기"><button type="button" data-code="486">486 사랑해</button><button type="button" data-code="1004">1004 천사</button><button type="button" data-code="8282">8282 빨리빨리</button></div>
+        <div class="lcd-foot"><span class="err" id="pgMsg" aria-live="polite"></span><span id="pgCount">${draft.t.length}/80</span></div>
+      </div>
+      <div class="pg-keys"><span class="note">후기는 이 브라우저에만<br>저장됩니다.</span><button type="button" id="pgClear">지우기</button><button type="submit" class="send">전송 ▶</button></div>
+    </form>
+    <div class="more" id="more"><button type="button" id="moreBtn"><i>▼</i> 아래에 별점 · 후기 · 후기 쓰기가 있어요</button></div>
+    <div class="dr-end"></div>`;
+  dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
+  dr.scrollTop=prevScroll;
+  if(!keep)$("#closeDr").focus({preventScroll:true});
+  $("#closeDr").onclick=closeItem;
+  $("#wishBtn").onclick=()=>{S.wish.has(x.id)?S.wish.delete(x.id):S.wish.add(x.id);store.set("r2k-wish",[...S.wish]);renderWish();if(S.mode==="list")renderList();openItem(x.id,true);$("#wishBtn").focus({preventScroll:true})};
+  $("#moreBtn").onclick=()=>dr.scrollBy({top:dr.clientHeight*.7,behavior:"smooth"});
+  dr.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{PAGER.stars=+b.dataset.star;dr.querySelectorAll("[data-star]").forEach(o=>{const on=+o.dataset.star<=PAGER.stars;o.classList.toggle("on",on);o.setAttribute("aria-checked",+o.dataset.star===PAGER.stars)});$("#pgMsg").textContent=""});
+  const ta=$("#pgText");
+  ta.oninput=()=>{$("#pgCount").textContent=`${ta.value.length}/80`};
+  dr.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{const add=b.dataset.code;if(ta.value.length+add.length+1>80)return;ta.value=(ta.value?ta.value.replace(/\s*$/," "):"")+add;ta.oninput();ta.focus()});
+  $("#pgClear").onclick=()=>{ta.value="";ta.oninput();PAGER.stars=0;dr.querySelectorAll("[data-star]").forEach(o=>{o.classList.remove("on");o.setAttribute("aria-checked","false")});$("#pgMsg").textContent="";ta.focus()};
+  $("#pager").onsubmit=e=>{
+    e.preventDefault();
+    const n=$("#pgName").value.trim(),t=ta.value.trim();
+    if(!PAGER.stars){$("#pgMsg").textContent="★ 별점을 눌러 주세요";return}
+    if(t.length<2){$("#pgMsg").textContent="메시지를 2자 이상 입력해 주세요";ta.focus();return}
+    const all=myReviews();(all[x.id]=all[x.id]||[]).push({n:n||"익명의 삐삐",r:PAGER.stars,t,ts:Date.now()});store.set("r2k-reviews",all);
+    if(n)store.set("r2k-nick",n);
+    PAGER.stars=0;$("#pgText").value="";
+    openItem(x.id,true);
+    $("#pgMsg").textContent="MESSAGE SENT ✓ 전송 완료";
+    $("#rvHead").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  dr.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="한 번 더 누르면 삭제";return}
+    const all=myReviews();all[x.id]=(all[x.id]||[]).filter(r=>String(r.ts)!==b.dataset.del);store.set("r2k-reviews",all);openItem(x.id,true);
+  });
+  updateMore();
 }
-function closeItem(){if(!$("#drawer").classList.contains("open"))return;$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#scrim").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function updateMore(){const dr=$("#drawer"),m=$("#more");if(!m)return;m.classList.toggle("done",dr.scrollTop+dr.clientHeight>=dr.scrollHeight-60)}
+$("#drawer").addEventListener("scroll",updateMore,{passive:true});
+window.addEventListener("resize",updateMore);
+function closeItem(){const dr=$("#drawer");if(!dr.classList.contains("open"))return;dr.classList.remove("open");dr.setAttribute("aria-hidden","true");$("#scrim").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 $("#scrim").onclick=closeItem;
 
 /* ---------- search ---------- */
