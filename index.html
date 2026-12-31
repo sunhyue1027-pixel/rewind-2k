@@ -444,7 +444,7 @@ dl.spec dd{margin:0}
       <button type="button" data-mode="list" aria-pressed="false">목록</button>
     </div>
     <div class="cap" aria-live="polite">
-      <div class="k" id="capK">1관 · 1998 — 2001</div>
+      <div class="k" id="capK">1998</div>
       <h1 id="capH">접속</h1>
       <p class="src" id="capS">아날로그 감성, 우리의 시작</p>
       <button type="button" id="capBtn">작품 보기 →</button>
@@ -458,7 +458,7 @@ dl.spec dd{margin:0}
         <button type="button" data-mode="list" aria-pressed="true">목록</button>
       </div>
     </div>
-    <section class="cols" aria-labelledby="colsTitle">
+    <section class="cols" aria-labelledby="colsTitle" hidden>
       <div class="sec-head"><h2 id="colsTitle">컬렉션</h2><span class="label">눌러서 열기</span></div>
       <ul class="col-list" id="colList"></ul>
     </section>
@@ -475,7 +475,7 @@ dl.spec dd{margin:0}
       <div id="out"></div>
     </section>
     <section class="info" id="info" aria-label="사이트 정보">
-      <div><h3>정보</h3><p>REWIND 2K는 1998년부터 2013년까지 해마다 드라마 1편과 영화 1편씩, 그 시절 우리가 사랑했던 32편을 네 개의 관(접속 · 첫사랑 · 두근두근 · 로그아웃)에 나눠 건 가상 전시관입니다.</p></div>
+      <div><h3>정보</h3><p>REWIND 2K는 1998년부터 2013년까지 해마다 드라마 1편과 영화 1편씩, 그 시절 우리가 사랑했던 32편을 건 가상 전시관입니다.</p></div>
       <div><h3>관람 안내</h3><ul>
         <li><span>이동</span><span>스크롤 · 드래그 · ← →</span></li>
         <li><span>작품 상세</span><span>포스터 클릭</span></li>
@@ -621,7 +621,7 @@ function renderList(){
   else if(S.view==="gallery"){
     const card=x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}<span class="plq"><span class="n">${esc(x.t)}</span><span class="m">${yrLabel(x)} · ${esc(x.by.replace("감독 ",""))}</span></span></button>`;
     const yrs=[...new Set(list.map(x=>x.y))];
-    out.innerHTML=yrs.map(y=>{const h=HALLS.find(h=>h.from===y);return (h?`<h3 class="hallhead"><b>${h.no}. ${h.n}</b><span>${h.from} — ${h.to} · ${esc(h.sub)}</span></h3>`:"")+`<section class="yband"><div class="yhead"><b>${y}</b><i>${esc(YEAR_SUB[y]||"")}</i></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div></section>`}).join("");
+    out.innerHTML=yrs.map(y=>{return `<section class="yband"><div class="yhead"><b>${y}</b></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div></section>`}).join("");
   }
   else if(false){
     out.innerHTML=`<div class="grid">${list.map(x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}
@@ -677,10 +677,9 @@ function yearCanvas(y,n){
   g.fillStyle="#ffffff";g.fillRect(0,0,400,560);g.fillStyle="#111111";
   g.font="500 15px Unbounded, sans-serif";g.fillText("YEAR",34,62);
   g.font="118px NeoDunggeunmo, monospace";g.fillText(String(y),28,192);
-  g.font="700 30px 'Gowun Batang', serif";g.fillText(YEAR_SUB[y]||"",36,252);
-  g.font="22px 'Noto Sans KR', sans-serif";g.fillStyle="#444";g.fillText(`드라마 · 영화 ${n}편`,36,292);
-  g.fillStyle="#111";g.fillRect(36,330,40,2);
-  const q=(QUOTES[y]||[""])[0];g.font="italic 22px 'Gowun Batang', serif";wrapLines(g,"“"+q+"”",330).slice(0,4).forEach((l,i)=>g.fillText(l,36,380+i*32));
+  g.font="22px 'Noto Sans KR', sans-serif";g.fillStyle="#444";g.fillText(`드라마 · 영화 ${n}편`,36,250);
+  g.fillStyle="#111";g.fillRect(36,290,40,2);
+  const q=(QUOTES[y]||[""])[0];g.font="italic 22px 'Gowun Batang', serif";wrapLines(g,"“"+q+"”",330).slice(0,5).forEach((l,i)=>g.fillText(l,36,340+i*32));
   return c;
 }
 function hallCanvas(h){
@@ -866,7 +865,7 @@ function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=[];let lastY=null;
-  list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h)items.push({hall:h});items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
+  list.forEach(x=>{if(x.y!==lastY){items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
   items.push({end:true});
   G.items=items;G.base=items.length;G.step=Math.PI*2/items.length;
   G.hits=[];
@@ -888,7 +887,6 @@ function buildWall(){
     }
     G.group.add(g);
   });
-  buildHalls();
 }
 const wrapA=a=>{const t=Math.PI*2;return ((a%t)+t)%t};
 const clampI=i=>{const n=G.items.length;return ((i%n)+n)%n};
@@ -938,7 +936,7 @@ function caption(it){
   if(it.end){$("#capK").textContent="EXIT · LOG OUT";$("#capH").textContent="우리의 청춘은 드라마가 되었고, 그 드라마는 추억이 되었다.";src.textContent="그 시절 우리가 사랑했던 K-DRAMA · 1998 — 2013";btn.textContent="목록으로 보기 →";return}
   if(it.hall){const h=it.hall;$("#capK").textContent=`${h.no} · ${h.from} — ${h.to}`;$("#capH").textContent=h.n;src.textContent=h.sub;btn.textContent=`${h.no} 작품 목록 →`;return}
   const y=it.year||it.x.y,q=QUOTES[y]||["",""];
-  $("#capK").textContent=`${YEAR_SUB[y]} · ${y}`;
+  $("#capK").textContent=String(y);
   $("#capH").textContent=`“${q[0]}”`;src.textContent=`— ${q[1]}`;
   btn.textContent=it.x?`《${it.x.t}》 작품 보기 →`:"이 해의 작품 목록 →";
 }
@@ -1007,7 +1005,6 @@ function openItem(id,keep){
     <h3>${S.ver?`${v.c}판 소개`:"줄거리"}</h3><p>${esc(v.d)}</p>
     ${v.s?`<h3>그때 그 장면</h3><p class="scene">${esc(v.s)}</p>`:""}
     ${v.ln?`<h3>이 대사 안 해 본 사람 있나?</h3><p class="scene line">“${esc(v.ln)}”</p>`:""}
-    <div class="tags">${x.col.filter(c=>/^h[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
     <h3 id="rvHead">관객 후기</h3>
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag me">내 후기</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
     <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
@@ -1109,7 +1106,7 @@ function insertTape(){
   setTimeout(()=>{deck.classList.remove("open");$("#dkText").textContent="CLOSE"},t);t+=REDUCED?0:600;
   setTimeout(()=>{
     deck.classList.add("playing");tape.classList.add("spin");
-    $("#dkText").textContent="▶ SIDE A · 1관. 접속";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
+    $("#dkText").textContent="▶ SIDE A · 1998 — 2013";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
     let n=0;const iv=setInterval(()=>{n+=3;$("#dkCount").textContent=String(n).padStart(3,"0");if(n>=60)clearInterval(iv)},40);
   },t);t+=REDUCED?400:1500;
   setTimeout(()=>{
