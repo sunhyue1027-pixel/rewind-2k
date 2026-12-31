@@ -324,21 +324,25 @@ dl.spec dd{margin:0}
 .gate h1{margin:8px 0 4px;font-family:var(--f-serif);font-weight:700;font-size:clamp(22px,3vw,30px);text-wrap:balance}
 .gate-sub{margin:0;font-family:var(--f-serif);color:var(--muted)}
 .gate-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,52px);margin:22px 0 10px;flex-wrap:wrap;min-height:250px}
-.deck{width:300px;flex:none;border-radius:18px;padding:12px 14px 14px;background:linear-gradient(160deg,#e9ecf1,#b8bec9 70%,#9aa1ad);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 18px 26px -14px rgba(0,0,0,.45)}
-.dk-top{display:flex;justify-content:space-between;font-family:var(--f-display);font-size:9px;letter-spacing:.16em;color:#4a505c;margin-bottom:8px}
-.dk-door{position:relative;height:150px;border-radius:10px;background:linear-gradient(#2c2f36,#1c1e23);box-shadow:inset 0 4px 12px rgba(0,0,0,.7);display:grid;place-items:center;overflow:hidden}
-.dk-door::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),rgba(120,140,170,.12);border:2px solid rgba(255,255,255,.18);transform:translateY(-104%);transition:transform .6s cubic-bezier(.3,1.3,.5,1);z-index:3;pointer-events:none}
-.deck.closed .dk-door::after{transform:none}
-.dk-hint{font-family:var(--f-display);font-size:11px;letter-spacing:.4em;color:rgba(255,255,255,.25)}
-.dk-panel{margin-top:10px}
-.dk-lcd{display:flex;justify-content:space-between;gap:8px;background:#b9d0a5;border-radius:6px;padding:4px 8px;box-shadow:inset 0 2px 5px rgba(0,0,0,.35);font-family:var(--f-osd);font-size:18px;color:#1f3317;white-space:nowrap;overflow:hidden}
+.deck{width:300px;flex:none;perspective:1100px}
+.dk-body{position:relative;border-radius:20px;padding:12px 14px 14px;background:linear-gradient(160deg,#f6f3ec,#e6dfd2 68%,#d8cfbf);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.06),6px 8px 0 #c9bfad,6px 8px 0 1px rgba(0,0,0,.06),14px 26px 30px -14px rgba(60,45,30,.45);transform:rotateX(6deg) rotateY(-12deg);transform-style:preserve-3d}
+.dk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--f-display);font-size:9px;letter-spacing:.16em;color:#7a7062;margin-bottom:9px}
+.dk-led{width:7px;height:7px;border-radius:50%;background:#9a9288;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.deck.playing .dk-led{background:#e86b6b;box-shadow:0 0 6px #e86b6b}
+.dk-bay{position:relative;height:156px;border-radius:12px;background:radial-gradient(120% 90% at 50% 20%,#3a3835,#1f1e1c);box-shadow:inset 0 5px 14px rgba(0,0,0,.75);perspective:520px}
+.dk-door{position:absolute;inset:7px;border-radius:9px;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.35,1.45,.55,1);background:rgba(60,56,52,.38);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 2px 0 rgba(0,0,0,.4)}
+.deck.open .dk-door{transform:rotateX(-34deg)}
+.dk-glass{position:absolute;inset:0;border-radius:9px;background:linear-gradient(140deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%),rgba(255,255,255,.04);pointer-events:none;z-index:3}
+.dk-panel{margin-top:11px}
+.dk-lcd{display:flex;justify-content:space-between;gap:8px;background:#b9cbd9;border-radius:6px;padding:4px 8px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3);font-family:var(--f-osd);font-size:18px;color:#22313b;white-space:nowrap;overflow:hidden}
 .dk-lcd #dkText{font-family:"NeoDunggeunmo",var(--f-osd),monospace;font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.dk-keys{display:flex;gap:4px;margin-top:8px}
-.dk-keys i{flex:1;font-style:normal;height:26px;display:grid;place-items:center;font-size:11px;color:#3b414d;border-radius:4px 4px 6px 6px;background:linear-gradient(#f6f7f9,#c9ced6);box-shadow:0 3px 0 #7b828e;transition:transform .15s,box-shadow .15s}
-.deck.playing #dkPlay{transform:translateY(3px);box-shadow:0 0 0 #7b828e;background:linear-gradient(#ffe36b,#f2b705)}
+.dk-keys{display:flex;gap:4px;margin-top:9px}
+.dk-keys i{flex:1;font-style:normal;height:26px;display:grid;place-items:center;font-size:11px;color:#5d5548;border-radius:4px 4px 7px 7px;background:linear-gradient(#fcfaf5,#e4ddcf);box-shadow:0 4px 0 #b9af9d;transition:transform .15s,box-shadow .15s,background .15s}
+.deck.playing #dkPlay{transform:translateY(4px);box-shadow:0 0 0 #b9af9d;background:linear-gradient(#f1cdc8,#e2aea8)}
+.deck.open #dkEject{transform:translateY(4px);box-shadow:0 0 0 #b9af9d}
 .tape{position:relative;width:264px;height:168px;flex:none;border-radius:9px;cursor:grab;touch-action:none;padding:0;display:block;background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),rgba(46,46,50,.82);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 16px 24px -12px rgba(40,20,20,.55);transition:transform .7s cubic-bezier(.4,1.2,.5,1);z-index:4;color:#2b2520;text-align:left;overflow:visible}
 .tape.drag{cursor:grabbing;transition:none}
-.tape.in{position:absolute;left:50%;top:50%;transition:none;z-index:1;cursor:default}
+.tape.in{position:absolute;left:50%;top:50%;transition:transform .45s cubic-bezier(.3,.7,.4,1);z-index:1;cursor:default}
 .tape.in .tp-ribbon{display:none}
 .sc{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2f2,#8d8d92 70%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .sc::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#555;transform:rotate(35deg)}
@@ -347,11 +351,11 @@ dl.spec dd{margin:0}
 .tp-lines{display:flex;flex-direction:column;justify-content:flex-end;height:46px;padding:0 10px 4px;background:repeating-linear-gradient(transparent 0 13px,rgba(140,115,90,.35) 13px 14px)}
 .tp-title{font-family:var(--f-display);font-weight:900;font-size:14px;line-height:1.1;color:#2b2520}
 .tp-sub{font-family:var(--f-serif);font-size:9.5px;color:#5a5048}
-.tp-band{position:absolute;left:0;right:0;bottom:6px;height:46px;background:#d6a064;display:flex;align-items:center;gap:8px;padding:0 8px}
+.tp-band{position:absolute;left:0;right:0;bottom:6px;height:46px;background:#e2c27a;display:flex;align-items:center;gap:8px;padding:0 8px}
 .tp-side{font-family:var(--f-display);font-weight:900;font-size:15px;color:#2b2520;width:16px;text-align:center}
 .tp-no{font-family:var(--f-osd);font-size:13px;color:#2b2520;margin-left:auto}
 .tp-win{display:flex;align-items:center;justify-content:space-between;flex:1;max-width:150px;margin:0 auto;height:34px;padding:0 10px;border-radius:6px;background:linear-gradient(#24211e,#151311);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
-.tp-arrow{font-size:10px;color:#d6a064}
+.tp-arrow{font-size:10px;color:#e2c27a}
 .reel{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle,#151311 0 4px,transparent 4.5px),repeating-conic-gradient(#f4f1ea 0 22deg,#b9b3a8 22deg 60deg);box-shadow:0 0 0 2px #e9e4da}
 .tp-bottom{position:absolute;left:22%;right:22%;bottom:0;height:30px;background:rgba(18,18,20,.55);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:space-around;padding:0 14%}
 .tp-bottom i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
@@ -483,12 +487,14 @@ dl.spec dd{margin:0}
       <p class="gate-sub">티켓 테이프를 플레이어에 넣으면 전시가 시작됩니다.</p>
     </div>
     <div class="gate-stage">
-      <div class="deck" id="deck" aria-hidden="true">
-        <div class="dk-top"><span>REWIND·2K</span><span>AUTO REVERSE · STEREO</span></div>
-        <div class="dk-door" id="slot"><span class="dk-hint">TAPE</span></div>
-        <div class="dk-panel">
-          <div class="dk-lcd"><span id="dkCount">000</span><span id="dkText">NO TAPE</span></div>
-          <div class="dk-keys"><i>◀◀</i><i id="dkPlay">▶</i><i>▶▶</i><i>■</i><i>⏏</i></div>
+      <div class="deck open" id="deck" aria-hidden="true">
+        <div class="dk-body">
+          <div class="dk-top"><span>REWIND·2K</span><span class="dk-led"></span><span>AUTO REVERSE</span></div>
+          <div class="dk-bay"><div class="dk-door" id="slot"><span class="dk-glass"></span></div></div>
+          <div class="dk-panel">
+            <div class="dk-lcd"><span id="dkCount">000</span><span id="dkText">OPEN · 테이프를 넣어 주세요</span></div>
+            <div class="dk-keys"><i>◀◀</i><i id="dkPlay">▶</i><i>▶▶</i><i>■</i><i id="dkEject">⏏</i></div>
+          </div>
         </div>
       </div>
       <button type="button" class="tape" id="tape" aria-label="티켓 테이프를 플레이어에 넣고 입장하기">
@@ -1081,26 +1087,32 @@ document.addEventListener("keydown",e=>{
 const GATE={busy:false};
 function insertTape(){
   if(GATE.busy)return;GATE.busy=true;
-  const tape=$("#tape"),slot=$("#slot");
-  const d=tape.getBoundingClientRect(),w=slot.getBoundingClientRect();
+  const tape=$("#tape"),door=$("#slot"),deck=$("#deck");
+  const d=tape.getBoundingClientRect(),w=door.getBoundingClientRect();
   const cur=new DOMMatrix(getComputedStyle(tape).transform);
-  const dx=cur.e+(w.left+w.width/2)-(d.left+d.width/2),dy=cur.f+(w.top+w.height/2)-(d.top+d.height/2);
-  const sc=Math.min(w.width*.9/tape.offsetWidth,w.height*.9/tape.offsetHeight);
-  tape.classList.remove("drag");tape.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
-  tape.setAttribute("aria-disabled","true");$("#gateFoot").textContent="티켓을 확인하고 있습니다…";
+  const sc=Math.min(door.clientWidth*.94/tape.offsetWidth,door.clientHeight*.94/tape.offsetHeight);
+  const cx=w.left+w.width/2-(d.left+d.width/2)+cur.e,top=w.top-(d.top+d.height/2)+cur.f;
+  tape.classList.remove("drag");tape.setAttribute("aria-disabled","true");
+  $("#gateFoot").textContent="테이프를 넣는 중…";
+  tape.style.transform=`translate(${cx}px,${top-tape.offsetHeight*sc*.15}px) perspective(600px) rotateX(-34deg) scale(${sc})`;
+  const T1=REDUCED?0:700,T2=REDUCED?0:480,T3=REDUCED?0:600;
   setTimeout(()=>{
-    tape.classList.add("in");tape.style.transform=`translate(-50%,-50%) scale(${sc})`;slot.appendChild(tape);
-    requestAnimationFrame(()=>$("#deck").classList.add("closed"));
+    tape.style.transition="transform .45s cubic-bezier(.4,0,.6,1)";
+    tape.style.transform=`translate(${cx}px,${top+w.height*.52}px) perspective(600px) rotateX(-34deg) scale(${sc})`;
     setTimeout(()=>{
-      $("#deck").classList.add("playing");tape.classList.add("spin");
-      $("#dkText").textContent="▶ SIDE A · 1관. 접속";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
-      let n=0;const t=setInterval(()=>{n+=3;$("#dkCount").textContent=String(n).padStart(3,"0");if(n>=60)clearInterval(t)},40);
-    },REDUCED?0:450);
-  },REDUCED?0:750);
+      tape.style.transition="none";tape.classList.add("in");tape.style.transform=`translate(-50%,-50%) scale(${sc})`;door.appendChild(tape);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{deck.classList.remove("open");$("#dkText").textContent="CLOSE"}));
+      setTimeout(()=>{
+        deck.classList.add("playing");tape.classList.add("spin");
+        $("#dkText").textContent="▶ SIDE A · 1관. 접속";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
+        let n=0;const t=setInterval(()=>{n+=3;$("#dkCount").textContent=String(n).padStart(3,"0");if(n>=60)clearInterval(t)},40);
+      },T3);
+    },T2);
+  },T1);
   setTimeout(()=>{
     try{sessionStorage.setItem("r2k-entered","1")}catch(e){}
     $("#gate").classList.add("leaving");setTimeout(()=>{$("#gate").hidden=true},REDUCED?0:520);
-  },REDUCED?400:2900);
+  },REDUCED?400:T1+T2+T3+1500);
 }
 function initGate(){
   let entered=false;try{entered=sessionStorage.getItem("r2k-entered")==="1"}catch(e){}
