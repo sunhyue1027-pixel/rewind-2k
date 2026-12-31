@@ -65,7 +65,9 @@ nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:
 .cap{position:absolute;z-index:4;left:50%;bottom:clamp(64px,10vh,100px);transform:translateX(-50%);text-align:center;width:min(720px,calc(100% - 32px));pointer-events:none}
 .cap .k{font-family:var(--f-serif);font-size:13px;letter-spacing:.3em;color:var(--muted)}
 .cap h1{font-family:var(--f-serif);font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1.3;margin:4px 0 8px;text-wrap:balance;word-break:keep-all;text-shadow:0 0 18px var(--bg)}
-.cap .k,.cap .src,.cap #capBtn{display:none!important}
+.cap .src,.cap #capBtn{display:none!important}
+.cap .k{font-family:"NeoDunggeunmo",var(--f-body);font-size:15px;letter-spacing:.12em;color:var(--fg);opacity:.8;margin-bottom:2px}
+.cap .k::before,.cap .k::after{content:none!important}
 .cap .kx{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:999px;background:var(--pink);color:#fff;letter-spacing:.16em;font-family:var(--f-display);font-size:10px}
 .cap .k::before,.cap .k::after{content:"✦";font-size:10px}
 .cap h1{font-size:clamp(22px,2.8vw,34px)}
@@ -148,7 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 /* detail modal */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px)}
 .scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;left:50%;top:50%;z-index:41;width:min(800px,calc(100% - 32px));max-height:min(88vh,920px);max-height:min(88dvh,920px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);padding:26px 32px 0;opacity:0;visibility:hidden;transform:translate(-50%,-47%) scale(.97);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+.drawer{position:fixed;left:50%;top:50%;z-index:41;width:min(900px,calc(100% - 32px));max-height:min(88vh,920px);max-height:min(88dvh,920px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);padding:26px 32px 0;opacity:0;visibility:hidden;transform:translate(-50%,-47%) scale(.97);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
 .drawer.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .drawer{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 22%,transparent) transparent}
 .drawer::-webkit-scrollbar{width:6px}
@@ -157,7 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .drawer::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--fg) 40%,transparent)}
 .dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .dr-top button{font-family:var(--f-serif);font-size:15px;border:1px solid var(--fg);border-radius:999px;padding:3px 14px}
-.dr-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:end}
+.dr-hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:30px;align-items:end}
 .dr-hero .poster{aspect-ratio:2/3;width:100%}
 .dr-hero.land{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 .ver-wrap{position:relative;touch-action:pan-y}
@@ -724,7 +726,7 @@ function initGallery(){
   const dl=new THREE.DirectionalLight(0xffffff,.18);dl.position.set(0,20,0);scene.add(dl);
   G.wallMat=new THREE.MeshBasicMaterial({side:THREE.BackSide});
   const wall=new THREE.Mesh(new THREE.CylinderGeometry(R,R,CEIL,160,1,true),G.wallMat);wall.position.y=CEIL/2;scene.add(wall);
-  G.floorMat=new THREE.MeshLambertMaterial();
+  G.floorMat=new THREE.MeshBasicMaterial();
   const floor=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
   G.ceilMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
@@ -749,11 +751,11 @@ function initGallery(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x26272b,panel:0x3a3b40,floor:0x1f2023,ceil:0x26272b,fog:0x26272b,halo:.22,amb:.08,hemi:.42}:{wall:0xf2f1ee,panel:0xffffff,floor:0xdcdad5,ceil:0xf2f1ee,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
+  const c=dark?{wall:0x26272b,panel:0x3a3b40,floor:0x1f2023,ceil:0x1f2023,fog:0x26272b,halo:.22,amb:.08,hemi:.42}:{wall:0xefeeea,panel:0xffffff,floor:0xdcdad5,ceil:0xdcdad5,fog:0xefeeea,halo:1,amb:.16,hemi:.78};
   const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
   const shade=(hx,k)=>{const r=(hx>>16)&255,g=(hx>>8)&255,b=hx&255;return (Math.round(r*k)<<16)|(Math.round(g*k)<<8)|Math.round(b*k)};
-  (G.hallMats||[]).forEach(m=>{const base=dark?shade(m.col,.42):m.col;L(m.wall.color,base);L(m.ceil.color,base);L(m.pillar.color,shade(base,1.04>1?1:1));L(m.door.color,shade(base,.9))});
+  (G.hallMats||[]).forEach(m=>{const base=dark?shade(m.col,.42):m.col;L(m.face.color,base);L(m.edge.color,shade(base,.78));L(m.top.color,shade(base,.92))});
 }
 function disposeGroup(){G.group.children.slice().forEach(o=>{o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material&&m.material!==G.haloMat&&m.material!==G.frameMat&&m.material!==G.panelMat&&m.material!==G.pedMat&&m.material!==G.glassMat){if(m.material.map)m.material.map.dispose();m.material.dispose()}});G.group.remove(o)})}
 function posterCanvas(x,im){
@@ -830,37 +832,49 @@ function labelCanvas(name,h){
   g.fillStyle="#ffffff";g.fillRect(0,0,512,160);g.fillStyle="#141414";g.font="700 56px 'Gowun Batang', serif";g.fillText(name,28,74);
   g.fillStyle="#555";g.font="28px NeoDunggeunmo, monospace";g.fillText(`${h.no} 대표 물건 · ${h.from}–${h.to}`,28,128);return c;
 }
+function hallWallCanvas(h){
+  const c=document.createElement("canvas");c.width=660;c.height=990;const g=c.getContext("2d");
+  const dark=h.id==="h3",ink=dark?"#fbf3f1":"#2a2124",sub=dark?"rgba(251,243,241,.82)":"rgba(42,33,36,.75)";
+  g.fillStyle=ink;g.font="500 34px NeoDunggeunmo, monospace";g.fillText(`HALL ${h.no.replace("관","")} · ${h.from} — ${h.to}`,20,120);
+  g.font="700 170px 'Gowun Batang', serif";g.fillText(h.no,14,320);
+  g.font="700 112px 'Gowun Batang', serif";g.fillText(h.n,18,470);
+  g.font="italic 40px 'Gowun Batang', serif";g.fillStyle=sub;wrapLines(g,h.sub,600).forEach((l,i)=>g.fillText(l,20,560+i*54));
+  g.font="30px 'Noto Sans KR', sans-serif";const years=[];for(let y=h.from;y<=h.to;y++)years.push(y);
+  wrapLines(g,`${years.join(" · ")} — 해마다 드라마 한 편과 영화 한 편을 걸었습니다. 그 시절 그 장면을 따라 천천히 걸어 보세요.`,600).forEach((l,i)=>g.fillText(l,20,720+i*44));
+  return c;
+}
 function buildHalls(){
   G.hallMats=[];const N=G.items.length,st=G.step;
   const idx=G.items.map((it,i)=>it.hall?i:-1).filter(i=>i>=0);
   idx.forEach((hi,k)=>{
-    const h=G.items[hi].hall,aS=ang(hi)+st/2,aE=k<idx.length-1?ang(idx[k+1])+st/2:ang(N-1)-st/2,len=aS-aE;
-    const m={col:HALL_COL[h.id],wall:new THREE.MeshBasicMaterial({side:THREE.BackSide}),ceil:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),pillar:new THREE.MeshLambertMaterial(),door:new THREE.MeshLambertMaterial()};G.hallMats.push(m);
-    const wall=new THREE.Mesh(new THREE.CylinderGeometry(R-.03,R-.03,CEIL,96,1,true,Math.PI/2-aS,len),m.wall);wall.position.y=CEIL/2;G.group.add(wall);
-    const ceil=new THREE.Mesh(new THREE.RingGeometry(PILLAR,R,96,1,aE,len),m.ceil);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL-.01;G.group.add(ceil);
+    const h=G.items[hi].hall,aS=ang(hi)+st/2+OVL,aE=(k<idx.length-1?ang(idx[k+1])+st/2:ang(N-1)-st/2)-(k%2?0:OVL),len=aS-aE;
+    const r=PANEL_R(k),t=PANEL_T,H=PANEL_H;
+    const m={col:HALL_COL[h.id],face:new THREE.MeshBasicMaterial({side:THREE.BackSide}),edge:new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),top:new THREE.MeshLambertMaterial({side:THREE.DoubleSide})};G.hallMats.push(m);
+    const face=new THREE.Mesh(new THREE.CylinderGeometry(r,r,H,96,1,true,Math.PI/2-aS,len),m.face);face.position.y=H/2;G.group.add(face);
+    const back=new THREE.Mesh(new THREE.CylinderGeometry(r+t,r+t,H,96,1,true,Math.PI/2-aS,len),m.edge);back.position.y=H/2;G.group.add(back);
+    const top=new THREE.Mesh(new THREE.RingGeometry(r,r+t,96,1,aE,len),m.top);top.rotation.x=-Math.PI/2;top.scale.y=-1;top.position.y=H;G.group.add(top);
+    [aS,aE].forEach(a=>{const cap=new THREE.Mesh(new THREE.PlaneGeometry(t,H),m.edge);const gr=new THREE.Group();gr.rotation.y=-a;cap.position.set(r+t/2,H/2,0);gr.add(cap);G.group.add(gr)});
   });
   applyTheme();
 }
 const ang=i=>-i*G.step;
-const PW=1.85,PH=2.78;
+const PW=1.9,PH=2.85;
+const PANEL_R=k=>R-.35-(k%2?0:.5),PANEL_T=.3,PANEL_H=4.6,OVL=.028;
 function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=[];let lastY=null;
-  list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h)items.push({hall:h});items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
-  items.push({end:true});
+  let hk=-1;list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h){hk++;items.push({hall:h,hk})}items.push({year:x.y,n:list.filter(z=>z.y===x.y).length,hk});lastY=x.y}items.push({x,hk})});
+  items.push({end:true,hk});
   G.items=items;G.base=items.length;G.step=Math.PI*2/items.length;
   G.hits=[];
   const geoP=new THREE.PlaneGeometry(PW,PH),geoQ=new THREE.PlaneGeometry(.95,.52),geoB=new THREE.BoxGeometry(1,1,1),geoY=new THREE.PlaneGeometry(1.35,1.89);
-  const RB=R-.35,BT=PY+PH/2+.3;
-  const band=new THREE.Mesh(new THREE.CylinderGeometry(RB,RB,BT,240,1,true),G.panelMat);band.material.side=THREE.DoubleSide;band.position.y=BT/2;G.group.add(band);
-  const cap=new THREE.Mesh(new THREE.RingGeometry(RB,R,240),G.panelMat);cap.rotation.x=-Math.PI/2;cap.position.y=BT;G.group.add(cap);
   G.items.forEach((it,i)=>{
     const a=ang(i);const g=new THREE.Group();
-    g.position.set(Math.cos(a)*RB,0,Math.sin(a)*RB);g.lookAt(0,0,0);
+    const RB=PANEL_R(it.hk);g.position.set(Math.cos(a)*RB,0,Math.sin(a)*RB);g.lookAt(0,0,0);
     if(it.year||it.hall||it.end){
-      const cv=it.year?yearCanvas(it.year,it.n):hallCanvas(it.hall);const big=!it.year;
-      const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(cv)}));if(big)m.scale.set(1.45,1.45,1);m.position.set(0,PY-.1,.03);g.add(m);
+      if(it.hall){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3.3),new THREE.MeshBasicMaterial({map:tex(hallWallCanvas(it.hall)),transparent:true}));m.position.set(0,PY+.2,.02);g.add(m)}
+      else{const cv=it.year?yearCanvas(it.year,it.n):hallCanvas(null);const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(cv)}));if(!it.year)m.scale.set(1.45,1.45,1);m.position.set(0,PY-.1,.03);g.add(m)}
     }else{
       const x=it.x;
       const p=new THREE.Mesh(geoP,new THREE.MeshBasicMaterial({map:tex(x._canvas||artCanvas(x))}));p.position.set(0,PY,.03);p.userData.i=i;g.add(p);G.hits.push(p);
@@ -917,9 +931,9 @@ function loop(){
 function caption(it){
   if(!it)return;const btn=$("#capBtn"),src=$("#capS");
   if(it.end){$("#capK").textContent="EXIT · LOG OUT";$("#capH").textContent="우리의 청춘은 드라마가 되었고, 그 드라마는 추억이 되었다.";src.textContent="그 시절 우리가 사랑했던 K-DRAMA · 1998 — 2013";btn.textContent="목록으로 보기 →";return}
-  if(it.hall){const h=it.hall;$("#capK").textContent=`${h.no} · ${h.from} — ${h.to}`;$("#capH").textContent=h.n;src.textContent=h.sub;btn.textContent=`${h.no} 작품 목록 →`;return}
+  if(it.hall){const h=it.hall;$("#capK").textContent=`${h.no} ${h.n}`;$("#capH").textContent=h.n;src.textContent=h.sub;btn.textContent=`${h.no} 작품 목록 →`;return}
   const y=it.year||it.x.y,q=QUOTES[y]||["",""];
-  $("#capK").textContent=`${YEAR_SUB[y]} · ${y}`;
+  {const h=HALLS.find(h=>y>=h.from&&y<=h.to);$("#capK").textContent=h?`${h.no} ${h.n}`:""}
   $("#capH").textContent=`“${q[0]}”`;src.textContent=`— ${q[1]}`;
   btn.textContent=it.x?`《${it.x.t}》 작품 보기 →`:"이 해의 작품 목록 →";
 }
@@ -1004,7 +1018,7 @@ function openItem(id,keep){
   const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
   dr.innerHTML=`
-    <div class="win-title"><span class="wt-ic" aria-hidden="true"></span><span class="wt-t">${esc(v.t)}.txt - 작품 정보</span><span class="wt-btns"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
+    <div class="win-title"><span class="wt-ic" aria-hidden="true"></span><span class="wt-t">${esc(v.t)}.txt - 작품 정보</span><span class="wt-btns"><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
     <div class="win-menu" aria-hidden="true"><span><u>파</u>일(F)</span><span><u>편</u>집(E)</span><span><u>보</u>기(V)</span><span><u>도</u>움말(H)</span></div>
     <div class="win-body" id="winBody">
     <div class="dr-hero${v._src&&v._asp>.85?" land":""}"><div class="ver-wrap" id="verWrap">${poster(v)}${vs.length>1?`<button type="button" class="ver-nav prev" data-ver="${S.ver-1}" aria-label="이전 버전 포스터">‹</button><button type="button" class="ver-nav next" data-ver="${S.ver+1}" aria-label="다음 버전 포스터">›</button>`:""}</div><div>
@@ -1019,7 +1033,7 @@ function openItem(id,keep){
       <dt>출연</dt><dd>${esc(v.cast)}</dd>
     </dl>
     <h3>${S.ver?`${v.c}판 소개`:"줄거리"}</h3><p>${esc(v.d)}</p>
-    ${v.s?`<h3>그때 그 장면</h3><p class="scene">${esc(v.s)}</p>`:""}
+    ${v.s?`<h3>${/^["“]/.test(v.s)?"이거 안 따라 한 사람 있나?":"그때 그 장면"}</h3><p class="scene">${esc(v.s)}</p>`:""}
     <div class="tags">${x.col.filter(c=>/^h[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
     <h3 id="rvHead">관객 후기 <small>예시 후기는 사이트에서 만든 샘플입니다</small></h3>
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag${r.mine?" me":""}">${r.mine?"내 후기":"예시 후기"}</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
