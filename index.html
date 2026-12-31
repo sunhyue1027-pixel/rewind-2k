@@ -99,18 +99,15 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .yhead{display:flex;flex-direction:column}
 .yhead b{font-family:var(--f-serif);font-size:44px;line-height:1}
 .yhead i{font-family:var(--f-serif);font-size:17px;color:var(--muted);margin-top:6px}
-.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.yband .poster.has-img{aspect-ratio:1.87}
-.yband .poster.has-img .pimg{object-fit:cover}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,210px))}
 .card{text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
 .poster{aspect-ratio:2/3;max-width:100%;width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transition:transform .25s ease}
 .card .poster{margin:0}
 .card:hover .poster{transform:translateY(-4px)}
 .poster::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);pointer-events:none}
-.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
-.poster .pimg-bg{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;object-fit:cover;filter:blur(14px) brightness(.75);z-index:0}
+.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .poster.has-img::before{display:none}
-.poster.has-img > :not(.pimg):not(.pimg-bg):not(.wish){visibility:hidden}
+.poster.has-img > :not(.pimg):not(.wish){visibility:hidden}
 .poster .pt{display:flex;justify-content:space-between;font-family:var(--f-osd);font-size:16px;line-height:1;position:relative}
 .poster .pt .fmt{border:1px solid currentColor;border-radius:2px;padding:1px 4px}
 .poster .ttl{font-family:var(--f-kr);font-size:clamp(20px,2.2vw,28px);line-height:1.08;letter-spacing:-.02em;position:relative;text-wrap:balance;word-break:keep-all}
@@ -147,9 +144,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .dr-top button{font-family:var(--f-serif);font-size:15px;border:1px solid var(--fg);border-radius:999px;padding:3px 14px}
 .dr-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:end}
 .dr-hero .poster{margin:0}
-.dr-hero:has(.poster.has-img){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
-.dr-hero .poster.has-img{aspect-ratio:1.87;width:100%}
-.dr-hero .poster.has-img .pimg{object-fit:cover}
 .dr-hero .poster .ttl{font-size:22px}
 .dr-hero .poster .yr{font-size:58px}
 .dr-hero h2{font-family:var(--f-serif);font-size:34px;line-height:1.15;margin:0;word-break:keep-all;text-wrap:balance}
@@ -217,8 +211,7 @@ dl.spec dd{margin:0}
 @media (max-width:560px){
   .drawer{width:calc(100% - 16px);padding:20px 18px 0;max-height:92dvh;border-radius:16px}
   .more{margin-inline:-18px}
-  .dr-hero,.dr-hero:has(.poster.has-img){grid-template-columns:minmax(0,1fr);gap:14px}
-  .dr-hero .poster:not(.has-img){width:140px}
+  .dr-hero{grid-template-columns:140px minmax(0,1fr);gap:16px}
   .dr-hero h2{font-size:24px}
 }
 
@@ -442,8 +435,8 @@ const byRegion=x=>S.region==="ALL"||regOf(x)===S.region;
 /* ---------- HTML poster (list mode, drawer) ---------- */
 function poster(x){
   const [a,b,ink]=P[x.p%P.length];
-  const im=x.img?`<img class="pimg-bg" src="posters/${x.img}.jpg" alt="" loading="lazy"><img class="pimg" src="posters/${x.img}.jpg" alt="${esc(x.t)} 포스터" loading="lazy" onerror="const p=this.parentNode;p.classList.remove('has-img');p.querySelectorAll('img').forEach(e=>e.remove())">`:"";
-  return `<div class="poster${x.img?" has-img":""}" style="--a:${a};--b:${b};--ink:${ink}">${im}
+  const im=x._src?`<img class="pimg" src="${x._src}" alt="${esc(x.t)} 포스터">`:"";
+  return `<div class="poster${x._src?" has-img":""}" style="--a:${a};--b:${b};--ink:${ink}">${im}
     <div class="pt"><span>${esc(x.k==="drama"?x.by:x.r)}</span><span class="fmt">${x.k==="drama"?"TV":"FILM"}</span></div>
     ${S.wish.has(x.id)?'<span class="wish" aria-label="찜한 작품">♥</span>':""}
     <div><div class="ttl">${esc(x.t)}</div><div class="orig">${esc(x.o)}</div></div>
@@ -509,11 +502,11 @@ function artCanvas(x){
 }
 function coverCanvas(img){const W=512,H=768,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const s=Math.max(W/img.width,H/img.height);const w=img.width*s,h=img.height*s;g.drawImage(img,(W-w)/2,(H-h)/2,w,h);return c}
 function plaqueCanvas(x){
-  const c=document.createElement("canvas");c.width=360;c.height=200;const g=c.getContext("2d");
-  g.fillStyle="#fbfaf7";g.fillRect(0,0,360,200);
-  g.fillStyle="#1a1a1a";g.font="700 34px 'Gowun Batang', serif";wrapLines(g,x.t,320).slice(0,2).forEach((l,i)=>g.fillText(l,20,52+i*40));
-  g.fillStyle="#6b6a66";g.font="italic 22px 'Gowun Batang', serif";g.fillText(yrLabel(x)+" · "+x.by.replace("감독 ",""),20,152);
-  g.font="18px 'Noto Sans KR', sans-serif";g.fillText(x.k==="drama"?"TV 드라마":"극장 영화",20,182);
+  const c=document.createElement("canvas");c.width=624;c.height=344;const g=c.getContext("2d");
+  g.fillStyle="#fbfaf7";g.fillRect(0,0,624,344);
+  g.fillStyle="#141414";g.font="700 64px 'Gowun Batang', serif";const tl=wrapLines(g,x.t,580).slice(0,2);tl.forEach((l,i)=>g.fillText(l,24,82+i*72));
+  const by=tl.length>1?250:190;g.fillStyle="#5f5e5a";g.font="italic 36px 'Gowun Batang', serif";g.fillText(yrLabel(x)+" · "+x.by.replace("감독 ",""),24,by);
+  g.font="30px 'Noto Sans KR', sans-serif";g.fillText(x.k==="drama"?"TV 드라마":"극장 영화",24,by+52);
   return c;
 }
 function yearCanvas(y,n){
@@ -534,7 +527,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=32, CAM_R=26.6, LOOK=-0.36, PY=2.05, CEIL=5.4;
+const R=32, CAM_R=26.6, LOOK=-0.25, PY=2.05, CEIL=5.4;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -575,58 +568,57 @@ function applyTheme(){
   G.renderer.setClearColor(c.fog);
 }
 function disposeGroup(){G.group.children.slice().forEach(o=>{o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material&&m.material!==G.haloMat&&m.material!==G.frameMat&&m.material!==G.panelMat){if(m.material.map)m.material.map.dispose();m.material.dispose()}});G.group.remove(o)})}
-function curtainCanvas(y,n){
-  const W=1880,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#5e0f1d");bg.addColorStop(.5,"#8b1d2f");bg.addColorStop(1,"#4a0b16");g.fillStyle=bg;g.fillRect(0,0,W,H);
-  for(let x=0;x<W;x+=24){const k=(Math.sin(x/24*1.7)+1)/2;g.fillStyle=`rgba(0,0,0,${.05+k*.22})`;g.fillRect(x,0,12,H);g.fillStyle=`rgba(255,255,255,${.02+k*.05})`;g.fillRect(x+12,0,6,H)}
-  g.fillStyle="rgba(255,230,190,.9)";g.fillRect(0,40,W,4);g.fillRect(0,H-60,W,3);
-  g.textAlign="center";g.fillStyle="#f6e7c8";
-  g.font="700 300px 'Gowun Batang', serif";g.fillText(String(y),W*.5,H*.52);
-  g.font="italic 92px 'Gowun Batang', serif";g.fillText(YEAR_SUB[y]||"",W*.5,H*.52+130);
-  g.font="44px 'Noto Sans KR', sans-serif";g.fillStyle="rgba(246,231,200,.8)";g.fillText(`드라마 2편 · 영화 1편 — ${n}편 전시`,W*.5,H*.52+220);
+function posterCanvas(x,im){
+  const W=1024,H=1536,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  g.fillStyle="#141414";g.fillRect(0,0,W,H);
+  g.save();g.filter="blur(42px)";const s=Math.max(W/im.width,H/im.height)*1.15;g.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);g.restore();
+  g.fillStyle="rgba(10,10,12,.5)";g.fillRect(0,0,W,H);
+  const ih=W*im.height/im.width,iy=Math.round(H*.33);
+  g.drawImage(im,0,iy,W,ih);
+  const fade=(y0,y1,a0,a1)=>{const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,`rgba(10,10,12,${a0})`);gr.addColorStop(1,`rgba(10,10,12,${a1})`);g.fillStyle=gr;g.fillRect(0,y0,W,y1-y0)};
+  fade(iy,iy+60,.55,0);fade(iy+ih-80,iy+ih,0,.6);
+  g.textAlign="center";g.fillStyle="#fff";
+  g.font="500 30px 'Noto Sans KR', sans-serif";g.globalAlpha=.85;g.fillText(`${x.y}  ·  ${x.k==="drama"?x.by+" 드라마":"극장 영화"}`,W/2,112);g.globalAlpha=1;
+  g.font="700 132px 'Gowun Batang', serif";const tl=wrapLines(g,x.t,W-110).slice(0,2);
+  const ty=tl.length>1?250:300;tl.forEach((l,i)=>g.fillText(l,W/2,ty+i*140));
+  g.font="italic 40px 'Gowun Batang', serif";g.globalAlpha=.8;g.fillText(x.o,W/2,iy-34);g.globalAlpha=1;
+  let y=iy+ih+90;
+  g.font="36px 'Noto Sans KR', sans-serif";wrapLines(g,x.cast,W-160).slice(0,2).forEach(l=>{g.fillText(l,W/2,y);y+=52});
+  g.font="italic 38px 'Gowun Batang', serif";g.globalAlpha=.85;y+=26;wrapLines(g,x.s,W-180).slice(0,2).forEach(l=>{g.fillText(l,W/2,y);y+=52});g.globalAlpha=1;
+  g.font="500 22px Unbounded, sans-serif";g.globalAlpha=.6;g.fillText("REWIND 2K  ·  1998 — 2003",W/2,H-64);g.globalAlpha=1;
   return c;
 }
+function preparePosters(){
+  return Promise.all(T.filter(x=>x.img).map(x=>new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>{try{x._canvas=posterCanvas(x,im);x._canvas.toBlob(b=>{if(b)x._src=URL.createObjectURL(b);res()},"image/jpeg",.92)}catch(e){res()}};
+    im.onerror=()=>res();im.src=`posters/${x.img}.jpg`;
+  })));
+}
 const ang=i=>-i*G.step;
+const PW=1.2,PH=1.8;
 function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=[];let lastY=null;
   list.forEach(x=>{if(x.y!==lastY){items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
-  const reps=Math.max(1,Math.floor(Math.PI*2/(items.length*.12)));
+  const reps=Math.max(1,Math.floor(Math.PI*2/(items.length*.1)));
   G.base=items.length;G.items=[];for(let k=0;k<reps;k++)G.items.push(...items);
   const N=G.items.length;G.step=Math.PI*2/N;
-  G.hits=[];G.curtains=[];
-  const geoP=new THREE.PlaneGeometry(1.5,2.25),geoQ=new THREE.PlaneGeometry(.54,.3),geoB=new THREE.BoxGeometry(1,1,1);
-  const IN=CAM_R-4, OUT=R, MID=CAM_R;
-  const curtainGeo=(len,dir)=>{const gm=new THREE.PlaneGeometry(len,CEIL-.05,60,1);gm.translate(dir*len/2,(CEIL-.05)/2,0);const p=gm.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k);p.setZ(k,Math.sin(x*5.2)*.09)}gm.computeVertexNormals();return gm};
+  G.hits=[];
+  const geoP=new THREE.PlaneGeometry(PW,PH),geoQ=new THREE.PlaneGeometry(.78,.43),geoB=new THREE.BoxGeometry(1,1,1),geoY=new THREE.PlaneGeometry(1.1,1.54);
   G.items.forEach((it,i)=>{
-    const a=ang(i);
-    if(it.year){
-      const cv=curtainCanvas(it.year,it.n);const total=OUT-IN,f=(MID-IN)/total;
-      const t1=tex(cv),t2=tex(cv);t1.repeat.set(f,1);t2.repeat.set(1-f,1);t2.offset.set(f,0);
-      const m1=new THREE.MeshLambertMaterial({map:t1,side:THREE.DoubleSide}),m2=new THREE.MeshLambertMaterial({map:t2,side:THREE.DoubleSide});
-      const root=new THREE.Group();root.rotation.y=-a;
-      const inner=new THREE.Group();inner.position.set(IN,0,0);inner.add(new THREE.Mesh(curtainGeo(MID-IN,1),m1));
-      const outer=new THREE.Group();outer.position.set(OUT-.05,0,0);
-      const om=new THREE.Mesh(curtainGeo(OUT-MID,-1),m2);outer.add(om);
-      const rod=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,OUT-IN,8),G.frameMat);rod.rotation.z=Math.PI/2;rod.position.set((IN+OUT)/2,CEIL-.03,0);
-      root.add(inner,outer,rod);G.group.add(root);G.curtains.push({a,inner,outer,open:0});
-      return;
-    }
-    const g=new THREE.Group();
+    const a=ang(i);const g=new THREE.Group();
     g.position.set(Math.cos(a)*(R-.06),0,Math.sin(a)*(R-.06));g.lookAt(0,0,0);
-    const x=it.x;
-    const panel=new THREE.Mesh(geoB,G.panelMat);g.add(panel);
-    const mat=new THREE.MeshBasicMaterial({map:tex(artCanvas(x))});
-    const p=new THREE.Mesh(geoP,mat);p.userData.i=i;g.add(p);G.hits.push(p);
-    const q=new THREE.Mesh(geoQ,new THREE.MeshBasicMaterial({map:tex(plaqueCanvas(x))}));g.add(q);
-    const fit=(w,h)=>{const pw=w+.7,top=PY+h/2+.35,bot=PY-h/2-.7,ph=top-bot;panel.scale.set(pw,ph,.16);panel.position.set(0,bot+ph/2,.08);p.scale.set(w/1.5,h/2.25,1);p.position.set(0,PY,.17);q.position.set(-w/2+.27,PY-h/2-.34,.165)};
-    fit(1.5,2.25);
-    if(x.img){const im=new Image();im.onload=()=>{
-      const asp=im.naturalWidth/im.naturalHeight;let w=1.5,h=2.25;if(asp>=1){w=2.3;h=w/asp}else{w=h*asp}
-      const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);
-      mat.map.dispose();mat.map=tex(c);mat.needsUpdate=true;fit(w,h);
-    };im.src=`posters/${x.img}.jpg`}
+    if(it.year){
+      const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(yearCanvas(it.year,it.n))}));m.position.set(0,PY-.1,.02);g.add(m);
+    }else{
+      const x=it.x;
+      const panel=new THREE.Mesh(geoB,G.panelMat);const pw=PW+.5,top=PY+PH/2+.3,bot=PY-PH/2-.85,ph=top-bot;panel.scale.set(pw,ph,.14);panel.position.set(0,bot+ph/2,.07);g.add(panel);
+      const p=new THREE.Mesh(geoP,new THREE.MeshBasicMaterial({map:tex(x._canvas||artCanvas(x))}));p.position.set(0,PY,.15);p.userData.i=i;g.add(p);G.hits.push(p);
+      const q=new THREE.Mesh(geoQ,new THREE.MeshBasicMaterial({map:tex(plaqueCanvas(x))}));q.position.set(-PW/2+.39,PY-PH/2-.33,.145);g.add(q);
+    }
     G.group.add(g);
   });
 }
@@ -663,18 +655,10 @@ const smooth=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t
 function loop(){
   requestAnimationFrame(loop);
   if(S.mode!=="gallery"||document.hidden)return;
-  const prev=G.theta;
   G.theta+=(G.target-G.theta)*.085;
-  const vel=G.theta-prev,a=G.theta;
+  const a=G.theta;
   G.cam.position.set(Math.cos(a)*CAM_R,1.9,Math.sin(a)*CAM_R);
   const la=a+LOOK;G.cam.lookAt(Math.cos(la)*R,2.0,Math.sin(la)*R);
-  G.curtains.forEach(c=>{
-    let d=wrapA(a-c.a);if(d>Math.PI)d-=Math.PI*2;
-    const want=1-smooth(.04,.3,Math.abs(d));c.open+=(want-c.open)*.18;
-    const sx=1-c.open*.9,sway=Math.max(-.35,Math.min(.35,vel*60))*(1-c.open*.6);
-    c.inner.scale.set(sx,1,1/Math.max(sx,.35));c.outer.scale.set(sx,1,1/Math.max(sx,.35));
-    c.inner.rotation.y=sway;c.outer.rotation.y=-sway;
-  });
   G.renderer.render(G.scene,G.cam);
   const i=curIndex();if(i!==lastCap){lastCap=i;caption(G.items[i])}
 }
@@ -898,5 +882,5 @@ function route(){
 window.addEventListener("hashchange",route);
 const savedTheme=store.get("r2k-theme",null);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 renderWish();
-document.fonts.ready.then(()=>Promise.all(["66px Orbit","500 20px Unbounded","900 40px Unbounded","40px VT323","700 34px 'Gowun Batang'"].map(f=>document.fonts.load(f).catch(()=>{})))).finally(route);
+document.fonts.ready.then(()=>Promise.all(["66px Orbit","500 20px Unbounded","900 40px Unbounded","40px VT323","700 34px 'Gowun Batang'"].map(f=>document.fonts.load(f).catch(()=>{})))).then(preparePosters).finally(route);
 </script>
