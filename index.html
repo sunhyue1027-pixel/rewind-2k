@@ -244,6 +244,60 @@ dl.spec dd{margin:0}
 .gt-keys small{font-size:11px;font-weight:700}
 .gt-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
 
+/* retro desktop window (late-90s PC) */
+.drawer{--bg:#ffffff;--surface:#f3f3f3;--fg:#000000;--muted:#555555;--line:#c3c3c3;color-scheme:light;color:#000;background:#c3c3c3;border:0;border-radius:0;padding:3px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #ffffff,0 34px 70px -24px rgba(0,0,0,.6)}
+.win-title{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 3px 0 6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-family:"NeoDunggeunmo",var(--f-body);font-size:14px}
+.wt-ic{width:16px;height:16px;flex:none;background:linear-gradient(#fff 0 3px,#1084d0 3px 5px,#fff 5px) ;box-shadow:inset 0 0 0 1px #000}
+.wt-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.wt-btns{display:flex;gap:2px}
+.wt-btns button{width:22px;height:20px;display:grid;place-items:center;font-size:13px;line-height:1;color:#000;background:#c3c3c3;font-family:var(--f-body);font-weight:700;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.wt-btns button:active{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #ffffff,inset 2px 2px #808080}
+.wt-btns #closeDr{margin-left:2px}
+.win-menu{flex:none;display:flex;gap:16px;padding:4px 8px;font-size:13px;font-family:"NeoDunggeunmo",var(--f-body)}
+.win-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fff;margin:0 2px;padding:22px 26px 0;box-shadow:inset 1px 1px #808080,inset -1px -1px #ffffff,inset 2px 2px #0a0a0a,inset -2px -2px #dfdfdf;scrollbar-width:thin;scrollbar-color:#9c9c9c #e6e6e6}
+.win-body::-webkit-scrollbar{width:8px}.win-body::-webkit-scrollbar-track{background:#e6e6e6}.win-body::-webkit-scrollbar-thumb{background:#9c9c9c}
+.win-status{flex:none;display:flex;gap:3px;padding:3px 2px 1px;font-size:12px;font-family:"NeoDunggeunmo",var(--f-body)}
+.win-status span{flex:1;padding:2px 6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-status span:last-child{flex:none}
+.drawer .dr-hero h2{font-family:var(--f-body);font-weight:900;letter-spacing:-.02em}
+.drawer h3{font-family:"NeoDunggeunmo",var(--f-body);letter-spacing:.06em;color:#000080}
+.drawer .poster{box-shadow:none;outline:1px solid #808080;outline-offset:2px}
+.drawer .wishbtn,.drawer .tags button,.drawer .ver-tabs button,.drawer .more button{border:0;border-radius:0;background:#c3c3c3;color:#000;font-family:"NeoDunggeunmo",var(--f-body);box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.drawer .wishbtn:active,.drawer .tags button:active,.drawer .ver-tabs button:active,.drawer .more button:active,.drawer .wishbtn[aria-pressed="true"],.drawer .ver-tabs button[aria-selected="true"]{background:#d9d9d9;color:#000;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #ffffff,inset 2px 2px #808080}
+.drawer .ver-nav{border-radius:0;background:#c3c3c3;border:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080}
+.drawer .rv{border-radius:0;background:#fff;border:1px solid #c3c3c3}
+.drawer .more{margin:22px -26px 0;background:linear-gradient(to bottom,transparent,#fff 55%)}
+.drawer .scene{border-left-color:#000080}
+@media (max-width:560px){.win-body{padding:16px 14px 0}.drawer .more{margin-inline:-14px}.win-menu{gap:10px}}
+
+/* review form: a dial-up PC communication terminal (blue screen) */
+.term{margin-top:18px;border:2px solid #c3c3c3;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff}
+.term-head{display:flex;justify-content:space-between;gap:10px;padding:3px 8px;background:#c3c3c3;font-family:"NeoDunggeunmo",var(--f-body);font-size:12px;color:#000}
+.term-scr{background:#0000aa;color:#fff;font-family:"NeoDunggeunmo","Nanum Gothic Coding",monospace;font-size:15px;line-height:1.7;padding:14px 16px 12px}
+.term-scr p{margin:0;max-width:none}
+.t-dim{color:#aaaaff}.t-y{color:#ffff55}
+.t-line{color:#5555ff;overflow:hidden;white-space:nowrap}
+.t-row{display:flex;align-items:center;gap:10px;margin:4px 0}
+.t-row.top{align-items:flex-start}
+.t-row label,.t-row>span:first-child{flex:none;width:72px;color:#55ffff}
+.term input,.term textarea{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed #aaaaff;color:#fff;font:inherit;padding:2px 0;outline:none;resize:none}
+.term input::placeholder,.term textarea::placeholder{color:#7777cc}
+.term input:focus,.term textarea:focus{background:#0000cc;border-bottom-style:solid}
+.term .lcd-stars{display:flex;gap:4px}
+.term .lcd-stars button{font-size:20px;line-height:1;color:#3333aa;padding:0 2px}
+.term .lcd-stars button.on{color:#ffff55}
+.term .codes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 2px;color:#aaaaff;font-size:13px}
+.term .codes button{font:inherit;font-size:13px;color:#fff;border:1px solid #5555ff;padding:0 6px;border-radius:0}
+.term .codes button:hover{background:#5555ff}
+.t-menu{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.t-menu button{font:inherit;color:#55ffff;padding:0 4px}
+.t-menu button:hover,.t-menu button:focus-visible{background:#55ffff;color:#0000aa;outline:none}
+.t-menu #pgCount{margin-left:auto;color:#aaaaff;font-size:13px}
+.t-prompt{color:#fff}
+.t-prompt #pgMsg{color:#ffff55}
+.cur{font-style:normal;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
 /* scroll cue */
 .more{position:sticky;bottom:0;margin:22px -32px 0;padding:30px 0 14px;text-align:center;background:linear-gradient(to bottom,transparent,var(--bg) 55%);pointer-events:none}
 .more button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);background:var(--bg);border-radius:999px;padding:5px 14px;font-family:var(--f-serif);font-size:13px}
@@ -253,7 +307,7 @@ dl.spec dd{margin:0}
 .dr-end{height:26px}
 
 @media (max-width:560px){
-  .drawer{width:calc(100% - 16px);padding:20px 18px 0;max-height:92dvh;border-radius:16px}
+  .drawer{width:calc(100% - 16px);padding:3px;max-height:92dvh;border-radius:16px}
   .more{margin-inline:-18px}
   .dr-hero{grid-template-columns:140px minmax(0,1fr);gap:16px}
   .dr-hero h2{font-size:24px}
@@ -872,7 +926,7 @@ function openItem(id,keep){
   const x=T.find(t=>t.id===id);if(!x)return;
   const dr=$("#drawer");
   if(!dr.classList.contains("open"))lastFocus=document.activeElement;
-  const prevScroll=keep?dr.scrollTop:0;
+  const prevScroll=keep?(($("#winBody")||dr).scrollTop):0;
   const draft=keep?{n:($("#pgName")||{}).value||"",t:($("#pgText")||{}).value||""}:{n:store.get("r2k-nick",""),t:""};
   if(!keep)PAGER.stars=0;
   const on=S.wish.has(x.id);
@@ -882,7 +936,9 @@ function openItem(id,keep){
   const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
   dr.innerHTML=`
-    <div class="dr-top"><span class="label">${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><button type="button" id="closeDr">닫기 ✕</button></div>
+    <div class="win-title"><span class="wt-ic" aria-hidden="true"></span><span class="wt-t">${esc(v.t)}.txt - 작품 정보</span><span class="wt-btns"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
+    <div class="win-menu" aria-hidden="true"><span><u>파</u>일(F)</span><span><u>편</u>집(E)</span><span><u>보</u>기(V)</span><span><u>도</u>움말(H)</span></div>
+    <div class="win-body" id="winBody">
     <div class="dr-hero${v._src&&v._asp>.85?" land":""}"><div class="ver-wrap" id="verWrap">${poster(v)}${vs.length>1?`<button type="button" class="ver-nav prev" data-ver="${S.ver-1}" aria-label="이전 버전 포스터">‹</button><button type="button" class="ver-nav next" data-ver="${S.ver+1}" aria-label="다음 버전 포스터">›</button>`:""}</div><div>
       ${vs.length>1?`<div class="ver-tabs" role="tablist" aria-label="나라별 버전">${vs.map((o,i)=>`<button type="button" role="tab" aria-selected="${i===S.ver}" data-ver="${i}">${o.c} ${o.y}</button>`).join("")}</div>`:""}
       <h2 id="drTitle">${esc(v.t)}</h2><div class="o">${esc(v.o)}${vs.length>1?` · ${v.c}판`:""}</div>
@@ -900,43 +956,37 @@ function openItem(id,keep){
     <h3 id="rvHead">관객 후기 <small>예시 후기는 사이트에서 만든 샘플입니다</small></h3>
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag${r.mine?" me":""}">${r.mine?"내 후기":"예시 후기"}</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
     <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
-    <form class="gotchi" id="pager" novalidate aria-label="후기 작성">
-      <div class="gt-egg">
-        <div class="gt-brand" aria-hidden="true">2K PET</div>
-        <div class="lcd gt-screen">
-          <div class="gt-status" aria-hidden="true"><span>♥♥♥♡</span><span>NO.${String(mine.length+1).padStart(2,"0")}</span><span>☀ 12:00</span></div>
-          <div class="gt-pet"><canvas id="petCv" width="16" height="16" aria-hidden="true"></canvas><p id="petSay" aria-live="polite">별점을 주면 기뻐해요</p></div>
-          <label for="pgName">이름</label>
-          <input id="pgName" maxlength="12" placeholder="닉네임 (예: 별빛소녀)" value="${esc(draft.n)}">
-          <label>별점</label>
-          <div class="lcd-stars" role="radiogroup" aria-label="별점 선택">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${PAGER.stars===i}" aria-label="${i}점" data-star="${i}" class="${i<=PAGER.stars?"on":""}">★</button>`).join("")}</div>
-          <label for="pgText">후기</label>
-          <textarea id="pgText" rows="2" maxlength="80" placeholder="이 작품, 그때 어땠나요?">${esc(draft.t)}</textarea>
-          <div class="codes" aria-label="이모티콘 넣기"><button type="button" data-code="^^">^^</button><button type="button" data-code="ㅠㅠ">ㅠㅠ</button><button type="button" data-code="♡">♡</button><button type="button" data-code="ㅋㅋ">ㅋㅋ</button><button type="button" data-code="(*^^*)">(*^^*)</button></div>
-          <div class="lcd-foot"><span class="err" id="pgMsg" aria-live="polite"></span><span id="pgCount">${draft.t.length}/80</span></div>
-        </div>
-        <div class="gt-keys">
-          <button type="button" id="gtA" aria-label="별점 하나씩 올리기"><span>A</span><small>별점</small></button>
-          <button type="submit" id="gtB" aria-label="후기 저장"><span>B</span><small>저장</small></button>
-          <button type="button" id="pgClear" aria-label="입력 지우기"><span>C</span><small>지움</small></button>
-        </div>
+    <form class="term" id="pager" novalidate aria-label="후기 작성">
+      <div class="term-head"><span>■ 통신 에뮬레이터</span><span>접속됨 · 14400bps</span></div>
+      <div class="term-scr">
+        <p class="t-dim">ATDT 01410 … CONNECT 14400</p>
+        <p>REWIND 2K 통신망에 오신 것을 환영합니다.</p>
+        <p class="t-y">[감상평 게시판] 《${esc(x.t)}》 · 글 ${all.length}개</p>
+        <p class="t-line" aria-hidden="true">────────────────────────────────</p>
+        <div class="t-row"><label for="pgName">대화명 &gt;</label><input id="pgName" maxlength="12" placeholder="닉네임 (예: 별빛소녀)" value="${esc(draft.n)}"></div>
+        <div class="t-row"><span>별점&nbsp;&nbsp; &gt;</span><span class="lcd-stars" role="radiogroup" aria-label="별점 선택">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${PAGER.stars===i}" aria-label="${i}점" data-star="${i}" class="${i<=PAGER.stars?"on":""}">★</button>`).join("")}</span></div>
+        <div class="t-row top"><label for="pgText">내용&nbsp;&nbsp; &gt;</label><textarea id="pgText" rows="3" maxlength="80" placeholder="이 작품, 그때 어땠나요?">${esc(draft.t)}</textarea></div>
+        <div class="codes" aria-label="특수문자 넣기"><span>특수문자:</span><button type="button" data-code="^^">^^</button><button type="button" data-code="ㅠㅠ">ㅠㅠ</button><button type="button" data-code="♡">♡</button><button type="button" data-code="ㅋㅋ">ㅋㅋ</button><button type="button" data-code="(*^^*)">(*^^*)</button></div>
+        <p class="t-line" aria-hidden="true">────────────────────────────────</p>
+        <div class="t-menu"><button type="submit">[1] 글 올리기</button><button type="button" id="pgClear">[2] 다시 쓰기</button><span id="pgCount">${draft.t.length}/80</span></div>
+        <p class="t-prompt">선택 &gt; <span id="pgMsg" aria-live="polite"></span><i class="cur" aria-hidden="true">_</i></p>
       </div>
       <p class="gt-note">후기는 이 브라우저에만 저장됩니다.</p>
     </form>
     <div class="more" id="more"><button type="button" id="moreBtn"><i>▼</i> 아래에 별점 · 후기 · 후기 쓰기가 있어요</button></div>
-    <div class="dr-end"></div>`;
+    <div class="dr-end"></div>
+    </div>
+    <div class="win-status"><span>${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><span>후기 ${all.length}개</span><span>REWIND 2K</span></div>`;
   dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
-  dr.scrollTop=prevScroll;
+  const wb=$("#winBody");wb.scrollTop=prevScroll;wb.addEventListener("scroll",updateMore,{passive:true});
   if(!keep)$("#closeDr").focus({preventScroll:true});
   $("#closeDr").onclick=closeItem;
   dr.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{S.ver=((+b.dataset.ver)%vs.length+vs.length)%vs.length;openItem(x.id,true)});
   if(vs.length>1){const vw=$("#verWrap");let sx=null;vw.addEventListener("pointerdown",e=>{sx=e.clientX});vw.addEventListener("pointerup",e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){S.ver=((S.ver+(d<0?1:-1))%vs.length+vs.length)%vs.length;openItem(x.id,true)}})}
   $("#wishBtn").onclick=()=>{S.wish.has(x.id)?S.wish.delete(x.id):S.wish.add(x.id);store.set("r2k-wish",[...S.wish]);renderWish();if(S.mode==="list")renderList();openItem(x.id,true);$("#wishBtn").focus({preventScroll:true})};
-  $("#moreBtn").onclick=()=>dr.scrollBy({top:dr.clientHeight*.7,behavior:"smooth"});
-  const setStars=n=>{PAGER.stars=n;dr.querySelectorAll("[data-star]").forEach(o=>{o.classList.toggle("on",+o.dataset.star<=n);o.setAttribute("aria-checked",+o.dataset.star===n)});$("#pgMsg").textContent="";petMood(n)};
+  $("#moreBtn").onclick=()=>wb.scrollBy({top:wb.clientHeight*.7,behavior:"smooth"});
+  const setStars=n=>{PAGER.stars=n;dr.querySelectorAll("[data-star]").forEach(o=>{o.classList.toggle("on",+o.dataset.star<=n);o.setAttribute("aria-checked",+o.dataset.star===n)});$("#pgMsg").textContent=""};
   dr.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>setStars(+b.dataset.star));
-  $("#gtA").onclick=()=>setStars(PAGER.stars%5+1);
-  petMood(PAGER.stars);
   const ta=$("#pgText");
   ta.oninput=()=>{$("#pgCount").textContent=`${ta.value.length}/80`};
   dr.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{const add=b.dataset.code;if(ta.value.length+add.length+1>80)return;ta.value=(ta.value?ta.value.replace(/\s*$/," "):"")+add;ta.oninput();ta.focus()});
@@ -944,13 +994,13 @@ function openItem(id,keep){
   $("#pager").onsubmit=e=>{
     e.preventDefault();
     const n=$("#pgName").value.trim(),t=ta.value.trim();
-    if(!PAGER.stars){$("#pgMsg").textContent="★ 별점을 눌러 주세요";return}
-    if(t.length<2){$("#pgMsg").textContent="후기를 2자 이상 입력해 주세요";petMood(1,"배고파요… 후기를 주세요");ta.focus();return}
+    if(!PAGER.stars){$("#pgMsg").textContent="별점을 먼저 선택하세요.";return}
+    if(t.length<2){$("#pgMsg").textContent="내용을 2자 이상 입력하세요.";ta.focus();return}
     const all=myReviews();(all[x.id]=all[x.id]||[]).push({n:n||"익명의 관람객",r:PAGER.stars,t,ts:Date.now()});store.set("r2k-reviews",all);
     if(n)store.set("r2k-nick",n);
     PAGER.stars=0;$("#pgText").value="";
     openItem(x.id,true);
-    $("#pgMsg").textContent="SAVED ✓ 저장 완료";petMood(5,"냠냠! 후기 고마워요 ♡",true);
+    $("#pgMsg").textContent="글이 등록되었습니다. 감사합니다 ^^";
     $("#rvHead").scrollIntoView({behavior:"smooth",block:"start"});
   };
   dr.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
@@ -959,7 +1009,7 @@ function openItem(id,keep){
   });
   updateMore();
 }
-function updateMore(){const dr=$("#drawer"),m=$("#more");if(!m)return;m.classList.toggle("done",dr.scrollTop+dr.clientHeight>=dr.scrollHeight-60)}
+function updateMore(){const b=$("#winBody"),m=$("#more");if(!m||!b)return;m.classList.toggle("done",b.scrollTop+b.clientHeight>=b.scrollHeight-60)}
 $("#drawer").addEventListener("scroll",updateMore,{passive:true});
 window.addEventListener("resize",updateMore);
 function closeItem(){const dr=$("#drawer");if(!dr.classList.contains("open"))return;dr.classList.remove("open");dr.setAttribute("aria-hidden","true");$("#scrim").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
