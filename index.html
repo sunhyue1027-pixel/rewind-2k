@@ -64,6 +64,7 @@ nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:
 .cap{position:absolute;z-index:4;left:50%;bottom:clamp(64px,10vh,100px);transform:translateX(-50%);text-align:center;width:min(720px,calc(100% - 32px));pointer-events:none}
 .cap .k{font-family:var(--f-serif);font-size:13px;letter-spacing:.3em;color:var(--muted)}
 .cap h1{font-family:var(--f-serif);font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1.3;margin:4px 0 8px;text-wrap:balance;word-break:keep-all;text-shadow:0 0 18px var(--bg)}
+.cap .src{margin:-2px 0 8px;font-family:var(--f-serif);font-style:italic;font-size:14px;color:var(--muted)}
 .cap button{pointer-events:auto;font-family:var(--f-serif);font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .nav-arrows{position:absolute;z-index:4;right:max(30px,env(safe-area-inset-right,0px));bottom:clamp(110px,16vh,150px);display:flex;gap:10px}
 .nav-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-items:center;font-size:16px}
@@ -94,12 +95,16 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .subview button[aria-pressed="true"]{color:var(--fg);text-decoration:underline;text-underline-offset:5px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 18px}
+.hallhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:34px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+.hallhead:first-child{margin-top:0}
+.hallhead b{font-family:var(--f-serif);font-size:28px}
+.hallhead span{font-size:13px;color:var(--muted)}
 .yband{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:22px;border-top:1px solid var(--line)}
 .yband:first-child{border-top:0;padding-top:0}
 .yhead{display:flex;flex-direction:column}
 .yhead b{font-family:var(--f-serif);font-size:44px;line-height:1}
 .yhead i{font-family:var(--f-serif);font-size:17px;color:var(--muted);margin-top:6px}
-.grid.g3{grid-template-columns:repeat(3,minmax(0,210px))}
+.grid.g3{grid-template-columns:repeat(2,minmax(0,210px))}
 .card{text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
 .poster{aspect-ratio:2/3;max-width:100%;width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transition:transform .25s ease}
 .card .poster{margin:0}
@@ -356,8 +361,9 @@ dl.spec dd{margin:0}
       <button type="button" data-mode="list" aria-pressed="false">목록</button>
     </div>
     <div class="cap" aria-live="polite">
-      <div class="k" id="capK">당신은 지나가고 있습니다</div>
-      <h1 id="capH">2003년, 당신은 대장금을 보고 있습니다.</h1>
+      <div class="k" id="capK">1관 · 1998 — 2001</div>
+      <h1 id="capH">접속</h1>
+      <p class="src" id="capS">아날로그 감성, 우리의 시작</p>
       <button type="button" id="capBtn">작품 보기 →</button>
     </div>
     <div class="nav-arrows">
@@ -391,7 +397,7 @@ dl.spec dd{margin:0}
       <div id="out"></div>
     </section>
     <section class="info" id="info" aria-label="사이트 정보">
-      <div><h3>정보</h3><p>REWIND 2K는 1998년부터 2003년까지 해마다 드라마 2편과 영화 1편씩, 한국 대중문화의 황금기를 대표하는 18편을 모은 가상 전시관입니다. 마지막 방에는 그 뒤를 잇는 「궁」과 「꽃보다 남자」를 걸었습니다.</p></div>
+      <div><h3>정보</h3><p>REWIND 2K는 1998년부터 2013년까지 해마다 드라마 1편과 영화 1편씩, 그 시절 우리가 사랑했던 32편을 네 개의 관(접속 · 첫사랑 · 두근두근 · 로그아웃)에 나눠 건 가상 전시관입니다.</p></div>
       <div><h3>관람 안내</h3><ul>
         <li><span>이동</span><span>스크롤 · 드래그 · ← →</span></li>
         <li><span>작품 상세</span><span>포스터 클릭</span></li>
@@ -409,7 +415,7 @@ dl.spec dd{margin:0}
   <div class="gate-box">
     <div class="gate-head">
       <p class="gate-k">REWIND 2K · 특별전</p>
-      <h1 id="gateTitle">1998 — 2003 한국 대중문화의 황금기</h1>
+      <h1 id="gateTitle">1998 — 2013 그 시절 우리가 사랑했던 K-DRAMA</h1>
       <p class="gate-sub">티켓 테이프를 플레이어에 넣으면 전시가 시작됩니다.</p>
     </div>
     <div class="gate-stage">
@@ -425,7 +431,7 @@ dl.spec dd{margin:0}
         <span class="tp-label">
           <span class="tp-row"><b>ADMIT ONE</b><b>SIDE A</b></span>
           <span class="tp-title">REWIND 2K</span>
-          <span class="tp-sub">1998 — 2003 · 한국 대중문화의 황금기</span>
+          <span class="tp-sub">1998 — 2013 · Nostalgia Exhibition</span>
         </span>
         <span class="tp-win"><span class="reel"></span><span class="tp-film"></span><span class="reel"></span></span>
         <span class="tp-foot">No. 2000 · C-60</span>
@@ -446,39 +452,50 @@ dl.spec dd{margin:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const YEAR_SUB={"1998":"The Beginning","1999":"The End of 90s","2000":"Millennium","2001":"Youth & Romance","2002":"Y2K Pop Culture","2003":"The Last Chapter","2006":"Encore","2009":"Remake & Beyond"};
-const COLS = {"y2006":{"n":"2006 Encore","d":"드라마 1편"},"y2009":{"n":"2009 Remake & Beyond","d":"드라마 1편 · 해외판 3편"}, "y1998": { "n": "1998 The Beginning", "d": "드라마 2편 · 영화 1편" }, "y1999": { "n": "1999 The End of 90s", "d": "드라마 2편 · 영화 1편" }, "y2000": { "n": "2000 Millennium", "d": "드라마 2편 · 영화 1편" }, "y2001": { "n": "2001 Youth & Romance", "d": "드라마 2편 · 영화 1편" }, "y2002": { "n": "2002 Y2K Pop Culture", "d": "드라마 2편 · 영화 1편" }, "y2003": { "n": "2003 The Last Chapter", "d": "드라마 2편 · 영화 1편" }, "hallyu": { "n": "It's 2002 and you're watching 한류", "d": "아시아를 흔든 원조 한류 드라마" }, "romcom": { "n": "로코의 시대", "d": "계약 연애, 남장, 정략결혼" }, "tears": { "n": "휴지 한 통 준비", "d": "눈물 없이는 못 보던 멜로" }, "video": { "n": "토요일 비디오 대여점", "d": "동네 대여점 신작 코너의 한국 영화" }, "theater": { "n": "극장 맨 앞줄", "d": "줄 서서 보던 해외 영화" }, "cable": { "n": "케이블 채널 돌리다가", "d": "자막으로 보던 미드와 일드" }, "pink": { "n": "핑크, 그리고 하이힐", "d": "칙릿과 하이틴의 황금기" }, "net": { "n": "PC통신 · 인터넷 소설 원작", "d": "모니터 속 연재가 스크린으로" }, "cine": { "n": "영화제가 사랑한 한국 영화", "d": "장르의 판을 바꾼 작품들" }, "manga": { "n": "만화책에서 튀어나온", "d": "순정만화 원작 드라마" } };
+const HALLS=[{"id":"h1","no":"1관","n":"접속","sub":"아날로그 감성, 우리의 시작","from":1998,"to":2001},{"id":"h2","no":"2관","n":"첫사랑","sub":"설렘, 눈물, 잊을 수 없는 첫사랑","from":2002,"to":2005},{"id":"h3","no":"3관","n":"두근두근","sub":"청춘, 패션, 로맨스의 전성기","from":2006,"to":2009},{"id":"h4","no":"4관","n":"로그아웃","sub":"새로운 사랑, 공감, 다시 만나는 추억","from":2010,"to":2013}];
+const QUOTES={"1998":["사랑을 간직한 채 떠날 수 있게 해 준 당신께 고맙다는 말을 남깁니다.","영화 《8월의 크리스마스》"],"1999":["당신, 부숴 버릴 거야.","드라마 《청춘의 덫》"],"2000":["얼마면 돼? 얼마면 되겠냐?","드라마 《가을동화》"],"2001":["니가 가라, 하와이.","영화 《친구》"],"2002":["꿈은 이루어진다","2002 한일 월드컵 응원 문구"],"2003":["밥은 먹고 다니냐?","영화 《살인의 추억》"],"2004":["이 안에 너 있다.","드라마 《파리의 연인》"],"2005":["너나 잘하세요.","영화 《친절한 금자씨》"],"2006":["나 이대 나온 여자야.","영화 《타짜》"],"2007":["네가 남자건 외계인이건 이제 상관 안 해.","드라마 《커피프린스 1호점》"],"2008":["똥, 덩, 어, 리!","드라마 《베토벤 바이러스》"],"2009":["나만 아니면 돼!","예능 《1박 2일》"],"2010":["이게 최선입니까? 확실해요?","드라마 《시크릿 가든》"],"2011":["바람은 계산하는 것이 아니라 극복하는 것이다.","영화 《최종병기 활》"],"2012":["우리 모두는 누군가의 첫사랑이었다","영화 《건축학개론》 포스터 문구"],"2013":["나 너 좋아하냐?","드라마 《상속자들》"]};
+const YEAR_SUB={"1998":"1관. 접속","1999":"1관. 접속","2000":"1관. 접속","2001":"1관. 접속","2002":"2관. 첫사랑","2003":"2관. 첫사랑","2004":"2관. 첫사랑","2005":"2관. 첫사랑","2006":"3관. 두근두근","2007":"3관. 두근두근","2008":"3관. 두근두근","2009":"3관. 두근두근","2010":"4관. 로그아웃","2011":"4관. 로그아웃","2012":"4관. 로그아웃","2013":"4관. 로그아웃"};
+const COLS = {"h1":{"n":"1관. 접속","d":"1998–2001 · 아날로그 감성, 우리의 시작"},"h2":{"n":"2관. 첫사랑","d":"2002–2005 · 설렘, 눈물, 잊을 수 없는 첫사랑"},"h3":{"n":"3관. 두근두근","d":"2006–2009 · 청춘, 패션, 로맨스의 전성기"},"h4":{"n":"4관. 로그아웃","d":"2010–2013 · 새로운 사랑, 공감, 다시 만나는 추억"}};
 const P = [ // poster palettes [a,b,ink]
   ["#cfe0ff","#8aa6ff","#0c1440"],["#ffd6e8","#ff7fb5","#3b0620"],["#e9e4ff","#a796ff","#1d1250"],["#d8f5ee","#61d1b3","#062c24"],
   ["#fff1c9","#ffbe3d","#3a2400"],["#e6e8ee","#9aa3b8","#121620"],["#1b1f3a","#4b5cff","#e8ecff"],["#2a0f1e","#d7357a","#ffe3ef"],
   ["#0f2a26","#22a88a","#dffaf2"],["#24180a","#d98a1c","#fff0d6"],["#101114","#5a5f6e","#f1f2f6"],["#ffe0d2","#ff8a5c","#3d1404"]
 ];
 const T = [
-  {t:"순풍산부인과",o:"Soonpoong Clinic",y:1998,ye:2000,k:"drama",r:"KR",by:"SBS",cast:"오지명, 선우용여, 박영규, 김성은, 송혜교",col:["y1998"],p:4,img:"soonpoong-clinic",d:"산부인과 원장 오지명 가족과 이웃들의 일상을 그린 시트콤. 김병욱 PD의 대표작으로 저녁 시간대 시트콤 붐을 이끌었습니다.",s:"미달이네 식구가 모인 저녁 식탁.",ord:0},
-  {t:"보고 또 보고",o:"See and See Again",y:1998,ye:1999,k:"drama",r:"KR",by:"MBC",cast:"김지수, 정보석, 윤해영, 허준호",col:["y1998"],p:11,img:"see-and-see-again",d:"자매가 각각 형제와 결혼하는 '겹사돈'으로 얽힌 두 집안의 이야기. 임성한 작가의 일일드라마로 온 가족이 함께 보던 작품입니다.",s:"저녁마다 온 가족이 모이던 일일극.",ord:1},
-  {t:"8월의 크리스마스",o:"Christmas in August",y:1998,k:"movie",r:"KR",by:"감독 허진호",cast:"한석규, 심은하",col:["y1998","video","tears"],p:5,img:"christmas-in-august",d:"시한부 판정을 받고 작은 사진관을 지키는 정원과, 사진을 맡기러 오는 주차단속원 다림. 담담하게 흘러가는 마지막 여름의 사랑 이야기입니다.",s:"사진관 유리창 너머로 보이는 다림.",ord:2},
-  {t:"토마토",o:"Tomato",y:1999,k:"drama",r:"KR",by:"SBS",eps:16,cast:"김희선, 김석훈",col:["y1999","romcom"],p:7,img:"tomato",d:"구두 디자이너를 꿈꾸는 밝은 여주인공 한이와 재벌 2세 세준의 로맨스. 김희선의 헤어핀이 전국적으로 유행했습니다.",s:"머리에 줄줄이 꽂은 '김희선 핀'.",ord:0},
-  {t:"청춘의 덫",o:"Trap of Youth",y:1999,k:"drama",r:"KR",by:"SBS",eps:24,cast:"심은하, 이종원, 유호정, 전광렬",col:["y1999","tears"],p:10,img:"trap-of-youth",d:"출세를 위해 자신과 딸을 버린 연인에게 복수를 결심하는 윤희의 이야기. 김수현 작가가 1978년작을 새로 쓴 작품입니다.",s:"\"당신, 부숴 버릴 거야.\"",ord:1},
-  {t:"쉬리",o:"Shiri",y:1999,k:"movie",r:"KR",by:"감독 강제규",cast:"한석규, 김윤진, 최민식, 송강호",col:["y1999","video","cine"],p:6,img:"shiri",d:"서울에 잠입한 북한 특수공작원과 이를 쫓는 정보요원들의 이야기. '한국형 블록버스터'의 시작을 알린 작품입니다.",s:"수족관 앞의 키싱 구라미.",ord:2},
-  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["y2000","hallyu","tears"],p:11,img:"autumn-in-my-heart",d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\"",ord:0},
-  {t:"이브의 모든 것",o:"All About Eve",y:2000,k:"drama",r:"KR",by:"MBC",eps:20,cast:"채림, 김소연, 장동건, 한재석",col:["y2000"],p:6,img:"all-about-eve",d:"방송국 아나운서 자리를 두고 맞붙는 선미와 영미의 경쟁과 사랑. 야망에 찬 영미 캐릭터가 큰 화제가 되었습니다.",s:"뉴스 스튜디오 앞의 두 라이벌.",ord:1},
-  {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["y2000","video","cine"],p:6,img:"jsa",d:"판문점에서 일어난 총격 사건의 진실을 쫓으며 드러나는 남북 병사들의 우정. 박상연의 소설 'DMZ'가 원작입니다.",s:"초코파이를 나눠 먹던 초소의 밤.",ord:2},
-  {t:"호텔리어",o:"Hotelier",y:2001,k:"drama",r:"KR",by:"MBC",eps:16,cast:"배용준, 송윤아, 김승우, 송혜교",col:["y2001","hallyu"],p:5,img:"hotelier",d:"서울의 한 특급 호텔을 배경으로 호텔리어들과 호텔 인수를 노리는 기업 사냥꾼의 사랑과 일을 그렸습니다.",s:"호텔 로비의 회전문.",ord:0},
-  {t:"아름다운 날들",o:"Beautiful Days",y:2001,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 최지우, 류시원",col:["y2001","hallyu","tears"],p:0,img:"beautiful-days",d:"재벌가의 두 형제와 어린 시절 상처를 품은 연수, 그리고 출생의 비밀이 얽힌 정통 멜로드라마입니다.",s:"피아노 앞에 선 연수.",ord:1},
-  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["y2001","video","net"],p:1,img:"my-sassy-girl",d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\"",ord:2},
-  {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["y2002","hallyu","tears"],p:0,img:"winter-sonata",d:"첫사랑 준상을 사고로 잃은 유진 앞에 그와 똑같이 생긴 남자가 나타납니다. 일본에서 '욘사마' 열풍을 일으키며 한류의 상징이 되었습니다.",s:"남이섬 메타세쿼이아 길, 그리고 목도리.",ord:0},
-  {t:"명랑소녀 성공기",o:"Sunshine Hunting",y:2002,k:"drama",r:"KR",by:"SBS",eps:16,cast:"장나라, 장혁",col:["y2002","romcom"],p:1,img:"sunshine-hunting",d:"시골에서 올라온 씩씩한 소녀 양순과 차가운 재벌 3세 한기태의 로맨틱 코미디. 장나라의 사투리 연기가 사랑받았습니다.",s:"보따리 하나 들고 상경한 양순.",ord:1},
-  {t:"집으로...",o:"The Way Home",y:2002,k:"movie",r:"KR",by:"감독 이정향",cast:"김을분, 유승호",col:["y2002","video","tears"],p:5,img:"the-way-home",d:"도시에서 자란 일곱 살 상우가 말 못 하는 시골 외할머니 집에 맡겨지며 조금씩 마음을 여는 이야기입니다.",s:"외할머니가 정성껏 삶아 준 닭백숙.",ord:2},
-  {t:"올인",o:"All In",y:2003,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 송혜교",col:["y2003","hallyu"],p:9,img:"all-in",d:"프로 갬블러 차민수의 삶에서 모티브를 얻은 김인하의 파란만장한 일대기. 제주도 섭지코지 세트장이 관광 명소가 되었습니다.",s:"섭지코지 언덕 위의 성당 세트.",ord:0},
-  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["y2003","hallyu"],p:4,img:"jewel-in-the-palace",d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\"",ord:1},
-  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["y2003","video","cine"],p:9,img:"memories-of-murder",d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선.",ord:2},
-  {t:"궁",o:"Princess Hours",y:2006,k:"drama",r:"KR",by:"MBC",eps:24,cast:"윤은혜, 주지훈, 김정훈, 송지효",col:["y2006"],p:2,img:"princess-hours",d:"21세기 대한민국이 입헌군주국이라면? 평범한 여고생 채경이 황태자 신과 정략결혼을 하며 궁에 들어갑니다. 박소희 작가의 만화가 원작입니다.",s:"교복 위에 걸친 황실 예복.",ord:0},
-  {t:"꽃보다 남자",o:"Boys Over Flowers",y:2009,k:"drama",r:"KR",by:"KBS2",eps:25,cast:"구혜선, 이민호, 김현중, 김범, 김준",col:["y2009"],p:7,img:"boys-over-flowers",d:"세탁소 집 딸 금잔디가 상위 1% 학생들이 다니는 신화고에 들어가 재벌가 아들 넷의 모임 F4와 부딪히며 벌어지는 이야기. 카미오 요코의 일본 만화가 원작이며, 대만·일본·중국에서도 드라마로 만들어졌습니다.",s:"F4가 처음 등장하는 학교 복도.",ord:0,versions:[
- {c:"대만",t:"유성화원",o:"Meteor Garden",y:2001,by:"CTS",cast:"서희원, 언승욱, 주유민, 오건호, 주효천",img:"meteor-garden-2001",d:"원작 만화를 처음 드라마로 만든 대만판. 아시아에 F4 열풍을 일으켰고, 주연 네 명은 실제 그룹 F4로 데뷔했습니다."},
- {c:"일본",t:"꽃보다 남자",o:"Hana Yori Dango",y:2005,by:"TBS",eps:9,cast:"이노우에 마오, 마츠모토 준, 오구리 슌, 마츠다 쇼타, 아베 츠요시",img:"hana-yori-dango",d:"원작의 나라 일본에서 만든 드라마판. 2007년 시즌 2와 2008년 극장판까지 이어졌습니다."},
- {c:"중국",t:"유성화원",o:"Meteor Garden",y:2018,by:"후난위성TV",cast:"선웨, 왕허디, 관훙, 우시쩌, 량징캉",img:"meteor-garden-2018",d:"대만판의 제목을 이어받아 새롭게 만든 중국판. 원작의 이야기를 2010년대 대학가로 옮겨 왔습니다."}
-]}
+  {t:"순풍산부인과",o:"Soonpoong Clinic",y:1998,ye:2000,k:"drama",r:"KR",by:"SBS",cast:"오지명, 선우용여, 박영규, 김성은, 송혜교",col:["h1"],p:4,img:"soonpoong-clinic",d:"산부인과 원장 오지명 가족과 이웃들의 일상을 그린 시트콤. 김병욱 PD의 대표작으로 저녁 시간대 시트콤 붐을 이끌었습니다.",s:"미달이네 식구가 모인 저녁 식탁.",ord:0},
+  {t:"8월의 크리스마스",o:"Christmas in August",y:1998,k:"movie",r:"KR",by:"감독 허진호",cast:"한석규, 심은하",col:["h1"],p:5,img:"christmas-in-august",d:"시한부 판정을 받고 작은 사진관을 지키는 정원과, 사진을 맡기러 오는 주차단속원 다림. 담담하게 흘러가는 마지막 여름의 사랑 이야기입니다.",s:"사진관 유리창 너머로 보이는 다림.",ord:1},
+  {t:"토마토",o:"Tomato",y:1999,k:"drama",r:"KR",by:"SBS",eps:16,cast:"김희선, 김석훈",col:["h1"],p:7,img:"tomato",d:"구두 디자이너를 꿈꾸는 밝은 여주인공 한이와 재벌 2세 세준의 로맨스. 김희선의 헤어핀이 전국적으로 유행했습니다.",s:"머리에 줄줄이 꽂은 '김희선 핀'.",ord:0},
+  {t:"쉬리",o:"Shiri",y:1999,k:"movie",r:"KR",by:"감독 강제규",cast:"한석규, 김윤진, 최민식, 송강호",col:["h1"],p:6,img:"shiri",d:"서울에 잠입한 북한 특수공작원과 이를 쫓는 정보요원들의 이야기. '한국형 블록버스터'의 시작을 알린 작품입니다.",s:"수족관 앞의 키싱 구라미.",ord:1},
+  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["h1"],p:11,img:"autumn-in-my-heart",d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\"",ord:0},
+  {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["h1"],p:6,img:"jsa",d:"판문점에서 일어난 총격 사건의 진실을 쫓으며 드러나는 남북 병사들의 우정. 박상연의 소설 'DMZ'가 원작입니다.",s:"초코파이를 나눠 먹던 초소의 밤.",ord:1},
+  {t:"호텔리어",o:"Hotelier",y:2001,k:"drama",r:"KR",by:"MBC",eps:16,cast:"배용준, 송윤아, 김승우, 송혜교",col:["h1"],p:5,img:"hotelier",d:"서울의 한 특급 호텔을 배경으로 호텔리어들과 호텔 인수를 노리는 기업 사냥꾼의 사랑과 일을 그렸습니다.",s:"호텔 로비의 회전문.",ord:0},
+  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["h1"],p:1,img:"my-sassy-girl",d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\"",ord:1},
+  {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["h2"],p:0,img:"winter-sonata",d:"첫사랑 준상을 사고로 잃은 유진 앞에 그와 똑같이 생긴 남자가 나타납니다. 일본에서 '욘사마' 열풍을 일으키며 한류의 상징이 되었습니다.",s:"남이섬 메타세쿼이아 길, 그리고 목도리.",ord:0},
+  {t:"집으로...",o:"The Way Home",y:2002,k:"movie",r:"KR",by:"감독 이정향",cast:"김을분, 유승호",col:["h2"],p:5,img:"the-way-home",d:"도시에서 자란 일곱 살 상우가 말 못 하는 시골 외할머니 집에 맡겨지며 조금씩 마음을 여는 이야기입니다.",s:"외할머니가 정성껏 삶아 준 닭백숙.",ord:1},
+  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["h2"],p:4,img:"jewel-in-the-palace",d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\"",ord:0},
+  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["h2"],p:9,img:"memories-of-murder",d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선.",ord:1},
+  {t:"파리의 연인",o:"Lovers in Paris",y:2004,k:"drama",r:"KR",by:"SBS",eps:20,cast:"박신양, 김정은, 이동건",p:7,img:"lovers-in-paris",d:"파리에서 가사도우미로 일하던 유학생 강태영과 재벌 2세 한기주의 신데렐라 로맨스입니다.",s:"\"애기야, 가자.\"",ord:0,col:["h2"]},
+  {t:"내 머리 속의 지우개",o:"A Moment to Remember",y:2004,k:"movie",r:"KR",by:"감독 이재한",cast:"정우성, 손예진",p:0,img:"a-moment-to-remember",d:"젊은 나이에 알츠하이머를 앓게 된 수진과 그녀를 지키는 철수. 일본 드라마 '퓨어 소울'이 원작입니다.",s:"편의점 콜라 한 캔의 첫 만남.",ord:1,col:["h2"]},
+  {t:"내 이름은 김삼순",o:"My Lovely Sam-soon",y:2005,k:"drama",r:"KR",by:"MBC",eps:16,cast:"김선아, 현빈",p:4,img:"my-lovely-sam-soon",d:"서른 살 파티시에 김삼순과 레스토랑 사장 현진헌의 계약 연애. 솔직하고 당당한 여주인공으로 로맨틱 코미디의 공식을 바꿨습니다.",s:"남산 계단의 마지막 장면.",ord:0,col:["h2"]},
+  {t:"웰컴 투 동막골",o:"Welcome to Dongmakgol",y:2005,k:"movie",r:"KR",by:"감독 박광현",cast:"신하균, 정재영, 강혜정",p:3,img:"welcome-to-dongmakgol",d:"한국전쟁 중 길을 잃은 국군과 인민군, 연합군 병사가 외딴 산골 마을 동막골에서 만나며 벌어지는 이야기. 장진의 연극이 원작입니다.",s:"팝콘처럼 쏟아지는 옥수수.",ord:1,col:["h2"]},
+  {t:"궁",o:"Princess Hours",y:2006,k:"drama",r:"KR",by:"MBC",eps:24,cast:"윤은혜, 주지훈, 김정훈, 송지효",col:["h3"],p:2,img:"princess-hours",d:"21세기 대한민국이 입헌군주국이라면? 평범한 여고생 채경이 황태자 신과 정략결혼을 하며 궁에 들어갑니다. 박소희 작가의 만화가 원작입니다.",s:"교복 위에 걸친 황실 예복.",ord:0},
+  {t:"미녀는 괴로워",o:"200 Pounds Beauty",y:2006,k:"movie",r:"KR",by:"감독 김용화",cast:"김아중, 주진모",p:1,img:"200-pounds-beauty",d:"노래 실력은 최고지만 무대 뒤에서 대신 노래하던 한나가 전신 성형 뒤 '제니'로 다시 태어나는 이야기. 일본 만화가 원작입니다.",s:"무대 위에서 부르는 '마리아'.",ord:1,col:["h3"]},
+  {t:"커피프린스 1호점",o:"The 1st Shop of Coffee Prince",y:2007,k:"drama",r:"KR",by:"MBC",eps:17,cast:"윤은혜, 공유",p:3,img:"coffee-prince",d:"생계를 위해 남장을 하고 커피숍에 취직한 고은찬과 사장 최한결. 이선미 작가의 소설이 원작입니다.",s:"홍대 앞 하얀 2층 카페.",ord:0,col:["h3"]},
+  {t:"식객",o:"Le Grand Chef",y:2007,k:"movie",r:"KR",by:"감독 전윤수",cast:"김강우, 임원희, 이하나",p:9,img:"le-grand-chef",d:"조선 마지막 대령숙수의 칼을 두고 열린 요리 대회에서 맞붙는 두 요리사의 이야기. 허영만 작가의 만화가 원작입니다.",s:"한 그릇에 담긴 정성.",ord:1,col:["h3"]},
+  {t:"베토벤 바이러스",o:"Beethoven Virus",y:2008,k:"drama",r:"KR",by:"MBC",eps:18,cast:"김명민, 이지아, 장근석",p:10,img:"beethoven-virus",d:"괴팍한 천재 지휘자 강마에와 저마다 사연을 가진 아마추어 단원들이 오케스트라를 만들어 가는 이야기입니다.",s:"\"똥, 덩, 어, 리!\"",ord:0,col:["h3"]},
+  {t:"과속스캔들",o:"Scandal Makers",y:2008,k:"movie",r:"KR",by:"감독 강형철",cast:"차태현, 박보영, 왕석현",p:11,img:"scandal-makers",d:"잘나가는 라디오 DJ 남현수 앞에 자기가 딸이라는 정남과 손자 기동이 나타나며 벌어지는 코미디입니다.",s:"라디오 부스 앞에 나타난 정남과 기동.",ord:1,col:["h3"]},
+  {t:"꽃보다 남자",o:"Boys Over Flowers",y:2009,k:"drama",r:"KR",by:"KBS2",eps:25,cast:"구혜선, 이민호, 김현중, 김범, 김준",col:["h3"],p:7,img:"boys-over-flowers",d:"세탁소 집 딸 금잔디가 상위 1% 학생들이 다니는 신화고에 들어가 재벌가 아들 넷의 모임 F4와 부딪히며 벌어지는 이야기. 카미오 요코의 일본 만화가 원작이며, 대만·일본·중국에서도 드라마로 만들어졌습니다.",s:"F4가 처음 등장하는 학교 복도.",ord:0,versions:[{"c":"대만","t":"유성화원","o":"Meteor Garden","y":2001,"by":"CTS","cast":"서희원, 언승욱, 주유민, 오건호, 주효천","img":"meteor-garden-2001","d":"원작 만화를 처음 드라마로 만든 대만판. 아시아에 F4 열풍을 일으켰고, 주연 네 명은 실제 그룹 F4로 데뷔했습니다."},{"c":"일본","t":"꽃보다 남자","o":"Hana Yori Dango","y":2005,"by":"TBS","eps":9,"cast":"이노우에 마오, 마츠모토 준, 오구리 슌, 마츠다 쇼타, 아베 츠요시","img":"hana-yori-dango","d":"원작의 나라 일본에서 만든 드라마판. 2007년 시즌 2와 2008년 극장판까지 이어졌습니다."},{"c":"중국","t":"유성화원","o":"Meteor Garden","y":2018,"by":"후난위성TV","cast":"선웨, 왕허디, 관훙, 우시쩌, 량징캉","img":"meteor-garden-2018","d":"대만판의 제목을 이어받아 새롭게 만든 중국판. 원작의 이야기를 2010년대 대학가로 옮겨 왔습니다."}]},
+  {t:"국가대표",o:"Take Off",y:2009,k:"movie",r:"KR",by:"감독 김용화",cast:"하정우, 성동일, 김지석, 김동욱",p:0,img:"take-off",d:"급하게 꾸려진 한국 스키점프 국가대표팀. 저마다 사연 많은 선수들이 하늘을 나는 꿈에 도전합니다.",s:"'Butterfly'가 흐르는 점프 장면.",ord:1,col:["h3"]},
+  {t:"시크릿 가든",o:"Secret Garden",y:2010,k:"drama",r:"KR",by:"SBS",eps:20,cast:"현빈, 하지원, 윤상현, 김사랑",p:8,img:"secret-garden",d:"까칠한 백화점 사장 김주원과 스턴트우먼 길라임의 몸이 바뀌며 시작되는 판타지 로맨스입니다.",s:"\"이게 최선입니까? 확실해요?\"",ord:0,col:["h4"]},
+  {t:"아저씨",o:"The Man from Nowhere",y:2010,k:"movie",r:"KR",by:"감독 이정범",cast:"원빈, 김새론",p:10,img:"the-man-from-nowhere",d:"세상과 담을 쌓고 살던 전당포 주인 태식이 유일하게 마음을 연 옆집 소녀 소미를 구하기 위해 나섭니다.",s:"거울 앞에서 머리를 미는 장면.",ord:1,col:["h4"]},
+  {t:"최고의 사랑",o:"The Greatest Love",y:2011,k:"drama",r:"KR",by:"MBC",eps:16,cast:"차승원, 공효진, 윤계상, 유인나",p:4,img:"the-greatest-love",d:"한물간 걸그룹 출신 구애정과 최고의 톱스타 독고진의 티격태격 로맨스. 홍정은·홍미란 작가의 작품입니다.",s:"독고진의 \"띵똥!\"",ord:0,col:["h4"]},
+  {t:"써니",o:"Sunny",y:2011,k:"movie",r:"KR",by:"감독 강형철",cast:"유호정, 심은경, 강소라, 진희경",p:1,img:"sunny",d:"학창 시절 칠공주 '써니'의 친구들이 25년 만에 다시 모이는 이야기. 1980년대와 현재를 오갑니다.",s:"'Sunny'에 맞춰 추는 춤.",ord:1,col:["h4"]},
+  {t:"응답하라 1997",o:"Reply 1997",y:2012,k:"drama",r:"KR",by:"tvN",eps:16,cast:"정은지, 서인국",p:0,img:"reply-1997",d:"1990년대 후반 부산, H.O.T.와 젝스키스 팬덤 속에서 자란 고등학생들의 첫사랑과 우정을 그렸습니다.",s:"'토니오빠'를 외치던 시원이.",ord:0,col:["h4"]},
+  {t:"건축학개론",o:"Architecture 101",y:2012,k:"movie",r:"KR",by:"감독 이용주",cast:"엄태웅, 한가인, 이제훈, 수지",p:5,img:"architecture-101",d:"건축가 승민 앞에 15년 만에 나타난 첫사랑 서연. 대학 시절 '건축학개론' 수업에서 시작된 기억이 다시 펼쳐집니다.",s:"이어폰 한쪽으로 나눠 듣던 '기억의 습작'.",ord:1,col:["h4"]},
+  {t:"상속자들",o:"The Heirs",y:2013,k:"drama",r:"KR",by:"SBS",eps:20,cast:"이민호, 박신혜, 김우빈",p:2,img:"the-heirs",d:"상위 1% 고등학생들의 세계에 들어간 가난한 소녀 차은상과 재벌 상속자 김탄의 이야기. 김은숙 작가의 작품입니다.",s:"\"나 너 좋아하냐?\"",ord:0,col:["h4"]},
+  {t:"7번방의 선물",o:"Miracle in Cell No.7",y:2013,k:"movie",r:"KR",by:"감독 이환경",cast:"류승룡, 갈소원, 박신혜",p:11,img:"miracle-in-cell-no-7",d:"억울한 누명으로 교도소 7번방에 들어간 딸바보 용구와, 딸 예승이를 몰래 데려오려는 감방 동료들의 이야기입니다.",s:"세일러문 가방을 멘 예승이.",ord:1,col:["h4"]}
 ];
+
 T.forEach((x,i)=>x.id="t"+i);
 
 const $=s=>document.querySelector(s);
@@ -520,7 +537,7 @@ function renderList(){
   else if(S.view==="gallery"){
     const card=x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}<span class="plq"><span class="n">${esc(x.t)}</span><span class="m">${yrLabel(x)} · ${esc(x.by.replace("감독 ",""))}</span></span></button>`;
     const yrs=[...new Set(list.map(x=>x.y))];
-    out.innerHTML=yrs.map(y=>`<section class="yband"><div class="yhead"><b>${y}</b><i>${esc(YEAR_SUB[y]||"")}</i></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div></section>`).join("");
+    out.innerHTML=yrs.map(y=>{const h=HALLS.find(h=>h.from===y);return (h?`<h3 class="hallhead"><b>${h.no}. ${h.n}</b><span>${h.from} — ${h.to} · ${esc(h.sub)}</span></h3>`:"")+`<section class="yband"><div class="yhead"><b>${y}</b><i>${esc(YEAR_SUB[y]||"")}</i></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div></section>`}).join("");
   }
   else if(false){
     out.innerHTML=`<div class="grid">${list.map(x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}
@@ -530,7 +547,7 @@ function renderList(){
       <span class="y">${yrLabel(x)}</span><span class="t">${esc(x.t)}</span><span class="o">${esc(x.o)}</span><span class="b">${esc(x.by)}</span><span class="k">${x.k==="drama"?"드라마":"영화"}</span></button>`).join("")}</div>`;
   }
   const base=T.filter(x=>(S.route!=="dramas"||x.k==="drama")&&(S.route!=="movies"||x.k==="movie")&&byRegion(x));
-  $("#colList").innerHTML=Object.entries(COLS).filter(([k])=>/^y[0-9]/.test(k)).map(([k,c])=>{
+  $("#colList").innerHTML=Object.entries(COLS).filter(([k])=>/^h[0-9]/.test(k)).map(([k,c])=>{
     const n=base.filter(x=>x.col.includes(k)).length;if(!n)return"";
     return `<li><button type="button" data-col="${k}" aria-pressed="${S.col===k}"><span class="nm">${esc(c.n)}</span><span class="meta">— ${n}편 · ${esc(c.d)}</span><span class="tap">${S.col===k?"닫기":"열기 →"}</span></button></li>`;
   }).join("");
@@ -576,6 +593,20 @@ function yearCanvas(y,n){
   g.font="italic 30px 'Gowun Batang', serif";g.fillStyle="#3a3a38";g.fillText(YEAR_SUB[y]||"이 해의 작품",36,206);
   g.fillStyle="#8a8984";g.font="22px 'Noto Sans KR', sans-serif";g.fillText(`${n}편 전시 중`,36,246);
   g.fillRect(36,500,60,2);
+  return c;
+}
+function hallCanvas(h){
+  const c=document.createElement("canvas");c.width=400;c.height=560;const g=c.getContext("2d");
+  g.fillStyle="#141414";g.fillRect(0,0,400,560);g.fillStyle="#f4f1ea";
+  if(!h){g.font="500 18px Unbounded, sans-serif";g.fillText("EXIT · LOG OUT",34,70);
+    g.font="700 40px 'Gowun Batang', serif";["그 시절","우리가 사랑했던","K-DRAMA"].forEach((l,i)=>g.fillText(l,34,160+i*52));
+    g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#bdb8ad";["우리의 청춘은 드라마가 되었고,","그 드라마는 추억이 되었다."].forEach((l,i)=>g.fillText(l,34,360+i*34));
+    g.font="20px 'Noto Sans KR', sans-serif";g.fillText("1998 — 2013",34,500);return c}
+  g.font="500 18px Unbounded, sans-serif";g.fillText(`HALL ${h.no.replace("관","")}`,34,70);
+  g.font="700 120px 'Gowun Batang', serif";g.fillText(h.no,30,210);
+  g.font="700 64px 'Gowun Batang', serif";g.fillText(h.n,34,300);
+  g.font="italic 22px 'Gowun Batang', serif";g.fillStyle="#bdb8ad";wrapLines(g,h.sub,330).forEach((l,i)=>g.fillText(l,34,360+i*32));
+  g.fillStyle="#f4f1ea";g.font="22px 'Noto Sans KR', sans-serif";g.fillText(`${h.from} — ${h.to}`,34,500);
   return c;
 }
 function haloTexture(){
@@ -656,10 +687,9 @@ function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=[];let lastY=null;
-  list.forEach(x=>{if(x.y!==lastY){items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
-  const reps=Math.max(1,Math.floor(Math.PI*2/(items.length*.1)));
-  G.base=items.length;G.items=[];for(let k=0;k<reps;k++)G.items.push(...items);
-  const N=G.items.length;G.step=Math.PI*2/N;
+  list.forEach(x=>{if(x.y!==lastY){const h=HALLS.find(h=>h.from===x.y);if(h)items.push({hall:h});items.push({year:x.y,n:list.filter(z=>z.y===x.y).length});lastY=x.y}items.push({x})});
+  items.push({end:true});
+  G.items=items;G.base=items.length;G.step=.1;
   G.hits=[];
   const geoP=new THREE.PlaneGeometry(PW,PH),geoQ=new THREE.PlaneGeometry(.78,.43),geoB=new THREE.BoxGeometry(1,1,1),geoY=new THREE.PlaneGeometry(1.1,1.54);
   const RB=R-.35,BT=PY+PH/2+.3;
@@ -668,8 +698,9 @@ function buildWall(){
   G.items.forEach((it,i)=>{
     const a=ang(i);const g=new THREE.Group();
     g.position.set(Math.cos(a)*RB,0,Math.sin(a)*RB);g.lookAt(0,0,0);
-    if(it.year){
-      const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(yearCanvas(it.year,it.n))}));m.position.set(0,PY-.1,.03);g.add(m);
+    if(it.year||it.hall||it.end){
+      const cv=it.year?yearCanvas(it.year,it.n):hallCanvas(it.hall);const big=!it.year;
+      const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(cv)}));if(big)m.scale.set(1.45,1.45,1);m.position.set(0,PY-.1,.03);g.add(m);
     }else{
       const x=it.x;
       const p=new THREE.Mesh(geoP,new THREE.MeshBasicMaterial({map:tex(x._canvas||artCanvas(x))}));p.position.set(0,PY,.03);p.userData.i=i;g.add(p);G.hits.push(p);
@@ -680,28 +711,28 @@ function buildWall(){
   });
 }
 const wrapA=a=>{const t=Math.PI*2;return ((a%t)+t)%t};
-const idxAt=th=>Math.round(wrapA(-(th+LOOK))/G.step)%G.items.length;
+const clampI=i=>Math.max(0,Math.min(G.items.length-1,i));
+const idxAt=th=>clampI(Math.round(-(th+LOOK)/G.step));
 function curIndex(){return idxAt(G.theta)}
-function nearestIndex(pred){let best=-1,bd=9;const cur=wrapA(-(G.target+LOOK));G.items.forEach((it,i)=>{if(!pred(it))return;let d=Math.abs(wrapA(i*G.step-cur));d=Math.min(d,Math.PI*2-d);if(d<bd){bd=d;best=i}});return best}
-function goTo(i,instant){
-  if(i<0)i=0;
-  const want=ang(i)-LOOK;let d=wrapA(want-G.target);if(d>Math.PI)d-=Math.PI*2;G.target+=d;if(instant)G.theta=G.target;
-}
-function step(dir){const n=G.items.length;let i=idxAt(G.target)+dir;i=((i%n)+n)%n;goTo(i)}
+function nearestIndex(pred){return G.items.findIndex(pred)}
+const tMin=()=>ang(G.items.length-1)-LOOK,tMax=()=>ang(0)-LOOK;
+const clampT=t=>Math.max(tMin(),Math.min(tMax(),t));
+function goTo(i,instant){G.target=ang(clampI(i))-LOOK;if(instant)G.theta=G.target}
+function step(dir){goTo(idxAt(G.target)+dir)}
 let snapT=null;
 function scheduleSnap(){clearTimeout(snapT);snapT=setTimeout(()=>goTo(idxAt(G.target)),260)}
 function bindGallery(el){
-  el.addEventListener("wheel",e=>{e.preventDefault();G.target-=(e.deltaY+e.deltaX)*.0011;scheduleSnap()},{passive:false});
+  el.addEventListener("wheel",e=>{e.preventDefault();G.target=clampT(G.target-(e.deltaY+e.deltaX)*.0011);scheduleSnap()},{passive:false});
   let down=null,moved=0;
   el.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,t:G.target};moved=0;el.setPointerCapture(e.pointerId);el.classList.add("drag")});
   el.addEventListener("pointermove",e=>{
-    if(down){const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));G.target=down.t-dx*.0042;return}
+    if(down){const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));G.target=clampT(down.t-dx*.0042);return}
     const h=pick(e);el.classList.toggle("hover",h!=null);
   });
   const up=e=>{if(!down)return;el.classList.remove("drag");if(moved<6){const h=pick(e);if(h!=null){const it=G.items[h];goTo(h);openItem(it.x.id)}}else scheduleSnap();down=null};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",()=>{down=null;el.classList.remove("drag")});
   $("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
-  $("#capBtn").onclick=()=>{const it=G.items[curIndex()];if(!it)return;if(it.x)openItem(it.x.id);else{S.mode="list";S.col=null;applyMode();}};
+  $("#capBtn").onclick=()=>{const it=G.items[curIndex()];if(!it)return;if(it.x)openItem(it.x.id);else if(it.hall){S.mode="list";S.col=it.hall.id;applyMode()}else{S.mode="list";S.col=null;applyMode()}};
 }
 function pick(e){
   const r=G.renderer.domElement.getBoundingClientRect();G.ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
@@ -720,11 +751,13 @@ function loop(){
   const i=curIndex();if(i!==lastCap){lastCap=i;caption(G.items[i])}
 }
 function caption(it){
-  if(!it){return}
-  if(it.year){$("#capK").textContent="당신은 들어서고 있습니다";$("#capH").textContent=`${it.year} ${YEAR_SUB[it.year]||""}, ${it.n}편이 걸려 있습니다.`;$("#capBtn").textContent="목록으로 보기 →";return}
-  const x=it.x;$("#capK").textContent="당신은 지나가고 있습니다";
-  $("#capH").textContent=`${x.y}년, 당신은 ${x.t}${josa(x.t)} ${x.k==="drama"?"보고 있습니다":"극장에서 보고 있습니다"}.`;
-  $("#capBtn").textContent="작품 보기 →";
+  if(!it)return;const btn=$("#capBtn"),src=$("#capS");
+  if(it.end){$("#capK").textContent="EXIT · LOG OUT";$("#capH").textContent="우리의 청춘은 드라마가 되었고, 그 드라마는 추억이 되었다.";src.textContent="그 시절 우리가 사랑했던 K-DRAMA · 1998 — 2013";btn.textContent="목록으로 보기 →";return}
+  if(it.hall){const h=it.hall;$("#capK").textContent=`${h.no} · ${h.from} — ${h.to}`;$("#capH").textContent=h.n;src.textContent=h.sub;btn.textContent=`${h.no} 작품 목록 →`;return}
+  const y=it.year||it.x.y,q=QUOTES[y]||["",""];
+  $("#capK").textContent=`${YEAR_SUB[y]} · ${y}`;
+  $("#capH").textContent=`“${q[0]}”`;src.textContent=`— ${q[1]}`;
+  btn.textContent=it.x?`《${it.x.t}》 작품 보기 →`:"이 해의 작품 목록 →";
 }
 document.addEventListener("keydown",e=>{
   if(S.mode!=="gallery"||!$("#search").hidden||$("#drawer").classList.contains("open"))return;
@@ -754,25 +787,37 @@ function petMood(stars,say,jump){
 const NICK=["별빛소녀","하늘사랑♡","★천사★","비디오키드","나우누리_민","삐삐486","보라빛향기","천리안러버","♡토끼♡","라디오스타","소리바다세대","하이텔_준","비디오테이프","노란우산","은하철도","새롬이"];
 const RV={
 "순풍산부인과":[[5,"학교 끝나고 집에 오면 무조건 틀었던 시트콤."],[5,"미달이랑 의찬이만 보면 웃음이 나요."]],
-"보고 또 보고":[[4,"저녁 먹으면서 온 가족이 보던 일일극."],[3,"겹사돈 설정은 지금 봐도 놀라워요."]],
 "8월의 크리스마스":[[5,"조용한데 오래 남는 영화예요."],[5,"한석규의 미소가 너무 슬펐어요."]],
 "토마토":[[5,"김희선 헤어핀을 문방구에서 다 사 모았어요."],[4,"밝은 분위기라 보는 내내 기분 좋았던 드라마."]],
-"청춘의 덫":[[5,"'부숴 버릴 거야' 대사는 전설이죠."],[4,"보면서 같이 분노했던 드라마."]],
 "쉬리":[[5,"한국 영화도 이렇게 만들 수 있구나 놀랐어요."],[4,"키싱 구라미 보러 수족관에 갔었어요."]],
 "가을동화":[[5,"원빈이 '얼마면 돼?' 할 때 온 가족이 같이 울었어요."],[4,"마지막 회는 지금 봐도 마음이 아파요."]],
-"이브의 모든 것":[[4,"아나운서를 꿈꾸게 만든 드라마."],[4,"김소연 악역 연기가 소름이었어요."]],
 "공동경비구역 JSA":[[5,"마지막 사진 장면에서 울컥했어요."],[5,"송강호 연기는 이때부터 최고."]],
 "호텔리어":[[4,"호텔리어라는 직업을 처음 알게 된 드라마."],[4,"어른스러운 연애 느낌이 좋았어요."]],
-"아름다운 날들":[[4,"이병헌, 최지우 조합 너무 좋았어요."],[4,"OST 들으면 그때 생각이 나요."]],
 "엽기적인 그녀":[[5,"비디오로 몇 번을 빌려 봤는지 몰라요."],[5,"지하철 장면은 지금 봐도 웃겨요."],[4,"전지현 때문에 긴 생머리가 유행했죠."]],
 "겨울연가":[[5,"목도리 따라 했다가 엄마한테 혼났던 기억이 나요."],[5,"첫눈 오는 날이면 생각나는 드라마."],[4,"OST 테이프가 늘어날 때까지 들었어요."]],
-"명랑소녀 성공기":[[5,"장나라 사투리 연기가 너무 귀여웠어요."],[4,"보면서 많이 웃었던 로맨틱 코미디."]],
 "집으로...":[[5,"보고 나서 바로 외할머니께 전화드렸어요."],[5,"꼬마 상우가 너무 귀여워요."]],
-"올인":[[5,"이병헌 연기는 이때도 최고였어요."],[4,"제주도 성당 세트장 가 보려고 수학여행 졸랐어요."]],
 "대장금":[[5,"할머니부터 동생까지 다 같이 본 유일한 드라마."],[5,"'홍시 맛이 나서...' 학교에서 다들 따라 했어요."],[4,"음식 장면 나오면 배고파서 힘들었어요."]],
 "살인의 추억":[[5,"마지막 장면의 눈빛을 잊을 수가 없어요."],[5,"볼 때마다 새로운 게 보이는 영화."]],
+"파리의 연인":[[5,"'애기야, 가자' 한동안 유행어였죠."],[3,"결말은 아직도 할 말이 많아요."]],
+"내 머리 속의 지우개":[[5,"보면서 엉엉 울었어요."],[4,"편의점 콜라 장면은 지금 봐도 설레요."]],
+"내 이름은 김삼순":[[5,"삼순이가 솔직해서 좋았어요. 보고 나서 케이크 사 먹었어요."],[4,"현빈한테 완전히 반했던 드라마."]],
+"웰컴 투 동막골":[[5,"옥수수 팝콘 장면은 지금 봐도 아름다워요."],[4,"웃다가 마지막에 울었어요."]],
 "궁":[[4,"교복에 황실 예복이라니, 그때 정말 신선했어요."],[4,"만화책 원작이랑 비교하며 보는 재미가 있었어요."]],
-"꽃보다 남자":[[5,"F4 등장 장면은 지금 봐도 설레요."],[4,"대만판, 일본판까지 다 찾아봤어요."]]
+"미녀는 괴로워":[[5,"'마리아' 노래방에서 엄청 불렀어요."],[4,"웃기면서도 생각할 거리가 많은 영화."]],
+"커피프린스 1호점":[[5,"이 드라마 보고 바리스타가 꿈이었어요."],[5,"공유, 윤은혜 케미는 지금 봐도 설레요."]],
+"식객":[[4,"보는 내내 배가 고팠어요."],[4,"만화책이랑 비교하며 보는 재미."]],
+"베토벤 바이러스":[[5,"강마에 말투 따라 하는 친구가 꼭 있었죠."],[5,"클래식이 이렇게 재밌을 줄이야."]],
+"과속스캔들":[[5,"기동이가 너무 귀여웠어요."],[4,"온 가족이 같이 웃으면서 봤어요."]],
+"꽃보다 남자":[[5,"F4 등장 장면은 지금 봐도 설레요."],[4,"대만판, 일본판까지 다 찾아봤어요."]],
+"국가대표":[[5,"'Butterfly' 나올 때 소름 돋았어요."],[4,"스키점프를 처음 제대로 알게 된 영화."]],
+"시크릿 가든":[[5,"트레이닝복이 이렇게 멋있을 수 있다니."],[5,"윗몸 일으키기 키스신은 레전드."]],
+"아저씨":[[5,"원빈 액션에 극장에서 숨도 못 쉬었어요."],[4,"소미랑 아저씨 관계가 마음 아팠어요."]],
+"최고의 사랑":[[5,"독고진 캐릭터는 지금 봐도 최고예요."],[4,"차승원, 공효진 케미가 대단했어요."]],
+"써니":[[5,"엄마랑 같이 보고 둘 다 울었어요."],[5,"OST 들으면 그 장면이 바로 떠올라요."]],
+"응답하라 1997":[[5,"삐삐, 브로마이드… 그 시절 그대로예요."],[5,"남편 찾기 하면서 매주 기다렸어요."]],
+"건축학개론":[[5,"'기억의 습작' 들으면 바로 생각나요."],[4,"누구나 첫사랑이 떠오르는 영화."]],
+"상속자들":[[4,"'나 너 좋아하냐' 따라 했던 사람 손!"],[4,"김우빈 캐릭터가 인상적이었어요."]],
+"7번방의 선물":[[5,"극장에서 휴지 없이 못 봐요."],[5,"예승이랑 용구 생각만 하면 눈물 나요."]]
 };
 const hashStr=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const sampleReviews=x=>(RV[x.t]||[]).map(([r,t],j)=>({n:NICK[(hashStr(x.t)+j*5)%NICK.length],r,t,sample:true}));
@@ -809,7 +854,7 @@ function openItem(id,keep){
     </dl>
     <h3>${S.ver?`${v.c}판 소개`:"줄거리"}</h3><p>${esc(v.d)}</p>
     ${v.s?`<h3>그때 그 장면</h3><p class="scene">${esc(v.s)}</p>`:""}
-    <div class="tags">${x.col.filter(c=>/^y[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
+    <div class="tags">${x.col.filter(c=>/^h[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
     <h3 id="rvHead">관객 후기 <small>예시 후기는 사이트에서 만든 샘플입니다</small></h3>
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag${r.mine?" me":""}">${r.mine?"내 후기":"예시 후기"}</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
     <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
@@ -917,7 +962,7 @@ function insertTape(){
     requestAnimationFrame(()=>$("#deck").classList.add("closed"));
     setTimeout(()=>{
       $("#deck").classList.add("playing");tape.classList.add("spin");
-      $("#dkText").textContent="▶ SIDE A · 1998 The Beginning";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
+      $("#dkText").textContent="▶ SIDE A · 1관. 접속";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
       let n=0;const t=setInterval(()=>{n+=3;$("#dkCount").textContent=String(n).padStart(3,"0");if(n>=60)clearInterval(t)},40);
     },REDUCED?0:450);
   },REDUCED?0:750);
