@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REWIND 2K</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Orbit&family=Noto+Sans+KR:wght@400;500;700;900&family=VT323&display=swap">
+<style>
+/* Layout: 미니멀 갤러리 쇼룸 구조(헤더 · 피처드 컬렉션 · 컬렉션 목록 · 갤러리/리스트) 위에 VHS 테이프 라벨 포스터를 얹은 비디오 대여점 */
+:root{
+  --bg:#f2f3f6; --surface:#ffffff; --fg:#121318; --muted:#5d6170; --line:#d9dbe3; --accent:#2b44ff; --accent-ink:#ffffff;
+  --f-display:"Unbounded","Noto Sans KR",system-ui,sans-serif;
+  --f-kr:"Orbit","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-osd:"VT323",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e12;--surface:#16171d;--fg:#eceef4;--muted:#9095a6;--line:#262833;--accent:#7d8cff;--accent-ink:#0d0e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0e12;--surface:#16171d;--fg:#eceef4;--muted:#9095a6;--line:#262833;--accent:#7d8cff;--accent-ink:#0d0e12;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.osd{font-family:var(--f-osd);letter-spacing:.04em}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
+.logo{font-family:var(--f-display);font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:baseline;gap:6px}
+.logo span{font-family:var(--f-osd);font-weight:400;font-size:18px;color:var(--accent)}
+nav.main{display:flex;gap:18px;font-size:14px}
+nav.main a{text-decoration:none;color:var(--muted)}
+nav.main a[aria-current="page"],nav.main a:hover{color:var(--fg)}
+.top .tools{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
+.kbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.kbtn kbd{font-family:var(--f-osd);font-size:15px;color:var(--fg)}
+.region{display:flex;gap:2px}
+.region button{padding:3px 7px;border-radius:4px;color:var(--muted);font-size:12px;letter-spacing:.06em}
+.region button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.wish-count{color:var(--muted)}
+.wish-count[aria-pressed="true"]{color:var(--accent)}
+
+/* featured */
+.featured{padding-block:48px 28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.featured h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,5.6vw,76px);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.featured h1 em{font-style:normal;color:var(--accent)}
+.featured .sub{margin:18px 0 0;color:var(--muted);max-width:52ch}
+.vcr{background:#08090c;color:#cfe3ff;border-radius:6px;padding:18px 20px;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;gap:10px}
+.vcr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.vcr .row{display:flex;justify-content:space-between;font-size:24px;line-height:1}
+.vcr .year{font-size:72px;line-height:.9;color:#fff}
+.vcr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--f-body);font-size:14px}
+.vcr li button{color:#cfe3ff;text-decoration:underline;text-decoration-color:rgba(207,227,255,.35);text-underline-offset:3px}
+.vcr li button:hover{color:#fff}
+.vcr .blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.tape{margin-top:8px;user-select:none;touch-action:none}
+.tape .hint{display:flex;justify-content:space-between;margin-bottom:8px}
+.reel{position:relative;height:58px;border:1px solid var(--line);border-radius:4px;background:repeating-linear-gradient(90deg,var(--surface) 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12));cursor:grab}
+.reel:active{cursor:grabbing}
+.reel .yrs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--f-osd);font-size:18px;color:var(--muted);align-items:end;padding-bottom:4px}
+.reel .yrs span{text-align:center}
+.reel .yrs span.on{color:var(--fg)}
+.reel .head{position:absolute;top:-6px;bottom:-6px;width:calc(100%/12);background:color-mix(in srgb,var(--accent) 18%,transparent);border:2px solid var(--accent);border-radius:4px;transition:left .12s ease-out;pointer-events:none}
+.reel .tick{position:absolute;top:6px;left:0;right:0;display:grid;grid-template-columns:repeat(12,1fr);pointer-events:none}
+.reel .tick i{display:flex;justify-content:center;gap:2px}
+.reel .tick b{width:3px;height:10px;background:var(--fg);opacity:.55;border-radius:1px}
+
+/* collections */
+section.cols{padding-block:24px 8px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.02em;margin:0}
+.col-list{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.col-list li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.col-list button{width:100%;text-align:left;display:flex;align-items:baseline;gap:10px;padding:11px 0;flex-wrap:wrap}
+.col-list .nm{font-family:var(--f-kr);font-size:17px}
+.col-list .meta{color:var(--muted);font-size:13px}
+.col-list .tap{margin-left:auto;font-family:var(--f-osd);font-size:16px;color:var(--muted)}
+.col-list button:hover .nm,.col-list button[aria-pressed="true"] .nm{color:var(--accent)}
+.col-list button[aria-pressed="true"] .tap{color:var(--accent)}
+
+/* catalog toolbar */
+section.catalog{padding-block:28px 60px}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.bar h2{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.bar .count{font-family:var(--f-osd);font-size:20px;color:var(--muted)}
+.bar .clear{font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.view{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.view button{color:var(--muted);padding:2px 0}
+.view button[aria-pressed="true"]{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 18px}
+.card{text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
+.poster{aspect-ratio:2/3;max-width:100%;width:100%;border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.poster::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);pointer-events:none}
+.poster::after{content:"";position:absolute;left:-30%;top:-60%;width:80%;height:140%;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:rotate(8deg) translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.card:hover .poster{transform:translateY(-4px);box-shadow:0 14px 28px -14px rgba(0,0,0,.45)}
+.card:hover .poster::after{transform:rotate(8deg) translateX(260%)}
+.poster .pt{display:flex;justify-content:space-between;font-family:var(--f-osd);font-size:16px;line-height:1;position:relative}
+.poster .pt .fmt{border:1px solid currentColor;border-radius:2px;padding:1px 4px}
+.poster .ttl{font-family:var(--f-kr);font-size:clamp(22px,2.3vw,30px);line-height:1.08;letter-spacing:-.02em;position:relative;text-wrap:balance;word-break:keep-all}
+.poster .orig{font-family:var(--f-display);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:8px}
+.poster .yr{position:absolute;right:-6px;bottom:-14px;font-family:var(--f-display);font-weight:900;font-size:76px;letter-spacing:-.06em;opacity:.16;line-height:1}
+.poster .wish{position:absolute;top:36px;right:10px;font-size:15px}
+.card .cap{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.card .cap .n{font-weight:500;overflow-wrap:anywhere}
+.card .cap .m{color:var(--muted);white-space:nowrap}
+
+/* list view */
+.list{border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 70px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lrow:hover{color:var(--accent)}
+.lrow .y{font-family:var(--f-osd);font-size:19px;font-variant-numeric:tabular-nums}
+.lrow .t{font-family:var(--f-kr);font-size:17px}
+.lrow .o,.lrow .b{color:var(--muted);overflow-wrap:anywhere}
+.lrow .k{font-family:var(--f-osd);font-size:16px;text-align:right;color:var(--muted)}
+.empty{padding:48px 0;color:var(--muted)}
+
+/* info */
+section.info{border-top:1px solid var(--line);padding-block:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+section.info h3{font-family:var(--f-display);font-weight:700;font-size:16px;margin:0 0 10px}
+section.info p{margin:0;color:var(--muted);max-width:44ch}
+section.info ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+section.info li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:14px}
+section.info li span:last-child{color:var(--muted);font-family:var(--f-osd);font-size:17px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px;font-size:13px;color:var(--muted)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,6,10,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) 24px;border-left:1px solid var(--line)}
+.drawer.open{transform:none}
+.dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dr-top button{font-family:var(--f-osd);font-size:20px}
+.dr-hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:end}
+.dr-hero .poster{border-radius:3px}
+.dr-hero .poster .ttl{font-size:20px}
+.dr-hero .poster .yr{font-size:54px}
+.dr-hero h2{font-family:var(--f-kr);font-size:32px;line-height:1.1;margin:0;word-break:keep-all;text-wrap:balance}
+.dr-hero .o{font-family:var(--f-display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+dl.spec{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 14px;margin:24px 0;padding:16px 0;border-block:1px solid var(--line);font-size:14px}
+dl.spec dt{color:var(--muted)}
+dl.spec dd{margin:0}
+.drawer h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px;font-weight:500}
+.drawer p{margin:0;max-width:60ch}
+.scene{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-family:var(--f-kr);font-size:17px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tags button{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px}
+.tags button:hover{border-color:var(--accent);color:var(--accent)}
+.wishbtn{margin-top:26px;width:100%;padding:13px;border-radius:4px;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px}
+.wishbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* search */
+.search{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10vh) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:rgba(5,6,10,.55)}
+.sbox{width:min(620px,100%);background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.sbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:17px;padding:16px 18px;outline:none}
+.sbox ul{list-style:none;margin:0;padding:6px;max-height:56vh;overflow-y:auto}
+.sbox li button{width:100%;text-align:left;display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-radius:5px}
+.sbox li button.act,.sbox li button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.sbox li .y{font-family:var(--f-osd);font-size:17px;color:var(--muted);width:42px;flex:none}
+.sbox li .t{font-family:var(--f-kr);font-size:16px}
+.sbox li .o{color:var(--muted);font-size:12px;margin-left:auto;text-align:right}
+.sbox .foot{padding:8px 16px;border-top:1px solid var(--line);font-family:var(--f-osd);font-size:15px;color:var(--muted);display:flex;justify-content:space-between}
+
+@media (max-width:860px){
+  .featured{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px 20px}
+  .col-list{columns:1}
+  section.info{grid-template-columns:minmax(0,1fr)}
+  .lrow{grid-template-columns:52px minmax(0,1fr) 54px}
+  .lrow .o,.lrow .b{display:none}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .poster .ttl{font-size:20px}
+  .poster .yr{font-size:56px}
+  .reel .yrs{font-size:13px}
+  .vcr .year{font-size:56px}
+  .dr-hero{grid-template-columns:110px minmax(0,1fr)}
+  .dr-hero h2{font-size:24px}
+  nav.main{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#index" data-route="index">REWIND<span>2K</span></a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#index" data-route="index">Index</a>
+      <a href="#dramas" data-route="dramas">Dramas</a>
+      <a href="#movies" data-route="movies">Movies</a>
+      <a href="#info" data-route="info">Info</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" id="openSearch" type="button" aria-label="작품 검색 열기">검색 <kbd>⌘K</kbd></button>
+      <div class="region" role="group" aria-label="지역 선택" id="region"></div>
+      <button class="wish-count" id="wishToggle" type="button" aria-pressed="false">찜 (0)</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="featured" aria-label="연도별 피처드">
+      <div>
+        <p class="label">Featured · 1997 — 2008</p>
+        <h1>It's <em id="hYear">2003</em> and you're watching TV.</h1>
+        <p class="sub">밤 10시 미니시리즈, 토요일 비디오 대여점, 케이블에서 돌려 보던 미드까지. 세기말과 2000년대를 채운 드라마와 영화 40편을 테이프처럼 되감아 봅니다.</p>
+        <div class="tape" id="tape">
+          <div class="hint"><span class="label">Drag to run the tape</span><span class="label osd" id="tapeNote">◀◀ / ▶▶</span></div>
+          <div class="reel" id="reel" role="slider" tabindex="0" aria-label="연도 선택" aria-valuemin="1997" aria-valuemax="2008" aria-valuenow="2003">
+            <div class="tick" aria-hidden="true"></div>
+            <div class="head" id="head"></div>
+            <div class="yrs" id="yrs" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="vcr osd" aria-live="polite">
+        <div class="row"><span>▶ PLAY</span><span class="blink">● REC</span></div>
+        <div class="row"><span>SP</span><span id="vcrCount">0:00:00</span></div>
+        <div class="year" id="vcrYear">2003</div>
+        <ul id="vcrList"></ul>
+      </div>
+    </section>
+
+    <section class="cols" aria-labelledby="colsTitle">
+      <div class="sec-head"><h2 id="colsTitle">Collections</h2><span class="label">탭해서 열기</span></div>
+      <ul class="col-list" id="colList"></ul>
+    </section>
+
+    <section class="catalog" aria-labelledby="catTitle">
+      <div class="bar">
+        <h2 id="catTitle">전체 작품</h2>
+        <span class="count" id="count"></span>
+        <button class="clear" id="clear" type="button" hidden>필터 해제</button>
+        <div class="view" role="group" aria-label="보기 방식">
+          <span class="label">View</span>
+          <button type="button" data-view="gallery" aria-pressed="true">Gallery</button>
+          <button type="button" data-view="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+      <div id="out"></div>
+    </section>
+
+    <section class="info" id="info" aria-label="사이트 정보">
+      <div>
+        <h3>Info</h3>
+        <p>REWIND 2K는 1997년부터 2008년 사이, 한국과 해외에서 크게 사랑받은 드라마와 영화를 소개하는 아카이브입니다. 포스터 대신 비디오테이프 라벨 스타일로 작품을 정리했습니다.</p>
+      </div>
+      <div>
+        <h3>대여 안내</h3>
+        <ul>
+          <li><span>신작 (2005년 이후)</span><span>1박 2일</span></li>
+          <li><span>구작 (2004년 이전)</span><span>2박 3일</span></li>
+          <li><span>연체료</span><span>1일 500원</span></li>
+          <li><span>되감아서 반납</span><span>필수</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>작품 제보</h3>
+        <p>빠진 명작이 있다면 제목과 방영(개봉) 연도를 남겨 주세요. 다음 업데이트 때 테이프 선반에 추가합니다.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© REWIND 2K. 팬이 만든 비공식 소개 페이지입니다.</span><span class="osd" style="font-size:16px">PLEASE BE KIND · REWIND</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="작품 상세"></aside>
+<div class="search" id="search" hidden>
+  <div class="sbox" role="dialog" aria-label="작품 검색">
+    <input id="q" type="text" placeholder="제목, 배우, 연도로 검색 (예: 송혜교, 2003)" autocomplete="off">
+    <ul id="sres"></ul>
+    <div class="foot"><span>↑↓ 이동 · ENTER 열기</span><span>ESC 닫기</span></div>
+  </div>
+</div>
+
+<script>
+const COLS = {
+  hallyu:{n:"It's 2002 and you're watching 한류", d:"아시아를 흔든 원조 한류 드라마"},
+  romcom:{n:"로코의 시대", d:"계약 연애, 남장, 정략결혼"},
+  tears:{n:"휴지 한 통 준비", d:"눈물 없이는 못 보던 멜로"},
+  video:{n:"토요일 비디오 대여점", d:"동네 대여점 신작 코너의 한국 영화"},
+  theater:{n:"극장 맨 앞줄", d:"줄 서서 보던 해외 영화"},
+  cable:{n:"케이블 채널 돌리다가", d:"자막으로 보던 미드와 일드"},
+  pink:{n:"핑크, 그리고 하이힐", d:"칙릿과 하이틴의 황금기"},
+  net:{n:"PC통신 · 인터넷 소설 원작", d:"모니터 속 연재가 스크린으로"},
+  cine:{n:"영화제가 사랑한 한국 영화", d:"장르의 판을 바꾼 작품들"},
+  manga:{n:"만화책에서 튀어나온", d:"순정만화 원작 드라마"}
+};
+const P = [ // poster palettes [a,b,ink]
+  ["#cfe0ff","#8aa6ff","#0c1440"],["#ffd6e8","#ff7fb5","#3b0620"],["#e9e4ff","#a796ff","#1d1250"],["#d8f5ee","#61d1b3","#062c24"],
+  ["#fff1c9","#ffbe3d","#3a2400"],["#e6e8ee","#9aa3b8","#121620"],["#1b1f3a","#4b5cff","#e8ecff"],["#2a0f1e","#d7357a","#ffe3ef"],
+  ["#0f2a26","#22a88a","#dffaf2"],["#24180a","#d98a1c","#fff0d6"],["#101114","#5a5f6e","#f1f2f6"],["#ffe0d2","#ff8a5c","#3d1404"]
+];
+const T = [
+  // 한국 드라마
+  {t:"가을동화",o:"Autumn in My Heart",y:2000,k:"drama",r:"KR",by:"KBS2",eps:18,cast:"송승헌, 송혜교, 원빈",col:["hallyu","tears"],p:11,
+   d:"병원에서 뒤바뀐 두 아이가 남매로 자라고, 진실이 밝혀진 뒤 엇갈린 사랑을 겪는 이야기. 윤석호 PD '계절 시리즈'의 첫 작품입니다.",s:"\"얼마면 돼? 얼마면 되겠냐?\""},
+  {t:"겨울연가",o:"Winter Sonata",y:2002,k:"drama",r:"KR",by:"KBS2",eps:20,cast:"배용준, 최지우",col:["hallyu","tears"],p:0,
+   d:"첫사랑 준상을 사고로 잃은 유진 앞에 그와 똑같이 생긴 남자가 나타납니다. 일본에서 '욘사마' 열풍을 일으키며 한류의 상징이 되었습니다.",s:"남이섬 메타세쿼이아 길, 그리고 목도리."},
+  {t:"천국의 계단",o:"Stairway to Heaven",y:2003,k:"drama",r:"KR",by:"SBS",eps:20,cast:"권상우, 최지우",col:["hallyu","tears"],p:2,
+   d:"어린 시절부터 서로만 바라본 송주와 정서가 계모와 의붓 남매의 방해 속에서 다시 만나는 비극적 멜로입니다.",s:"놀이공원 회전목마 앞의 재회."},
+  {t:"올인",o:"All In",y:2003,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 송혜교",col:["hallyu"],p:9,
+   d:"프로 갬블러 차민수의 삶에서 모티브를 얻은 김인하의 파란만장한 일대기. 제주도 섭지코지 세트장이 관광 명소가 되었습니다.",s:"섭지코지 언덕 위의 성당 세트."},
+  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["hallyu"],p:4,
+   d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\""},
+  {t:"풀하우스",o:"Full House",y:2004,k:"drama",r:"KR",by:"KBS2",eps:16,cast:"송혜교, 비(정지훈)",col:["hallyu","romcom","manga"],p:1,
+   d:"집을 잃은 시나리오 작가 지은과 톱스타 영재의 계약 결혼. 원수연 작가의 동명 순정만화가 원작입니다.",s:"바닷가에 홀로 선 그 '풀하우스'."},
+  {t:"발리에서 생긴 일",o:"What Happened in Bali",y:2004,k:"drama",r:"KR",by:"SBS",eps:20,cast:"하지원, 조인성, 소지섭, 박예진",col:["tears"],p:8,
+   d:"발리에서 얽힌 네 남녀의 계급과 욕망, 엇갈린 사랑. 충격적인 결말로 지금까지 회자되는 작품입니다.",s:"\"사랑해, 이 바보야.\""},
+  {t:"파리의 연인",o:"Lovers in Paris",y:2004,k:"drama",r:"KR",by:"SBS",eps:20,cast:"박신양, 김정은, 이동건",col:["romcom"],p:7,
+   d:"파리에서 가사도우미로 일하던 유학생 강태영과 재벌 2세 한기주의 신데렐라 로맨스입니다.",s:"\"애기야, 가자.\" / \"이 안에 너 있다.\""},
+  {t:"미안하다, 사랑한다",o:"I'm Sorry, I Love You",y:2004,k:"drama",r:"KR",by:"KBS2",eps:16,cast:"소지섭, 임수정",col:["tears"],p:10,
+   d:"호주로 입양되어 거칠게 살아온 무혁이 시한부 판정을 받고 친어머니를 찾아 한국으로 돌아옵니다. '미사 폐인'이라는 말을 만든 작품입니다.",s:"\"밥 먹을래, 나랑 같이 죽을래?\""},
+  {t:"내 이름은 김삼순",o:"My Lovely Sam-soon",y:2005,k:"drama",r:"KR",by:"MBC",eps:16,cast:"김선아, 현빈",col:["romcom"],p:4,
+   d:"서른 살 파티시에 김삼순과 레스토랑 사장 현진헌의 계약 연애. 솔직하고 당당한 여주인공으로 로코의 공식을 바꿨습니다.",s:"남산 계단의 마지막 장면."},
+  {t:"궁",o:"Princess Hours",y:2006,k:"drama",r:"KR",by:"MBC",eps:24,cast:"윤은혜, 주지훈",col:["romcom","manga"],p:2,
+   d:"21세기 대한민국이 입헌군주국이라면? 평범한 여고생 채경이 황태자 신과 정략결혼을 합니다. 박소희 작가의 만화가 원작입니다.",s:"교복 위에 걸친 황실 예복."},
+  {t:"커피프린스 1호점",o:"The 1st Shop of Coffee Prince",y:2007,k:"drama",r:"KR",by:"MBC",eps:17,cast:"윤은혜, 공유",col:["romcom"],p:3,
+   d:"생계를 위해 남장을 하고 커피숍에 취직한 고은찬과 사장 최한결. 이선미 작가의 소설이 원작입니다.",s:"홍대 앞 하얀 2층 카페."},
+  // 한국 영화
+  {t:"시월애",o:"Il Mare",y:2000,k:"movie",r:"KR",by:"감독 이현승",cast:"이정재, 전지현",col:["video","tears"],p:5,
+   d:"바닷가 집 '일 마레'의 우편함을 통해 2년의 시차를 두고 편지를 주고받는 두 사람. 2006년 할리우드에서 '레이크 하우스'로 리메이크되었습니다.",s:"바다 위에 떠 있는 듯한 유리집."},
+  {t:"동감",o:"Ditto",y:2000,k:"movie",r:"KR",by:"감독 김정권",cast:"김하늘, 유지태",col:["video","tears"],p:11,
+   d:"개기월식 날 낡은 무전기로 연결된 1979년의 소은과 2000년의 인. 같은 캠퍼스, 다른 시간의 이야기입니다.",s:"무전기 너머로 들려오는 목소리."},
+  {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["video","cine"],p:6,
+   d:"판문점에서 일어난 총격 사건의 진실을 쫓으며 드러나는 남북 병사들의 우정. 박상연의 소설 'DMZ'가 원작입니다.",s:"초코파이를 나눠 먹던 초소의 밤."},
+  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["video","net"],p:1,
+   d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\""},
+  {t:"친구",o:"Friend",y:2001,k:"movie",r:"KR",by:"감독 곽경택",cast:"유오성, 장동건",col:["video"],p:10,
+   d:"부산에서 함께 자란 네 친구의 학창 시절과 엇갈린 어른의 길. 부산 사투리 대사들이 유행어가 되었습니다.",s:"\"니가 가라, 하와이.\""},
+  {t:"클래식",o:"The Classic",y:2003,k:"movie",r:"KR",by:"감독 곽재용",cast:"손예진, 조승우, 조인성",col:["video","tears"],p:3,
+   d:"엄마의 첫사랑이 담긴 편지를 발견한 딸 지혜. 과거와 현재의 사랑이 겹쳐지는 정통 멜로입니다.",s:"재킷을 우산 삼아 빗속을 뛰는 장면."},
+  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["video","cine"],p:9,
+   d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선."},
+  {t:"올드보이",o:"Oldboy",y:2003,k:"movie",r:"KR",by:"감독 박찬욱",cast:"최민식, 유지태, 강혜정",col:["video","cine"],p:7,
+   d:"이유도 모른 채 15년 동안 갇혀 있던 오대수가 풀려나 복수를 시작합니다. 2004년 칸 영화제 심사위원대상 수상작입니다.",s:"장도리 한 자루로 찍은 복도 롱테이크."},
+  {t:"말죽거리 잔혹사",o:"Once Upon a Time in High School",y:2004,k:"movie",r:"KR",by:"감독 유하",cast:"권상우, 한가인, 이정진",col:["video"],p:5,
+   d:"1978년 강남의 한 고등학교. 폭력이 일상이던 교실에서 성장하는 현수의 이야기입니다.",s:"옥상 위의 쌍절곤."},
+  {t:"내 머리 속의 지우개",o:"A Moment to Remember",y:2004,k:"movie",r:"KR",by:"감독 이재한",cast:"정우성, 손예진",col:["video","tears"],p:0,
+   d:"젊은 나이에 알츠하이머를 앓게 된 수진과 그녀를 지키는 철수. 일본 드라마 '퓨어 소울'이 원작입니다.",s:"편의점 콜라 한 캔의 첫 만남."},
+  {t:"늑대의 유혹",o:"Romance of Their Own",y:2004,k:"movie",r:"KR",by:"감독 김태균",cast:"강동원, 조한선, 이청아",col:["video","net"],p:8,
+   d:"귀여니의 인터넷 소설이 원작. 서울로 전학 온 한경과 두 남학생의 삼각관계를 그린 하이틴 로맨스입니다.",s:"우산 속으로 쑥 들어오던 그 장면."},
+  {t:"왕의 남자",o:"The King and the Clown",y:2005,k:"movie",r:"KR",by:"감독 이준익",cast:"감우성, 이준기, 정진영",col:["video","cine"],p:4,
+   d:"연산군 시대, 왕을 조롱하는 놀이로 궁에 끌려간 광대 장생과 공길. 개봉 당시 천만 관객을 넘겼습니다.",s:"외줄 위에서 부채를 펴는 광대."},
+  // 해외 드라마
+  {t:"프렌즈",o:"Friends",y:1994,ye:2004,k:"drama",r:"US",by:"NBC",eps:236,cast:"제니퍼 애니스톤, 코트니 콕스, 매튜 페리 외",col:["cable"],p:11,
+   d:"뉴욕 맨해튼에 사는 여섯 친구의 일상. 영어 공부 교재로도 유명했던 시트콤입니다.",s:"센트럴 퍼크의 주황색 소파."},
+  {t:"섹스 앤 더 시티",o:"Sex and the City",y:1998,ye:2004,k:"drama",r:"US",by:"HBO",eps:94,cast:"사라 제시카 파커, 킴 캐트럴, 크리스틴 데이비스, 신시아 닉슨",col:["cable","pink"],p:1,
+   d:"뉴욕의 칼럼니스트 캐리와 세 친구가 나누는 연애와 우정. 마놀로 블라닉과 컵케이크를 유행시켰습니다.",s:"노트북 앞, \"I couldn't help but wonder...\""},
+  {t:"길모어 걸스",o:"Gilmore Girls",y:2000,ye:2007,k:"drama",r:"US",by:"The WB",eps:153,cast:"로렌 그레이엄, 알렉시스 블리델",col:["cable"],p:9,
+   d:"코네티컷의 작은 마을 스타스 할로우에 사는 엄마 로렐라이와 딸 로리. 쉴 새 없이 오가는 빠른 대사가 특징입니다.",s:"루크네 식당의 커피 한 잔."},
+  {t:"The O.C.",o:"The O.C.",y:2003,ye:2007,k:"drama",r:"US",by:"FOX",eps:92,cast:"벤 맥켄지, 아담 브로디, 미샤 바튼, 레이첼 빌슨",col:["cable"],p:0,
+   d:"문제아 라이언이 캘리포니아 부촌 뉴포트비치의 코헨 가족에게 입양되며 벌어지는 하이틴 드라마입니다.",s:"\"California, here we come!\""},
+  {t:"꽃보다 남자",o:"Hana Yori Dango",y:2005,k:"drama",r:"JP",by:"TBS",eps:9,cast:"이노우에 마오, 마츠모토 준",col:["cable","manga"],p:7,
+   d:"부잣집 자제들이 다니는 에이토쿠 학원의 서민 소녀 츠쿠시와 F4. 카미오 요코의 만화가 원작입니다.",s:"사물함에 붙은 빨간 딱지."},
+  {t:"노다메 칸타빌레",o:"Nodame Cantabile",y:2006,k:"drama",r:"JP",by:"후지TV",eps:11,cast:"우에노 주리, 타마키 히로시",col:["cable","manga"],p:3,
+   d:"엉뚱한 천재 피아니스트 노다메와 지휘자를 꿈꾸는 치아키의 음대 성장기. 클래식 음악 붐을 일으켰습니다.",s:"베토벤 교향곡 7번의 첫 화음."},
+  {t:"가십걸",o:"Gossip Girl",y:2007,ye:2012,k:"drama",r:"US",by:"The CW",eps:121,cast:"블레이크 라이블리, 레이튼 미스터, 펜 바드글리",col:["cable","pink"],p:6,
+   d:"뉴욕 어퍼 이스트 사이드 상류층 10대들의 비밀을 폭로하는 익명 블로거 '가십걸'. 패션 아이콘을 쏟아낸 드라마입니다.",s:"\"XOXO, Gossip Girl.\""},
+  // 해외 영화
+  {t:"매트릭스",o:"The Matrix",y:1999,k:"movie",r:"US",by:"감독 워쇼스키",cast:"키아누 리브스, 로렌스 피시번, 캐리 앤 모스",col:["theater"],p:8,
+   d:"평범한 회사원 앤더슨이 세계가 기계가 만든 가상현실임을 알게 됩니다. '불릿 타임' 연출로 액션 영화의 문법을 바꿨습니다.",s:"빨간 약, 아니면 파란 약."},
+  {t:"아멜리에",o:"Le Fabuleux Destin d'Amélie Poulain",y:2001,k:"movie",r:"FR",by:"감독 장피에르 주네",cast:"오드리 토투, 마티외 카소비츠",col:["theater"],p:7,
+   d:"몽마르트르의 카페 종업원 아멜리가 몰래 남들의 행복을 만들어 주다가 자신의 사랑과 마주합니다.",s:"크렘 브륄레를 숟가락으로 깨는 순간."},
+  {t:"냉정과 열정 사이",o:"Calmi Cuori Appassionati",y:2001,k:"movie",r:"JP",by:"감독 나카에 이사무",cast:"다케노우치 유타카, 진혜림",col:["theater","tears"],p:9,
+   d:"피렌체에서 그림 복원을 배우는 쥰세이와 옛 연인 아오이. 서른 번째 생일에 두오모에서 만나자던 약속의 이야기입니다.",s:"피렌체 두오모 꼭대기."},
+  {t:"금발이 너무해",o:"Legally Blonde",y:2001,k:"movie",r:"US",by:"감독 로버트 루케틱",cast:"리스 위더스푼",col:["theater","pink"],p:1,
+   d:"남자친구에게 차인 핑크빛 사교계 여대생 엘 우즈가 하버드 로스쿨에 들어가 실력으로 모두를 놀라게 합니다.",s:"치와와 브루저와 핑크 이력서."},
+  {t:"해리 포터와 마법사의 돌",o:"Harry Potter and the Philosopher's Stone",y:2001,k:"movie",r:"UK",by:"감독 크리스 콜럼버스",cast:"다니엘 래드클리프, 엠마 왓슨, 루퍼트 그린트",col:["theater"],p:6,
+   d:"열한 살 생일에 자신이 마법사라는 사실을 알게 된 해리가 호그와트에 입학합니다. 시리즈의 첫 영화입니다.",s:"9와 4분의 3 승강장."},
+  {t:"러브 액츄얼리",o:"Love Actually",y:2003,k:"movie",r:"UK",by:"감독 리처드 커티스",cast:"휴 그랜트, 콜린 퍼스, 엠마 톰슨, 키이라 나이틀리",col:["theater"],p:0,
+   d:"크리스마스를 앞둔 런던, 서로 얽힌 여러 커플의 사랑 이야기. 매년 연말이면 다시 찾게 되는 영화입니다.",s:"현관 앞에서 넘기는 스케치북 고백."},
+  {t:"10일 안에 남자친구에게 차이는 법",o:"How to Lose a Guy in 10 Days",y:2003,k:"movie",r:"US",by:"감독 도널드 페트리",cast:"케이트 허드슨, 매튜 매커너히",col:["theater","pink"],p:4,
+   d:"칼럼 기사를 위해 10일 안에 차이려는 앤디와 10일 안에 사랑에 빠지게 만들어야 하는 벤의 내기 로맨스입니다.",s:"노란 새틴 드레스."},
+  {t:"퀸카로 살아남는 법",o:"Mean Girls",y:2004,k:"movie",r:"US",by:"감독 마크 워터스",cast:"린제이 로한, 레이첼 맥아담스, 아만다 사이프리드",col:["theater","pink"],p:1,
+   d:"아프리카에서 홈스쿨링을 하다 미국 고등학교에 전학 온 케이디가 '플라스틱스'의 세계에 들어갑니다. 티나 페이가 각본을 썼습니다.",s:"\"수요일엔 핑크를 입어.\""},
+  {t:"악마는 프라다를 입는다",o:"The Devil Wears Prada",y:2006,k:"movie",r:"US",by:"감독 데이비드 프랭클",cast:"메릴 스트립, 앤 해서웨이, 에밀리 블런트",col:["theater","pink"],p:10,
+   d:"기자 지망생 앤디가 패션 잡지 '런웨이'의 전설적인 편집장 미란다의 비서로 일하며 겪는 성장담입니다.",s:"세룰리안 블루 스웨터 독백."}
+];
+T.forEach((x,i)=>x.id="t"+i);
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={route:"index",region:"ALL",col:null,view:store.get("r2k-view","gallery"),wishOnly:false,wish:new Set(store.get("r2k-wish",[])),year:2003};
+const REG=[["ALL","전체"],["KR","한국"],["US","미국"],["JP","일본"],["EU","유럽"]];
+const regOf=x=>(x.r==="FR"||x.r==="UK")?"EU":x.r;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yrLabel=x=>x.ye?`${x.y}–${String(x.ye).slice(2)}`:x.y;
+const inYear=(x,y)=>y>=x.y&&y<=(x.ye||x.y);
+
+function poster(x){
+  const [a,b,ink]=P[x.p%P.length];
+  return `<div class="poster" style="--a:${a};--b:${b};--ink:${ink}">
+    <div class="pt"><span>${esc(x.k==="drama"?(x.by):x.r)}</span><span class="fmt">${x.k==="drama"?"TV":"FILM"}</span></div>
+    ${S.wish.has(x.id)?'<span class="wish" aria-label="찜한 작품">♥</span>':""}
+    <div><div class="ttl">${esc(x.t)}</div><div class="orig">${esc(x.o)}</div></div>
+    <span class="yr" aria-hidden="true">${String(x.y).slice(2)}'</span>
+  </div>`;
+}
+function filtered(){
+  return T.filter(x=>(S.route!=="dramas"||x.k==="drama")&&(S.route!=="movies"||x.k==="movie")
+    &&(S.region==="ALL"||regOf(x)===S.region)&&(!S.col||x.col.includes(S.col))&&(!S.wishOnly||S.wish.has(x.id)))
+    .sort((a,b)=>a.y-b.y);
+}
+function render(){
+  const list=filtered();
+  const title=S.wishOnly?"찜한 작품":S.col?COLS[S.col].n:S.route==="dramas"?"드라마":S.route==="movies"?"영화":"전체 작품";
+  $("#catTitle").textContent=title;
+  $("#count").textContent=`${String(list.length).padStart(2,"0")} TAPES`;
+  $("#clear").hidden=!(S.col||S.wishOnly||S.region!=="ALL");
+  document.querySelectorAll(".view button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
+  const out=$("#out");
+  if(!list.length){out.innerHTML=`<p class="empty">${S.wishOnly?"아직 찜한 작품이 없습니다. 작품을 열고 '찜하기'를 눌러 보세요.":"조건에 맞는 작품이 없습니다. 지역이나 컬렉션 필터를 해제해 보세요."}</p>`;return}
+  if(S.view==="gallery"){
+    out.innerHTML=`<div class="grid">${list.map(x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}
+      <div class="cap"><span class="n">${esc(x.t)}</span><span class="m osd">${yrLabel(x)}</span></div></button>`).join("")}</div>`;
+  }else{
+    out.innerHTML=`<div class="list">${list.map(x=>`<button class="lrow" type="button" data-id="${x.id}">
+      <span class="y">${yrLabel(x)}</span><span class="t">${esc(x.t)}</span><span class="o">${esc(x.o)}</span><span class="b">${esc(x.by)}</span><span class="k">${x.k==="drama"?"TV":"FILM"}</span></button>`).join("")}</div>`;
+  }
+  renderCols();
+  $("#wishToggle").textContent=`찜 (${S.wish.size})`;
+  $("#wishToggle").setAttribute("aria-pressed",S.wishOnly);
+}
+function renderCols(){
+  const base=T.filter(x=>(S.route!=="dramas"||x.k==="drama")&&(S.route!=="movies"||x.k==="movie")&&(S.region==="ALL"||regOf(x)===S.region));
+  $("#colList").innerHTML=Object.entries(COLS).map(([k,c])=>{
+    const n=base.filter(x=>x.col.includes(k)).length;
+    if(!n)return"";
+    return `<li><button type="button" data-col="${k}" aria-pressed="${S.col===k}"><span class="nm">${esc(c.n)}</span><span class="meta">— ${n} titles · ${esc(c.d)}</span><span class="tap">${S.col===k?"■ OPEN":"▶ TAP"}</span></button></li>`;
+  }).join("");
+}
+function renderRegion(){
+  $("#region").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${S.region===k}" title="${l}">${k}</button>`).join("");
+}
+
+/* tape scrubber */
+const Y0=1997,YN=12;
+$("#yrs").innerHTML=Array.from({length:YN},(_,i)=>`<span>${String(Y0+i).slice(2)}'</span>`).join("");
+document.querySelector(".reel .tick").innerHTML=Array.from({length:YN},()=>"<i><b></b><b></b><b></b></i>").join("");
+function setYear(y){
+  y=Math.max(Y0,Math.min(Y0+YN-1,y));S.year=y;
+  const i=y-Y0;
+  $("#head").style.left=`calc(${i}*100%/${YN})`;
+  $("#yrs").querySelectorAll("span").forEach((s,j)=>s.classList.toggle("on",j===i));
+  $("#hYear").textContent=y;$("#vcrYear").textContent=y;
+  $("#reel").setAttribute("aria-valuenow",y);
+  $("#vcrCount").textContent=`${Math.floor(i/6)}:${String((i*7)%60).padStart(2,"0")}:${String((i*23)%60).padStart(2,"0")}`;
+  const hits=T.filter(x=>inYear(x,y));
+  $("#vcrList").innerHTML=hits.length?hits.map(x=>`<li><button type="button" data-id="${x.id}">${esc(x.t)}</button></li>`).join(""):"<li>NO SIGNAL</li>";
+  $("#tapeNote").textContent=`${hits.length} TITLES ON AIR`;
+}
+(function(){
+  const reel=$("#reel");let drag=false;
+  const at=e=>{const r=reel.getBoundingClientRect();setYear(Y0+Math.floor(((e.clientX-r.left)/r.width)*YN))};
+  reel.addEventListener("pointerdown",e=>{drag=true;reel.setPointerCapture(e.pointerId);at(e)});
+  reel.addEventListener("pointermove",e=>{if(drag)at(e)});
+  reel.addEventListener("pointerup",()=>drag=false);
+  reel.addEventListener("pointercancel",()=>drag=false);
+  reel.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowUp"){setYear(S.year+1);e.preventDefault()}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){setYear(S.year-1);e.preventDefault()}});
+})();
+
+/* drawer */
+let lastFocus=null;
+function openItem(id){
+  const x=T.find(t=>t.id===id);if(!x)return;
+  lastFocus=document.activeElement;
+  const on=S.wish.has(x.id);
+  $("#drawer").innerHTML=`
+    <div class="dr-top"><span class="label osd" style="font-size:16px">TAPE ${x.id.slice(1).padStart(3,"0")} · ${x.k==="drama"?"DRAMA":"MOVIE"}</span><button type="button" id="closeDr" aria-label="닫기">✕ EJECT</button></div>
+    <div class="dr-hero">${poster(x)}<div><h2>${esc(x.t)}</h2><div class="o">${esc(x.o)}</div></div></div>
+    <dl class="spec">
+      <dt>${x.k==="drama"?"방영":"개봉"}</dt><dd class="osd" style="font-size:18px">${x.ye?`${x.y} — ${x.ye}`:x.y}</dd>
+      <dt>${x.k==="drama"?"채널":"연출"}</dt><dd>${esc(x.by.replace("감독 ",""))}</dd>
+      ${x.eps?`<dt>분량</dt><dd>${x.eps}부작</dd>`:""}
+      <dt>출연</dt><dd>${esc(x.cast)}</dd>
+    </dl>
+    <h3>줄거리</h3><p>${esc(x.d)}</p>
+    <h3>그때 그 장면</h3><p class="scene">${esc(x.s)}</p>
+    <div class="tags">${x.col.map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
+    <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>`;
+  $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
+  $("#closeDr").focus();
+  $("#closeDr").onclick=closeItem;
+  $("#wishBtn").onclick=()=>{S.wish.has(x.id)?S.wish.delete(x.id):S.wish.add(x.id);store.set("r2k-wish",[...S.wish]);render();openItemQuiet(x.id)};
+}
+function openItemQuiet(id){const f=lastFocus;openItem(id);lastFocus=f;$("#wishBtn").focus()}
+function closeItem(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#scrim").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$("#scrim").onclick=closeItem;
+
+/* search */
+let sIdx=0,sHits=[];
+function openSearch(){$("#search").hidden=false;$("#q").value="";runSearch();$("#q").focus()}
+function closeSearch(){$("#search").hidden=true}
+function runSearch(){
+  const q=$("#q").value.trim().toLowerCase();
+  sHits=T.filter(x=>!q||[x.t,x.o,x.cast,x.by,String(x.y),x.ye?String(x.ye):""].join(" ").toLowerCase().includes(q)).slice(0,40);
+  sIdx=0;drawSearch();
+}
+function drawSearch(){
+  $("#sres").innerHTML=sHits.length?sHits.map((x,i)=>`<li><button type="button" data-sid="${x.id}" class="${i===sIdx?"act":""}"><span class="y">${x.y}</span><span class="t">${esc(x.t)}</span><span class="o">${esc(x.o)}</span></button></li>`).join(""):`<li class="empty" style="padding:16px">검색 결과가 없습니다.</li>`;
+  const a=$("#sres .act");if(a)a.scrollIntoView({block:"nearest"});
+}
+$("#q").addEventListener("input",runSearch);
+$("#q").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){sIdx=Math.min(sHits.length-1,sIdx+1);drawSearch();e.preventDefault()}
+  if(e.key==="ArrowUp"){sIdx=Math.max(0,sIdx-1);drawSearch();e.preventDefault()}
+  if(e.key==="Enter"&&sHits[sIdx]){closeSearch();openItem(sHits[sIdx].id)}
+});
+$("#search").addEventListener("click",e=>{if(e.target.id==="search")closeSearch();const b=e.target.closest("[data-sid]");if(b){closeSearch();openItem(b.dataset.sid)}});
+$("#openSearch").onclick=openSearch;
+document.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").hidden?openSearch():closeSearch()}
+  if(e.key==="Escape"){if(!$("#search").hidden)closeSearch();else closeItem()}
+});
+
+/* events */
+document.addEventListener("click",e=>{
+  const card=e.target.closest("[data-id]");if(card){openItem(card.dataset.id);return}
+  const col=e.target.closest("[data-col]");
+  if(col){const k=col.dataset.col;const fromDrawer=!!col.closest(".drawer");S.col=(S.col===k&&!fromDrawer)?null:k;S.wishOnly=false;if(fromDrawer)closeItem();render();if(fromDrawer)$(".catalog").scrollIntoView({behavior:"smooth"});return}
+  const reg=e.target.closest("[data-reg]");if(reg){S.region=reg.dataset.reg;renderRegion();render();return}
+  const v=e.target.closest("[data-view]");if(v){S.view=v.dataset.view;store.set("r2k-view",S.view);render();return}
+});
+$("#clear").onclick=()=>{S.col=null;S.wishOnly=false;S.region="ALL";renderRegion();render()};
+$("#wishToggle").onclick=()=>{S.wishOnly=!S.wishOnly;S.col=null;render();$(".catalog").scrollIntoView({behavior:"smooth"})};
+
+function route(){
+  const h=(location.hash||"#index").slice(1);
+  if(h==="info"){S.route="index";$("#info").scrollIntoView({behavior:"smooth"})}
+  else{S.route=["dramas","movies"].includes(h)?h:"index";S.col=null;S.wishOnly=false}
+  document.querySelectorAll("nav.main a").forEach(a=>a.setAttribute("aria-current",a.dataset.route===(h==="info"?"info":S.route)?"page":"false"));
+  render();
+  if(h==="dramas"||h==="movies")$(".catalog").scrollIntoView({behavior:"smooth"});
+}
+window.addEventListener("hashchange",route);
+renderRegion();setYear(2003);route();
+</script>
