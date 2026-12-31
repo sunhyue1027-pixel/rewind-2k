@@ -99,9 +99,10 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .card .poster{margin:6px}
 .card:hover .poster{transform:translateY(-4px)}
 .poster::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);pointer-events:none}
-.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+.poster .pimg-bg{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;object-fit:cover;filter:blur(14px) brightness(.75);z-index:0}
 .poster.has-img::before{display:none}
-.poster.has-img > :not(.pimg):not(.wish){visibility:hidden}
+.poster.has-img > :not(.pimg):not(.pimg-bg):not(.wish){visibility:hidden}
 .poster .pt{display:flex;justify-content:space-between;font-family:var(--f-osd);font-size:16px;line-height:1;position:relative}
 .poster .pt .fmt{border:1px solid currentColor;border-radius:2px;padding:1px 4px}
 .poster .ttl{font-family:var(--f-kr);font-size:clamp(20px,2.2vw,28px);line-height:1.08;letter-spacing:-.02em;position:relative;text-wrap:balance;word-break:keep-all}
@@ -312,7 +313,7 @@ const T = [
    d:"어린 시절부터 서로만 바라본 송주와 정서가 계모와 의붓 남매의 방해 속에서 다시 만나는 비극적 멜로입니다.",s:"놀이공원 회전목마 앞의 재회."},
   {t:"올인",o:"All In",y:2003,k:"drama",r:"KR",by:"SBS",eps:24,cast:"이병헌, 송혜교",col:["yearly","hallyu"],p:9,img:"all-in",
    d:"프로 갬블러 차민수의 삶에서 모티브를 얻은 김인하의 파란만장한 일대기. 제주도 섭지코지 세트장이 관광 명소가 되었습니다.",s:"섭지코지 언덕 위의 성당 세트."},
-  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["hallyu"],p:4,
+  {t:"대장금",o:"Jewel in the Palace",y:2003,k:"drama",r:"KR",by:"MBC",eps:54,cast:"이영애, 지진희",col:["yearly","hallyu"],p:4,img:"jewel-in-the-palace",
    d:"조선 중종 시대, 수라간 궁녀 장금이 숱한 시련을 넘어 임금의 주치의녀가 되기까지. 아시아와 중동까지 수출된 대표 한류 사극입니다.",s:"\"홍시 맛이 나서 홍시라 생각한 것이온데...\""},
   {t:"풀하우스",o:"Full House",y:2004,k:"drama",r:"KR",by:"KBS2",eps:16,cast:"송혜교, 비(정지훈)",col:["hallyu","romcom","manga"],p:1,
    d:"집을 잃은 시나리오 작가 지은과 톱스타 영재의 계약 결혼. 원수연 작가의 동명 순정만화가 원작입니다.",s:"바닷가에 홀로 선 그 '풀하우스'."},
@@ -347,17 +348,23 @@ const T = [
   // 한국 영화
   {t:"시월애",o:"Il Mare",y:2000,k:"movie",r:"KR",by:"감독 이현승",cast:"이정재, 전지현",col:["video","tears"],p:5,
    d:"바닷가 집 '일 마레'의 우편함을 통해 2년의 시차를 두고 편지를 주고받는 두 사람. 2006년 할리우드에서 '레이크 하우스'로 리메이크되었습니다.",s:"바다 위에 떠 있는 듯한 유리집."},
+  {t:"8월의 크리스마스",o:"Christmas in August",y:1998,k:"movie",r:"KR",by:"감독 허진호",cast:"한석규, 심은하",col:["yearly","video","tears"],p:5,img:"christmas-in-august",
+   d:"시한부 판정을 받고 작은 사진관을 지키는 정원과, 사진을 맡기러 오는 주차단속원 다림. 담담하게 흘러가는 마지막 여름의 사랑 이야기입니다.",s:"사진관 유리창 너머로 보이는 다림."},
+  {t:"쉬리",o:"Shiri",y:1999,k:"movie",r:"KR",by:"감독 강제규",cast:"한석규, 김윤진, 최민식, 송강호",col:["yearly","video","cine"],p:6,img:"shiri",
+   d:"서울에 잠입한 북한 특수공작원과 이를 쫓는 정보요원들의 이야기. '한국형 블록버스터'의 시작을 알린 작품입니다.",s:"수족관 앞의 키싱 구라미."},
+  {t:"집으로",o:"The Way Home",y:2002,k:"movie",r:"KR",by:"감독 이정향",cast:"김을분, 유승호",col:["yearly","video","tears"],p:5,img:"the-way-home",
+   d:"도시에서 자란 일곱 살 상우가 말 못 하는 시골 외할머니 집에 맡겨지며 조금씩 마음을 여는 이야기입니다.",s:"외할머니가 정성껏 삶아 준 닭백숙."},
   {t:"동감",o:"Ditto",y:2000,k:"movie",r:"KR",by:"감독 김정권",cast:"김하늘, 유지태",col:["video","tears"],p:11,
    d:"개기월식 날 낡은 무전기로 연결된 1979년의 소은과 2000년의 인. 같은 캠퍼스, 다른 시간의 이야기입니다.",s:"무전기 너머로 들려오는 목소리."},
-  {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["video","cine"],p:6,
+  {t:"공동경비구역 JSA",o:"Joint Security Area",y:2000,k:"movie",r:"KR",by:"감독 박찬욱",cast:"송강호, 이병헌, 이영애",col:["yearly","video","cine"],p:6,img:"jsa",
    d:"판문점에서 일어난 총격 사건의 진실을 쫓으며 드러나는 남북 병사들의 우정. 박상연의 소설 'DMZ'가 원작입니다.",s:"초코파이를 나눠 먹던 초소의 밤."},
-  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["video","net"],p:1,
+  {t:"엽기적인 그녀",o:"My Sassy Girl",y:2001,k:"movie",r:"KR",by:"감독 곽재용",cast:"전지현, 차태현",col:["yearly","video","net"],p:1,img:"my-sassy-girl",
    d:"PC통신에 연재된 실화 연애담이 원작. 지하철에서 만난 견우와 '그녀'의 좌충우돌 연애로 아시아 전역에서 사랑받았습니다.",s:"\"너, 죽을래?\""},
   {t:"친구",o:"Friend",y:2001,k:"movie",r:"KR",by:"감독 곽경택",cast:"유오성, 장동건",col:["video"],p:10,
    d:"부산에서 함께 자란 네 친구의 학창 시절과 엇갈린 어른의 길. 부산 사투리 대사들이 유행어가 되었습니다.",s:"\"니가 가라, 하와이.\""},
   {t:"클래식",o:"The Classic",y:2003,k:"movie",r:"KR",by:"감독 곽재용",cast:"손예진, 조승우, 조인성",col:["video","tears"],p:3,
    d:"엄마의 첫사랑이 담긴 편지를 발견한 딸 지혜. 과거와 현재의 사랑이 겹쳐지는 정통 멜로입니다.",s:"재킷을 우산 삼아 빗속을 뛰는 장면."},
-  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["video","cine"],p:9,
+  {t:"살인의 추억",o:"Memories of Murder",y:2003,k:"movie",r:"KR",by:"감독 봉준호",cast:"송강호, 김상경",col:["yearly","video","cine"],p:9,img:"memories-of-murder",
    d:"1980년대 경기도 화성의 연쇄살인 사건을 바탕으로, 범인을 쫓는 형사들의 집념과 무력감을 그렸습니다.",s:"마지막, 카메라를 바라보는 시선."},
   {t:"올드보이",o:"Oldboy",y:2003,k:"movie",r:"KR",by:"감독 박찬욱",cast:"최민식, 유지태, 강혜정",col:["video","cine"],p:7,
    d:"이유도 모른 채 15년 동안 갇혀 있던 오대수가 풀려나 복수를 시작합니다. 2004년 칸 영화제 심사위원대상 수상작입니다.",s:"장도리 한 자루로 찍은 복도 롱테이크."},
@@ -420,7 +427,7 @@ const byRegion=x=>S.region==="ALL"||regOf(x)===S.region;
 /* ---------- HTML poster (list mode, drawer) ---------- */
 function poster(x){
   const [a,b,ink]=P[x.p%P.length];
-  const im=x.img?`<img class="pimg" src="posters/${x.img}.jpg" alt="${esc(x.t)} 포스터" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:"";
+  const im=x.img?`<img class="pimg-bg" src="posters/${x.img}.jpg" alt="" loading="lazy"><img class="pimg" src="posters/${x.img}.jpg" alt="${esc(x.t)} 포스터" loading="lazy" onerror="const p=this.parentNode;p.classList.remove('has-img');p.querySelectorAll('img').forEach(e=>e.remove())">`:"";
   return `<div class="poster${x.img?" has-img":""}" style="--a:${a};--b:${b};--ink:${ink}">${im}
     <div class="pt"><span>${esc(x.k==="drama"?x.by:x.r)}</span><span class="fmt">${x.k==="drama"?"TV":"FILM"}</span></div>
     ${S.wish.has(x.id)?'<span class="wish" aria-label="찜한 작품">♥</span>':""}
@@ -507,7 +514,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=26, CAM_R=12.5, LOOK=-0.24, PY=2.05, CEIL=5.4;
+const R=32, CAM_R=25, LOOK=-0.3, PY=2.05, CEIL=5.4;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -564,11 +571,16 @@ function buildWall(){
       const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(yearCanvas(it.year,it.n))}));m.position.set(0,PY-.2,.02);g.add(m);
     }else{
       const x=it.x;
-      const fr=new THREE.Mesh(geoF,G.frameMat);fr.position.set(0,PY,.0);g.add(fr);
+      const fr=new THREE.Mesh(geoF,new THREE.MeshLambertMaterial({color:0xfbfaf7}));fr.position.set(0,PY,.0);g.add(fr);
       const mat=new THREE.MeshBasicMaterial({map:tex(artCanvas(x))});
       const p=new THREE.Mesh(geoP,mat);p.position.set(0,PY,.035);p.userData.i=i;g.add(p);G.hits.push(p);
-      if(x.img){const im=new Image();im.onload=()=>{mat.map.dispose();mat.map=tex(coverCanvas(im));mat.needsUpdate=true};im.src=`posters/${x.img}.jpg`}
       const q=new THREE.Mesh(geoQ,new THREE.MeshBasicMaterial({map:tex(plaqueCanvas(x))}));q.position.set(-.48,PY-1.55,.02);g.add(q);
+      if(x.img){const im=new Image();im.onload=()=>{
+        const asp=im.naturalWidth/im.naturalHeight;let w=1.5,h=2.25;if(asp>=1){w=2.3;h=w/asp}else{w=h*asp}
+        const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);
+        mat.map.dispose();mat.map=tex(c);mat.needsUpdate=true;
+        p.scale.set(w/1.5,h/2.25,1);fr.scale.set((w+.16)/1.66,(h+.16)/2.41,1);q.position.set(-w/2+.27,PY-h/2-.32,.02);
+      };im.src=`posters/${x.img}.jpg`}
     }
     G.group.add(g);
   });
@@ -586,6 +598,8 @@ function step(dir){
 let snapT=null;
 function scheduleSnap(){clearTimeout(snapT);snapT=setTimeout(()=>{const n=G.items.length;let i=Math.round(wrapA(G.target+LOOK)/G.step);if(i>=n)i=0;goTo(i)},260)}
 function bindGallery(el){
+  G.idle=performance.now();const poke=()=>G.idle=performance.now();
+  ["pointerdown","wheel","pointermove"].forEach(t=>el.addEventListener(t,poke,{passive:true}));document.addEventListener("keydown",poke);
   el.addEventListener("wheel",e=>{e.preventDefault();G.target+=(e.deltaY+e.deltaX)*.0011;scheduleSnap()},{passive:false});
   let down=null,moved=0;
   el.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,t:G.target};moved=0;el.setPointerCapture(e.pointerId);el.classList.add("drag")});
@@ -595,17 +609,18 @@ function bindGallery(el){
   });
   const up=e=>{if(!down)return;el.classList.remove("drag");if(moved<6){const h=pick(e);if(h!=null){const it=G.items[h];goTo(h);openItem(it.x.id)}}else scheduleSnap();down=null};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",()=>{down=null;el.classList.remove("drag")});
-  $("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+  $("#prev").onclick=()=>{poke();step(-1)};$("#next").onclick=()=>{poke();step(1)};
   $("#capBtn").onclick=()=>{const it=G.items[curIndex()];if(!it)return;if(it.x)openItem(it.x.id);else{S.mode="list";S.col=null;applyMode();}};
 }
 function pick(e){
   const r=G.renderer.domElement.getBoundingClientRect();G.ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
   G.ray.setFromCamera(G.ptr,G.cam);const h=G.ray.intersectObjects(G.hits,false)[0];return h?h.object.userData.i:null;
 }
-let lastCap=-1;
+let lastCap=-1;const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function loop(){
   requestAnimationFrame(loop);
   if(S.mode!=="gallery"||document.hidden)return;
+  if(!REDUCED&&!$("#drawer").classList.contains("open")&&$("#search").hidden&&performance.now()-G.idle>3500)G.target+=.0011;
   G.theta+=(G.target-G.theta)*.085;
   const a=G.theta;
   G.cam.position.set(Math.cos(a)*CAM_R,1.9,Math.sin(a)*CAM_R);
