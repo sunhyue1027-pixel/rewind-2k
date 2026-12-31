@@ -551,5 +551,6 @@ function route(){
   if(h==="dramas"||h==="movies")$(".catalog").scrollIntoView({behavior:"smooth"});
 }
 window.addEventListener("hashchange",route);
+if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.querySelector(".kbtn kbd").textContent="Ctrl K";
 renderRegion();setYear(2003);route();
 </script>
