@@ -949,40 +949,7 @@ function petMood(stars,say,jump){
 }
 /* ---------- detail modal, reviews ---------- */
 const NICK=["별빛소녀","하늘사랑♡","★천사★","비디오키드","나우누리_민","삐삐486","보라빛향기","천리안러버","♡토끼♡","라디오스타","소리바다세대","하이텔_준","비디오테이프","노란우산","은하철도","새롬이"];
-const RV={
-"순풍산부인과":[[5,"학교 끝나고 집에 오면 무조건 틀었던 시트콤."],[5,"미달이랑 의찬이만 보면 웃음이 나요."]],
-"8월의 크리스마스":[[5,"조용한데 오래 남는 영화예요."],[5,"한석규의 미소가 너무 슬펐어요."]],
-"토마토":[[5,"김희선 헤어핀을 문방구에서 다 사 모았어요."],[4,"밝은 분위기라 보는 내내 기분 좋았던 드라마."]],
-"쉬리":[[5,"한국 영화도 이렇게 만들 수 있구나 놀랐어요."],[4,"키싱 구라미 보러 수족관에 갔었어요."]],
-"가을동화":[[5,"원빈이 '얼마면 돼?' 할 때 온 가족이 같이 울었어요."],[4,"마지막 회는 지금 봐도 마음이 아파요."]],
-"공동경비구역 JSA":[[5,"마지막 사진 장면에서 울컥했어요."],[5,"송강호 연기는 이때부터 최고."]],
-"호텔리어":[[4,"호텔리어라는 직업을 처음 알게 된 드라마."],[4,"어른스러운 연애 느낌이 좋았어요."]],
-"엽기적인 그녀":[[5,"비디오로 몇 번을 빌려 봤는지 몰라요."],[5,"지하철 장면은 지금 봐도 웃겨요."],[4,"전지현 때문에 긴 생머리가 유행했죠."]],
-"겨울연가":[[5,"목도리 따라 했다가 엄마한테 혼났던 기억이 나요."],[5,"첫눈 오는 날이면 생각나는 드라마."],[4,"OST 테이프가 늘어날 때까지 들었어요."]],
-"집으로...":[[5,"보고 나서 바로 외할머니께 전화드렸어요."],[5,"꼬마 상우가 너무 귀여워요."]],
-"대장금":[[5,"할머니부터 동생까지 다 같이 본 유일한 드라마."],[5,"'홍시 맛이 나서...' 학교에서 다들 따라 했어요."],[4,"음식 장면 나오면 배고파서 힘들었어요."]],
-"살인의 추억":[[5,"마지막 장면의 눈빛을 잊을 수가 없어요."],[5,"볼 때마다 새로운 게 보이는 영화."]],
-"파리의 연인":[[5,"'애기야, 가자' 한동안 유행어였죠."],[3,"결말은 아직도 할 말이 많아요."]],
-"내 머리 속의 지우개":[[5,"보면서 엉엉 울었어요."],[4,"편의점 콜라 장면은 지금 봐도 설레요."]],
-"내 이름은 김삼순":[[5,"삼순이가 솔직해서 좋았어요. 보고 나서 케이크 사 먹었어요."],[4,"현빈한테 완전히 반했던 드라마."]],
-"웰컴 투 동막골":[[5,"옥수수 팝콘 장면은 지금 봐도 아름다워요."],[4,"웃다가 마지막에 울었어요."]],
-"궁":[[4,"교복에 황실 예복이라니, 그때 정말 신선했어요."],[4,"만화책 원작이랑 비교하며 보는 재미가 있었어요."]],
-"미녀는 괴로워":[[5,"'마리아' 노래방에서 엄청 불렀어요."],[4,"웃기면서도 생각할 거리가 많은 영화."]],
-"커피프린스 1호점":[[5,"이 드라마 보고 바리스타가 꿈이었어요."],[5,"공유, 윤은혜 케미는 지금 봐도 설레요."]],
-"식객":[[4,"보는 내내 배가 고팠어요."],[4,"만화책이랑 비교하며 보는 재미."]],
-"베토벤 바이러스":[[5,"강마에 말투 따라 하는 친구가 꼭 있었죠."],[5,"클래식이 이렇게 재밌을 줄이야."]],
-"과속스캔들":[[5,"기동이가 너무 귀여웠어요."],[4,"온 가족이 같이 웃으면서 봤어요."]],
-"꽃보다 남자":[[5,"F4 등장 장면은 지금 봐도 설레요."],[4,"대만판, 일본판까지 다 찾아봤어요."]],
-"국가대표":[[5,"'Butterfly' 나올 때 소름 돋았어요."],[4,"스키점프를 처음 제대로 알게 된 영화."]],
-"시크릿 가든":[[5,"트레이닝복이 이렇게 멋있을 수 있다니."],[5,"윗몸 일으키기 키스신은 레전드."]],
-"아저씨":[[5,"원빈 액션에 극장에서 숨도 못 쉬었어요."],[4,"소미랑 아저씨 관계가 마음 아팠어요."]],
-"최고의 사랑":[[5,"독고진 캐릭터는 지금 봐도 최고예요."],[4,"차승원, 공효진 케미가 대단했어요."]],
-"써니":[[5,"엄마랑 같이 보고 둘 다 울었어요."],[5,"OST 들으면 그 장면이 바로 떠올라요."]],
-"응답하라 1997":[[5,"삐삐, 브로마이드… 그 시절 그대로예요."],[5,"남편 찾기 하면서 매주 기다렸어요."]],
-"건축학개론":[[5,"'기억의 습작' 들으면 바로 생각나요."],[4,"누구나 첫사랑이 떠오르는 영화."]],
-"상속자들":[[4,"'나 너 좋아하냐' 따라 했던 사람 손!"],[4,"김우빈 캐릭터가 인상적이었어요."]],
-"7번방의 선물":[[5,"극장에서 휴지 없이 못 봐요."],[5,"예승이랑 용구 생각만 하면 눈물 나요."]]
-};
+const RV={};
 const hashStr=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const sampleReviews=x=>(RV[x.t]||[]).map(([r,t],j)=>({n:NICK[(hashStr(x.t)+j*5)%NICK.length],r,t,sample:true}));
 const myReviews=()=>store.get("r2k-reviews",{});
@@ -999,7 +966,7 @@ function openItem(id,keep){
   if(!keep)PAGER.stars=0;
   const on=S.wish.has(x.id);
   const mine=(myReviews()[x.id]||[]).slice().reverse().map(r=>({...r,mine:true}));
-  const all=[...mine,...sampleReviews(x)];
+  const all=[...mine];
   const avg=all.length?all.reduce((a,r)=>a+r.r,0)/all.length:0;
   const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
@@ -1010,7 +977,7 @@ function openItem(id,keep){
     <div class="dr-hero${v._src&&v._asp>.85?" land":""}"><div class="ver-wrap" id="verWrap">${poster(v)}${vs.length>1?`<button type="button" class="ver-nav prev" data-ver="${S.ver-1}" aria-label="이전 버전 포스터">‹</button><button type="button" class="ver-nav next" data-ver="${S.ver+1}" aria-label="다음 버전 포스터">›</button>`:""}</div><div>
       ${vs.length>1?`<div class="ver-tabs" role="tablist" aria-label="나라별 버전">${vs.map((o,i)=>`<button type="button" role="tab" aria-selected="${i===S.ver}" data-ver="${i}">${o.c} ${o.y}</button>`).join("")}</div>`:""}
       <h2 id="drTitle">${esc(v.t)}</h2><div class="o">${esc(v.o)}${vs.length>1?` · ${v.c}판`:""}</div>
-      ${all.length?`<div class="avg">${starStr(avg)}<b>${avg.toFixed(1)}</b></div>`:""}
+      ${v.nv?`<div class="avg">${starStr(v.nv/2)}<b>${v.nv.toFixed(2)}</b><span>네이버 평점</span></div>`:""}
     </div></div>
     <dl class="spec">
       <dt>${v.k==="drama"?"방영":"개봉"}</dt><dd>${v.ye?`${v.y} — ${v.ye}`:v.y}</dd>
@@ -1021,8 +988,8 @@ function openItem(id,keep){
     <h3>${S.ver?`${v.c}판 소개`:"줄거리"}</h3><p>${esc(v.d)}</p>
     ${v.s?`<h3>그때 그 장면</h3><p class="scene">${esc(v.s)}</p>`:""}
     <div class="tags">${x.col.filter(c=>/^h[0-9]/.test(c)).map(c=>`<button type="button" data-col="${c}">#${esc(COLS[c].n)}</button>`).join("")}</div>
-    <h3 id="rvHead">관객 후기 <small>예시 후기는 사이트에서 만든 샘플입니다</small></h3>
-    <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag${r.mine?" me":""}">${r.mine?"내 후기":"예시 후기"}</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
+    <h3 id="rvHead">관객 후기</h3>
+    <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag me">내 후기</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
     <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
     <form class="term" id="pager" novalidate aria-label="후기 작성">
       <div class="term-head"><span>■ 통신 에뮬레이터</span><span>접속됨 · 14400bps</span></div>
