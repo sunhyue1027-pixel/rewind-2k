@@ -103,8 +103,8 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .yband .poster.has-img{aspect-ratio:1.87}
 .yband .poster.has-img .pimg{object-fit:cover}
 .card{text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
-.poster{aspect-ratio:2/3;max-width:100%;width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 6px var(--surface),0 10px 24px -12px rgba(0,0,0,.4);transition:transform .25s ease}
-.card .poster{margin:6px}
+.poster{aspect-ratio:2/3;max-width:100%;width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transition:transform .25s ease}
+.card .poster{margin:0}
 .card:hover .poster{transform:translateY(-4px)}
 .poster::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);pointer-events:none}
 .poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
@@ -117,7 +117,7 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .poster .orig{font-family:var(--f-display);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:8px}
 .poster .yr{position:absolute;right:-6px;bottom:-14px;font-family:var(--f-display);font-weight:900;font-size:70px;letter-spacing:-.06em;opacity:.16;line-height:1}
 .poster .wish{position:absolute;top:36px;right:10px;font-size:15px;z-index:1;color:var(--pink)}
-.card .plq{display:flex;flex-direction:column;gap:0;padding-left:6px}
+.card .plq{display:flex;flex-direction:column;gap:0}
 .card .plq .n{font-family:var(--f-serif);font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .card .plq .m{color:var(--muted);font-size:12px}
 .list{border-top:1px solid var(--line)}
@@ -146,9 +146,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .dr-top button{font-family:var(--f-serif);font-size:15px;border:1px solid var(--fg);border-radius:999px;padding:3px 14px}
 .dr-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:end}
-.dr-hero .poster{margin:6px}
+.dr-hero .poster{margin:0}
 .dr-hero:has(.poster.has-img){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
-.dr-hero .poster.has-img{aspect-ratio:1.87;width:calc(100% - 12px)}
+.dr-hero .poster.has-img{aspect-ratio:1.87;width:100%}
 .dr-hero .poster.has-img .pimg{object-fit:cover}
 .dr-hero .poster .ttl{font-size:22px}
 .dr-hero .poster .yr{font-size:58px}
@@ -486,7 +486,7 @@ function haloTexture(){
 }
 function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 
-const R=32, CAM_R=25, LOOK=-0.3, PY=2.05, CEIL=5.4;
+const R=32, CAM_R=26.6, LOOK=-0.36, PY=2.05, CEIL=5.4;
 function initGallery(){
   if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
   const stage=$("#stage");
@@ -521,7 +521,7 @@ function initGallery(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x3a3b40,floor:0x1f2023,ceil:0x26272b,fog:0x18191c,halo:.22,amb:.08,hemi:.42}:{wall:0xf1f0eb,floor:0xd9d7d1,ceil:0xf4f3ef,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
+  const c=dark?{wall:0x3a3b40,floor:0x1f2023,ceil:0x26272b,fog:0x18191c,halo:.22,amb:.08,hemi:.42}:{wall:0xfbfbf9,floor:0xdcdad5,ceil:0xf6f5f2,fog:0xf2f1ee,halo:1,amb:.16,hemi:.78};
   const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
 }
@@ -539,12 +539,10 @@ function buildWall(){
   G.items.forEach((it,i)=>{
     const a=i*G.step;const g=new THREE.Group();
     g.position.set(Math.cos(a)*(R-.06),0,Math.sin(a)*(R-.06));g.lookAt(0,0,0);
-    const halo=new THREE.Mesh(geoH,G.haloMat);halo.position.set(0,2.95,-.02);g.add(halo);
     if(it.year){
       const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(yearCanvas(it.year,it.n))}));m.position.set(0,PY-.2,.02);g.add(m);
     }else{
       const x=it.x;
-      const fr=new THREE.Mesh(geoF,new THREE.MeshLambertMaterial({color:0xfbfaf7}));fr.position.set(0,PY,.0);g.add(fr);
       const mat=new THREE.MeshBasicMaterial({map:tex(artCanvas(x))});
       const p=new THREE.Mesh(geoP,mat);p.position.set(0,PY,.035);p.userData.i=i;g.add(p);G.hits.push(p);
       const q=new THREE.Mesh(geoQ,new THREE.MeshBasicMaterial({map:tex(plaqueCanvas(x))}));q.position.set(-.48,PY-1.55,.02);g.add(q);
@@ -552,7 +550,7 @@ function buildWall(){
         const asp=im.naturalWidth/im.naturalHeight;let w=1.5,h=2.25;if(asp>=1){w=2.3;h=w/asp}else{w=h*asp}
         const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);
         mat.map.dispose();mat.map=tex(c);mat.needsUpdate=true;
-        p.scale.set(w/1.5,h/2.25,1);fr.scale.set((w+.16)/1.66,(h+.16)/2.41,1);q.position.set(-w/2+.27,PY-h/2-.32,.02);
+        p.scale.set(w/1.5,h/2.25,1);q.position.set(-w/2+.27,PY-h/2-.32,.02);
       };im.src=`posters/${x.img}.jpg`}
     }
     G.group.add(g);
@@ -594,7 +592,6 @@ let lastCap=-1;const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matc
 function loop(){
   requestAnimationFrame(loop);
   if(S.mode!=="gallery"||document.hidden)return;
-  if(!REDUCED&&!$("#drawer").classList.contains("open")&&$("#search").hidden&&performance.now()-G.idle>3500)G.target+=.0011;
   G.theta+=(G.target-G.theta)*.085;
   const a=G.theta;
   G.cam.position.set(Math.cos(a)*CAM_R,1.9,Math.sin(a)*CAM_R);
