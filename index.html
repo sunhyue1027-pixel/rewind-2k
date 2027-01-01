@@ -155,6 +155,42 @@ section.info li span:last-child{color:var(--muted)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px;font-size:13px;color:var(--muted)}
 
+/* retro list: cream paper room, walnut-framed posters, brass labels, 70s stripes */
+.listmode{--lm-bg:#f2e4c4;--lm-card:#f8eed6;--lm-ink:#3a2314;--lm-dim:#7a5536;--lm-line:rgba(90,52,24,.28);--lm-wood:#5a3418;--lm-brass:linear-gradient(135deg,#f0d48a,#c0903f 45%,#e8c677 60%,#a97a30);
+  color:var(--lm-ink);background:var(--lm-bg);box-shadow:0 0 0 100vmax var(--lm-bg);clip-path:inset(0 -100vmax)}
+:root[data-theme="dark"] .listmode{--lm-bg:#1d130c;--lm-card:#2a1c12;--lm-ink:#f3e3c2;--lm-dim:#c9a477;--lm-line:rgba(233,196,140,.22);--lm-wood:#3a2313}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .listmode{--lm-bg:#1d130c;--lm-card:#2a1c12;--lm-ink:#f3e3c2;--lm-dim:#c9a477;--lm-line:rgba(233,196,140,.22);--lm-wood:#3a2313}}
+.listmode .lm-head{border-bottom:0!important;position:relative;padding-bottom:22px!important}
+.listmode .lm-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#7a3b1e 0 4px,transparent 4px 5px,#e0662b 5px 9px,transparent 9px 10px,#e8a93b 10px 14px)}
+.listmode .vtoggle{border-color:var(--lm-wood);background:var(--lm-card);color:var(--lm-ink)}
+.listmode .vtoggle button[aria-pressed="true"]{background:#e8a93b;color:#2a1a10}
+.listmode section.catalog,.listmode section.info{border-top:0}
+.listmode .cbar h2{font-family:"NeoDunggeunmo",var(--f-serif);font-weight:400;letter-spacing:.02em;color:var(--lm-ink)}
+.listmode .cbar .count{font-family:"NeoDunggeunmo",var(--f-serif);color:#fff;background:#e0662b;border-radius:3px;padding:0 8px;font-size:14px}
+.listmode .subview{border:1px solid var(--lm-wood);border-radius:999px;padding:3px;gap:0;background:var(--lm-card)}
+.listmode .subview button{padding:2px 14px;border-radius:999px;color:var(--lm-dim)}
+.listmode .subview button[aria-pressed="true"]{background:#e8a93b;color:#2a1a10;text-decoration:none}
+.listmode .yband{border-top:1px dashed var(--lm-line)}
+.listmode .yband:first-child{border-top:0}
+.listmode .yhead b{color:#c4561f;-webkit-text-stroke:0;text-shadow:3px 3px 0 rgba(232,169,59,.55)}
+.listmode .yhead::after{content:"";display:block;width:64px;height:10px;margin-top:12px;background:linear-gradient(#7a3b1e 0 2px,transparent 2px 4px,#e0662b 4px 6px,transparent 6px 8px,#e8a93b 8px 10px)}
+.listmode .grid.g3{gap:34px 26px}
+.listmode .card .poster{border:10px solid var(--lm-wood);box-shadow:inset 0 0 0 2px #d4a64a,0 14px 26px -14px rgba(40,18,4,.6);border-radius:2px}
+.listmode .card:hover .poster{transform:translateY(-4px) rotate(-.6deg)}
+.listmode .card .plq{align-self:flex-start;background:var(--lm-brass);color:#2e1c08;padding:6px 12px 7px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(107,74,24,.6),0 2px 4px -2px rgba(40,18,4,.5);max-width:100%}
+.listmode .card .plq .m{color:#4a3210}
+.listmode .list{border-top:2px solid var(--lm-wood);background:var(--lm-card)}
+.listmode .lrow{border-bottom:1px dashed var(--lm-line);padding-inline:12px}
+.listmode .lrow:nth-child(even){background:color-mix(in srgb,var(--lm-bg) 60%,transparent)}
+.listmode .lrow:hover{background:rgba(232,169,59,.22)}
+.listmode .lrow .y{font-family:"NeoDunggeunmo",var(--f-osd);color:#c4561f}
+.listmode .lrow .o,.listmode .lrow .b,.listmode .lrow .k{color:var(--lm-dim)}
+.listmode section.info{margin-top:30px;padding:28px;background:var(--lm-card);border:2px solid var(--lm-wood);border-radius:4px;box-shadow:6px 6px 0 #e8a93b}
+.listmode section.info h3{font-family:"NeoDunggeunmo",var(--f-serif);font-weight:400;color:#c4561f}
+.listmode section.info p,.listmode section.info li span:last-child{color:var(--lm-dim)}
+.listmode section.info li{border-bottom-color:var(--lm-line)}
+.listmode .empty{color:var(--lm-dim)}
+
 /* detail modal */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px)}
 .scrim.open{opacity:1;pointer-events:auto}
@@ -748,15 +784,12 @@ function tex(canvas){const t=new THREE.CanvasTexture(canvas);t.encoding=THREE.sR
 /* retro hall: striped wallpaper, walnut panelling, patterned carpet, coffered ceiling */
 function repTex(c,rx,ry){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=G.renderer.capabilities.getMaxAnisotropy();return t}
 function grain(g,W,H,a){for(let k=0;k<W*H/40;k++){g.fillStyle=Math.random()<.5?`rgba(0,0,0,${a})`:`rgba(255,240,210,${a*.7})`;g.fillRect(Math.random()*W,Math.random()*H,1.5,1.5)}}
+/* poster wall: smooth, plain honey-walnut wood so the posters carry the colour */
 function wallpaperCanvas(){
   const W=128,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  g.fillStyle="#cfa96a";g.fillRect(0,0,W,H);
-  g.fillStyle="#b98d4e";g.fillRect(0,0,52,H);
-  g.fillStyle="#8a5a2b";g.fillRect(52,0,4,H);g.fillRect(122,0,4,H);
-  g.fillStyle="#e7cf97";g.fillRect(60,0,2,H);g.fillRect(116,0,2,H);
-  g.fillStyle="#8a5a2b";[[26,64],[26,192]].forEach(([x,y])=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillRect(-9,-9,18,18);g.fillStyle="#e7cf97";g.fillRect(-4,-4,8,8);g.restore();g.fillStyle="#8a5a2b"});
-  g.fillStyle="#9c6a35";[[89,128],[89,0],[89,256]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()});
-  grain(g,W,H,.05);return c;
+  g.fillStyle="#86542f";g.fillRect(0,0,W,H);
+  for(let k=0;k<26;k++){const x=4+Math.random()*(W-8);g.strokeStyle=`rgba(${Math.random()<.5?"60,30,12":"170,112,64"},${.06+Math.random()*.1})`;g.lineWidth=1+Math.random()*2.5;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+3,H*.35,x-3,H*.65,x,H);g.stroke()}
+  grain(g,W,H,.025);return c;
 }
 function woodCanvas(panels){
   const W=256,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
@@ -773,17 +806,15 @@ function carpetCanvas(){
   g.fillStyle="rgba(60,35,15,.45)";g.fillRect(0,0,W,2);g.fillRect(0,T-1,W,2);g.fillRect(0,0,2,W);g.fillRect(T-1,0,2,W);
   grain(g,W,W,.025);return c;
 }
+/* ceiling: dark, quiet panels with no bright fixtures, so light lands only on the posters */
 function ceilingCanvas(){
   const W=128,c=document.createElement("canvas");c.width=c.height=W;const g=c.getContext("2d");
-  g.fillStyle="#4a2e1a";g.fillRect(0,0,W,W);g.fillStyle="#2e1b0e";g.fillRect(10,10,W-20,W-20);g.fillStyle="#3a2414";g.fillRect(18,18,W-36,W-36);
-  const r=g.createRadialGradient(W/2,W/2,0,W/2,W/2,18);r.addColorStop(0,"#fff4d6");r.addColorStop(.4,"#f3c878");r.addColorStop(1,"rgba(243,200,120,0)");g.fillStyle=r;g.beginPath();g.arc(W/2,W/2,18,0,Math.PI*2);g.fill();
+  g.fillStyle="#2a1a0f";g.fillRect(0,0,W,W);g.fillStyle="#22150c";g.fillRect(6,6,W-12,W-12);
   return c;
 }
 function friezeCanvas(){
   const W=256,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  g.fillStyle="#3b2414";g.fillRect(0,0,W,H);
-  ["#e0662b","#e8a93b","#f1d79a"].forEach((col,k)=>{g.fillStyle=col;g.fillRect(0,22+k*12,W,7)});
-  grain(g,W,H,.06);return c;
+  g.fillStyle="#3a2313";g.fillRect(0,0,W,H);grain(g,W,H,.03);return c;
 }
 
 const R=24.5, CAM_R=21.4, LOOK=-0.38, LOOK_R=21.2, PILLAR=18.3, PY=2.4, CEIL=5.6;
@@ -807,7 +838,7 @@ function initGallery(){
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
   G.haloTex=haloTexture();G.haloMat=new THREE.MeshBasicMaterial({map:G.haloTex,color:0xffc46b,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   G.frameMat=new THREE.MeshLambertMaterial({color:0xc9a25a});
-  G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(wallpaperCanvas(),Math.round(circ/.9),2)});
+  G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(wallpaperCanvas(),Math.round(circ/.9),1)});
   G.woodMat=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(woodCanvas(true),Math.round(circ/1.1),1)});
   G.trimMat=new THREE.MeshLambertMaterial({color:0x3a200e,side:THREE.DoubleSide});
   G.walnutMat=new THREE.MeshLambertMaterial({color:0xffffff,map:repTex(woodCanvas(false),1,1)});
@@ -832,8 +863,8 @@ function initGallery(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x8a7a6a,panel:0x7a6a5a,floor:0x8a7a72,ceil:0x807060,fog:0x1a120c,halo:.75,amb:.12,hemi:.5,wood:0x8a7a6a}:{wall:0xffffff,panel:0xffffff,floor:0xffffff,ceil:0xffffff,fog:0x3a2616,halo:.55,amb:.3,hemi:.9,wood:0xffffff};
-  const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);L(G.woodMat.color,c.wood);L(G.pillarMat.color,c.wood);L(G.walnutMat.color,c.wood);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
+  const c=dark?{wall:0x8a7a6a,panel:0x7a6a5a,floor:0x8a7a72,ceil:0x807060,fog:0x1a120c,halo:.75,amb:.12,hemi:.5,wood:0x8a7a6a,frame:0x5a5048}:{wall:0xffffff,panel:0xffffff,floor:0xffffff,ceil:0xffffff,fog:0x3a2616,halo:.6,amb:.3,hemi:.9,wood:0xffffff,frame:0x7a6a60};
+  const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);L(G.woodMat.color,c.wood);L(G.pillarMat.color,c.wood);L(G.walnutMat.color,c.frame);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
   const shade=(hx,k)=>{const r=(hx>>16)&255,g=(hx>>8)&255,b=hx&255;return (Math.round(r*k)<<16)|(Math.round(g*k)<<8)|Math.round(b*k)};
   (G.hallMats||[]).forEach(m=>{const base=dark?shade(m.col,.42):m.col;L(m.wall.color,base);L(m.ceil.color,c.floor);L(m.pillar.color,shade(base,1.04>1?1:1));L(m.door.color,shade(base,.9))});
