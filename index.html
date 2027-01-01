@@ -82,7 +82,7 @@ nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:
 .cap{position:absolute;z-index:4;left:50%;bottom:clamp(64px,10vh,100px);transform:translateX(-50%);text-align:center;width:min(720px,calc(100% - 32px));pointer-events:none}
 .cap .k{font-family:var(--f-serif);font-size:13px;letter-spacing:.3em;color:var(--muted)}
 .cap h1{font-family:var(--f-serif);font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1.3;margin:4px 0 8px;text-wrap:balance;word-break:keep-all;text-shadow:0 0 18px var(--bg)}
-.cap .k,.cap .src,.cap #capBtn{display:none!important}
+.cap .k,.cap #capBtn{display:none!important}
 .cap .kx{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:999px;background:var(--pink);color:#fff;letter-spacing:.16em;font-family:var(--f-display);font-size:10px}
 .cap .k::before,.cap .k::after{content:"✦";font-size:10px}
 .cap h1{font-size:clamp(22px,2.8vw,34px)}
@@ -92,11 +92,19 @@ nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:
 .nav-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-items:center;font-size:16px}
 .nav-arrows button:hover{background:var(--fg);color:var(--bg)}
 .hint{position:absolute;z-index:4;right:max(30px,env(safe-area-inset-right,0px));bottom:clamp(60px,9vh,90px);text-align:right;font-family:var(--f-serif);font-size:13px;letter-spacing:.2em;color:var(--muted);margin:0;line-height:1.8}
+.ghint{position:absolute;z-index:6;left:50%;top:clamp(70px,14vh,130px);transform:translate(-50%,-8px);margin:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);padding:10px 18px;border-radius:999px;background:rgba(30,16,6,.82);border:1px solid #d9b98a;color:#f6e6c4;font-family:var(--f-serif);font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.ghint span+span::before{content:"·";margin-right:10px;color:#e8a93b}
+.ghint .mo{display:none}
+@media (hover:none){.ghint .pc{display:none}.ghint .mo{display:inline}.ghint .mo::before{content:none}}
+.ghint.show{opacity:1;transform:translate(-50%,0)}
+.notice{position:fixed;z-index:60;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:#2a1a10;color:#f6e6c4;border:1px solid #d9b98a;font-family:var(--f-serif);font-size:15px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.notice[hidden]{display:none}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-osd);font-size:22px;color:var(--muted)}
 /* retro hall: warm dim room, film grain, CRT scanlines and a vignette over the 3D view */
 .stage{--st-ink:#f6e6c4;--st-dim:#d9b98a;--st-bg:#2a1a10;background:var(--st-bg)}
 .stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(30,14,4,.55),transparent 34%),radial-gradient(ellipse 75% 70% at 50% 45%,transparent 50%,rgba(20,8,0,.6) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
 .stage .loading{color:var(--st-dim);background:var(--st-bg)}
+.stage .cap .src{color:var(--st-dim);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .stage .cap h1{color:var(--st-ink);text-shadow:0 2px 0 #3a1c08,0 0 22px rgba(0,0,0,.8)}
 .stage .vtoggle{border-color:var(--st-dim);background:rgba(42,26,16,.78);color:var(--st-ink)}
 .stage .vtoggle button[aria-pressed="true"]{background:#e8a93b;color:#2a1a10}
@@ -137,6 +145,17 @@ section.catalog{padding-block:28px 20px;border-top:1px solid var(--line)}
 .yhead b{font-family:"NeoDunggeunmo",var(--f-serif);font-weight:400;font-size:46px;line-height:1;-webkit-text-stroke:.6px currentColor}
 .yhead i{font-family:var(--f-serif);font-size:17px;color:var(--muted);margin-top:6px}
 .grid.g3{grid-template-columns:repeat(2,minmax(0,210px))}
+.yq{grid-column:2;margin:0;max-width:52ch}
+.yq q{display:block;font-family:var(--f-serif);font-style:italic;font-size:17px;line-height:1.5;quotes:"“" "”";word-break:keep-all}
+.yq small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+@media (min-width:1100px){
+  .yband{grid-template-columns:200px auto minmax(0,1fr);gap:40px}
+  .grid.g3{grid-template-columns:repeat(2,240px)}
+  .yq{grid-column:auto;align-self:center;padding-left:36px;border-left:2px solid var(--line)}
+  .yq q{font-size:clamp(22px,2vw,30px);line-height:1.45}
+  .yq small{font-size:14px;margin-top:12px}
+}
+@media (max-width:760px){.yq{grid-column:auto}}
 .card{text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
 .poster{aspect-ratio:2/3;max-width:100%;width:100%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transition:transform .25s ease}
 .card .poster{margin:0}
@@ -169,6 +188,9 @@ section.info p{margin:0;color:var(--muted);max-width:44ch}
 section.info ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 section.info li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:14px}
 section.info li span:last-child{color:var(--muted)}
+section.info .report{margin-top:14px}
+section.info .report a{display:inline-block;padding:6px 16px;border:2px solid currentColor;border-radius:999px;font-family:var(--f-serif);font-weight:700;text-decoration:none;color:#c4561f}
+section.info .report a:hover{background:#e8a93b;color:#2a1a10;border-color:#e8a93b}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px;font-size:13px;color:var(--muted)}
 
@@ -207,6 +229,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .listmode section.info p,.listmode section.info li span:last-child{color:var(--lm-dim)}
 .listmode section.info li{border-bottom-color:var(--lm-line)}
 .listmode .empty{color:var(--lm-dim)}
+.listmode .yq q{color:var(--lm-ink)}
+.listmode .yq small{color:var(--lm-dim)}
+.listmode .yq{border-left-color:#e8a93b}
 
 /* detail modal */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px)}
@@ -385,10 +410,10 @@ dl.spec dd{margin:0}
 .valance::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 26px);height:16px;background:repeating-linear-gradient(90deg,#f0c75e 0 2px,#a8741e 2px 4px);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 .val-trim{position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(#f3d27a,#b07e22)}
 .gate.open .valance{transform:translateY(calc(-100% - 60px));opacity:0}
-/* curtain text kept only for screen readers */
-.ct-title,.gate-foot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+/* curtain title and pull hint */
 .ct-title{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-55%);width:min(640px,86vw);text-align:center;pointer-events:none;transition:opacity .5s}
 .gate.open .ct-title,.gate.pulling .ct-title{opacity:0}
+.ct-title .gate-sub{margin:14px 0 0;font-family:var(--f-serif);font-size:clamp(14px,1.6vw,18px);color:#fbe3ad;text-shadow:0 1px 8px rgba(0,0,0,.9);word-break:keep-all}
 .ct-title .gate-k{margin:0;font-family:var(--f-display);font-size:12px;letter-spacing:.34em;color:#f6d98f;text-shadow:0 2px 6px rgba(0,0,0,.7)}
 .ct-title h1{margin:12px 0 0;font-family:var(--f-serif);font-weight:700;font-size:clamp(26px,4.4vw,52px);line-height:1.25;text-wrap:balance;word-break:keep-all;
   background:linear-gradient(180deg,#fff2c4,#f0c75e 45%,#b07e22 60%,#f6d98f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px rgba(40,0,0,.8))}
@@ -475,6 +500,7 @@ dl.spec dd{margin:0}
 <main id="main">
   <section class="stage" id="stage" aria-label="3D 전시실">
     <div class="loading" id="loading">막이 오르는 중…</div>
+    <p class="ghint" id="ghint" aria-hidden="true"><span class="pc">스크롤 · 드래그로 둘러보기</span><span class="mo">좌우로 밀어서 둘러보기</span><span>포스터를 누르면 작품 정보</span></p>
     <div class="vtoggle" role="group" aria-label="보기 방식">
       <button type="button" data-mode="gallery" aria-pressed="true">갤러리</button>
       <button type="button" data-mode="list" aria-pressed="false">목록</button>
@@ -518,7 +544,7 @@ dl.spec dd{margin:0}
         <li><span>검색</span><span id="kbd2">⌘K</span></li>
         <li><span>찜한 작품</span><span>상단 책갈피</span></li>
       </ul></div>
-      <div><h3>작품 제보</h3><p>빠진 명작이 있다면 제목과 방영(개봉) 연도를 남겨 주세요. 다음 업데이트 때 전시실 벽에 걸겠습니다.</p></div>
+      <div><h3>작품 제보</h3><p>빠진 명작이 있다면 제목과 방영(개봉) 연도를 남겨 주세요. 다음 업데이트 때 전시실 벽에 걸겠습니다.</p><p class="report" id="report"></p></div>
     </section>
   </div>
 </main>
@@ -530,10 +556,11 @@ dl.spec dd{margin:0}
   <div class="ct ct-r" aria-hidden="true"></div>
   <div class="ct-glow" aria-hidden="true"></div>
   <div class="valance" aria-hidden="true"><span class="val-trim"></span></div>
-  <div class="ct-title"><p class="gate-k">REWIND 2K · 특별전</p><h1 id="gateTitle">1998 — 2013 그 시절 우리가 사랑했던 K-DRAMA</h1></div>
+  <div class="ct-title"><p class="gate-k">REWIND 2K · 특별전</p><h1 id="gateTitle">1998 — 2013 그 시절 우리가 사랑했던 K-DRAMA</h1><p class="gate-sub">해마다 드라마 1편 · 영화 1편, 32편의 포스터가 걸린 가상 전시관</p></div>
   <button type="button" class="cord" id="cord" aria-label="금색 줄을 당겨 커튼 열고 입장하기"><span class="rope"></span><span class="knot"></span><span class="tassel"></span></button>
-  <p class="gate-foot" id="gateFoot">오른쪽 금색 줄을 아래로 당겨 커튼을 열어 주세요</p>
+  <p class="gate-foot" id="gateFoot">오른쪽 금색 줄을 아래로 당기면 (또는 눌러도) 커튼이 열려요</p>
 </div>
+<div class="notice" id="notice" role="status" hidden></div>
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drTitle"></div>
 <div class="search" id="search" hidden>
@@ -547,7 +574,11 @@ dl.spec dd{margin:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const HALLS=[{"id":"h1","no":"1관","n":"접속","sub":"아날로그 감성, 우리의 시작","from":1998,"to":2001},{"id":"h2","no":"2관","n":"첫사랑","sub":"설렘, 눈물, 잊을 수 없는 첫사랑","from":2002,"to":2005},{"id":"h3","no":"3관","n":"두근두근","sub":"청춘, 패션, 로맨스의 전성기","from":2006,"to":2009},{"id":"h4","no":"4관","n":"로그아웃","sub":"새로운 사랑, 공감, 다시 만나는 추억","from":2010,"to":2013}];
-const QUOTES={"1998":["사랑을 간직한 채 떠날 수 있게 해 준 당신께 고맙다는 말을 남깁니다.","영화 《8월의 크리스마스》"],"1999":["당신, 부숴 버릴 거야.","드라마 《청춘의 덫》"],"2000":["얼마면 돼? 얼마면 되겠냐?","드라마 《가을동화》"],"2001":["니가 가라, 하와이.","영화 《친구》"],"2002":["꿈은 이루어진다","2002 한일 월드컵 응원 문구"],"2003":["밥은 먹고 다니냐?","영화 《살인의 추억》"],"2004":["이 안에 너 있다.","드라마 《파리의 연인》"],"2005":["너나 잘하세요.","영화 《친절한 금자씨》"],"2006":["나 이대 나온 여자야.","영화 《타짜》"],"2007":["네가 남자건 외계인이건 이제 상관 안 해.","드라마 《커피프린스 1호점》"],"2008":["똥, 덩, 어, 리!","드라마 《베토벤 바이러스》"],"2009":["나만 아니면 돼!","예능 《1박 2일》"],"2010":["이게 최선입니까? 확실해요?","드라마 《시크릿 가든》"],"2011":["바람은 계산하는 것이 아니라 극복하는 것이다.","영화 《최종병기 활》"],"2012":["우리 모두는 누군가의 첫사랑이었다","영화 《건축학개론》 포스터 문구"],"2013":["나 너 좋아하냐?","드라마 《상속자들》"]};
+// [대사, 출처, 전시작 여부(1/0)] — 전시작이 아닌 해는 출처 뒤에 '전시작 외'가 붙습니다
+const QUOTES={"1998":["사랑을 간직한 채 떠날 수 있게 해 준 당신께 고맙다는 말을 남깁니다.","영화 《8월의 크리스마스》",1],"1999":["당신, 부숴 버릴 거야.","드라마 《청춘의 덫》",0],"2000":["얼마면 돼? 얼마면 되겠냐?","드라마 《가을동화》",1],"2001":["너, 죽을래?","영화 《엽기적인 그녀》",1],"2002":["꿈은 이루어진다","2002 한일 월드컵 응원 문구",0],"2003":["밥은 먹고 다니냐?","영화 《살인의 추억》",1],"2004":["이 안에 너 있다.","드라마 《파리의 연인》",1],"2005":["뭘 많이 멕여야지 뭐.","영화 《웰컴 투 동막골》",1],"2006":["나 이대 나온 여자야.","영화 《타짜》",0],"2007":["네가 남자건 외계인이건 이제 상관 안 해.","드라마 《커피프린스 1호점》",1],"2008":["똥, 덩, 어, 리!","드라마 《베토벤 바이러스》",1],"2009":["나만 아니면 돼!","예능 《1박 2일》",0],"2010":["이게 최선입니까? 확실해요?","드라마 《시크릿 가든》",1],"2011":["띵똥!","드라마 《최고의 사랑》",1],"2012":["우리 모두는 누군가의 첫사랑이었다","영화 《건축학개론》 포스터 문구",1],"2013":["나 너 좋아하냐?","드라마 《상속자들》",1]};
+const qSrc=y=>{const q=QUOTES[y];return q?q[1]+(q[2]?"":" · 전시작 외"):""};
+// 작품 제보용 구글 폼 주소를 넣어 주세요 (예: "https://forms.gle/xxxx")
+const REPORT_URL="";
 const YEAR_SUB={"1998":"1관. 접속","1999":"1관. 접속","2000":"1관. 접속","2001":"1관. 접속","2002":"2관. 첫사랑","2003":"2관. 첫사랑","2004":"2관. 첫사랑","2005":"2관. 첫사랑","2006":"3관. 두근두근","2007":"3관. 두근두근","2008":"3관. 두근두근","2009":"3관. 두근두근","2010":"4관. 로그아웃","2011":"4관. 로그아웃","2012":"4관. 로그아웃","2013":"4관. 로그아웃"};
 const COLS = {"h1":{"n":"1관. 접속","d":"1998–2001 · 아날로그 감성, 우리의 시작"},"h2":{"n":"2관. 첫사랑","d":"2002–2005 · 설렘, 눈물, 잊을 수 없는 첫사랑"},"h3":{"n":"3관. 두근두근","d":"2006–2009 · 청춘, 패션, 로맨스의 전성기"},"h4":{"n":"4관. 로그아웃","d":"2010–2013 · 새로운 사랑, 공감, 다시 만나는 추억"}};
 const P = [ // poster palettes [a,b,ink]
@@ -603,6 +634,7 @@ const yrLabel=x=>x.ye?`${x.y}–${String(x.ye).slice(2)}`:String(x.y);
 const josa=w=>{w=w.replace(/[.…s]+$/,"");const c=w.charCodeAt(w.length-1);if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28?"을":"를";return "를"};
 const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 if(!isMac){$("#kbd").textContent="Ctrl K";$("#kbd2").textContent="Ctrl K"}
+$("#report").innerHTML=REPORT_URL?`<a href="${esc(REPORT_URL)}" target="_blank" rel="noopener">제보 폼 열기 ↗</a>`:"제보 폼은 준비 중입니다.";
 const byRegion=x=>S.region==="ALL"||regOf(x)===S.region;
 
 /* ---------- HTML poster (list mode, drawer) ---------- */
@@ -633,7 +665,8 @@ function renderList(){
   else if(S.view==="gallery"){
     const card=x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}<span class="plq"><span class="n">${esc(x.t)}</span><span class="m">${yrLabel(x)} · ${esc(x.by.replace("감독 ",""))}</span></span></button>`;
     const yrs=[...new Set(list.map(x=>x.y))];
-    out.innerHTML=yrs.map(y=>{return `<section class="yband"><div class="yhead"><b>${y}</b></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div></section>`}).join("");
+    const yq=y=>QUOTES[y]?`<figure class="yq"><q>${esc(QUOTES[y][0])}</q><small>— ${esc(qSrc(y))}</small></figure>`:"";
+    out.innerHTML=yrs.map(y=>{return `<section class="yband"><div class="yhead"><b>${y}</b></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div>${yq(y)}</section>`}).join("");
   }
   else if(false){
     out.innerHTML=`<div class="grid">${list.map(x=>`<button class="card" type="button" data-id="${x.id}">${poster(x)}
@@ -699,7 +732,8 @@ function yearCanvas(y,n){
   g.font="118px NeoDunggeunmo, monospace";g.fillText(String(y),28,192);
   g.font="22px 'Noto Sans KR', sans-serif";g.fillStyle="#6b4a2a";g.fillText(`드라마 · 영화 ${n}편`,36,250);
   g.fillStyle="#3b2414";g.fillRect(36,290,40,2);
-  const q=(QUOTES[y]||[""])[0];g.font="italic 22px 'Gowun Batang', serif";wrapLines(g,"“"+q+"”",275).slice(0,5).forEach((l,i)=>g.fillText(l,36,340+i*32));
+  const q=(QUOTES[y]||[""])[0];g.font="italic 22px 'Gowun Batang', serif";const ql=wrapLines(g,"“"+q+"”",275).slice(0,5);ql.forEach((l,i)=>g.fillText(l,36,340+i*32));
+  g.font="16px 'Noto Sans KR', sans-serif";g.fillStyle="#7a5536";wrapLines(g,"— "+qSrc(y),290).slice(0,2).forEach((l,i)=>g.fillText(l,36,340+ql.length*32+14+i*22));
   return c;
 }
 function hallCanvas(h){
@@ -761,10 +795,26 @@ function friezeCanvas(){
 }
 
 const R=24.5, CAM_R=21.4, LOOK=-0.38, LOOK_R=21.2, PILLAR=18.3, PY=2.4, CEIL=5.6;
+function webglOK(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
+const FAIL_MSG="이 브라우저에서는 3D 전시실을 열 수 없어 목록으로 보여 드려요.";
+let noticeT;
+function notice(msg){const n=$("#notice");n.textContent=msg;n.hidden=false;clearTimeout(noticeT);noticeT=setTimeout(()=>{n.hidden=true},6000)}
+function galleryFail(){
+  if(G.failed)return;G.failed=true;G.ready=false;clearTimeout(G.watch);
+  if(G.renderer&&G.renderer.domElement){try{G.renderer.domElement.remove();G.renderer.dispose()}catch(e){}}
+  S.mode="list";applyMode();
+  if($("#gate").hidden)notice(FAIL_MSG);else G.pendingNotice=FAIL_MSG;
+}
 function initGallery(){
-  if(!window.THREE){$("#loading").textContent="3D를 불러오지 못했습니다. 목록 보기를 이용해 주세요.";return}
+  G.renderer=true;
+  if(!window.THREE||!webglOK()){setTimeout(galleryFail);return}
+  G.watch=setTimeout(()=>{if(!G.ready)galleryFail()},8000);
+  try{initGallery3D()}catch(e){console.error(e);setTimeout(galleryFail)}
+}
+function initGallery3D(){
   const stage=$("#stage");
   const renderer=new THREE.WebGLRenderer({antialias:true});G.renderer=renderer;
+  renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();galleryFail()});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
   stage.prepend(renderer.domElement);renderer.domElement.setAttribute("aria-label","드라마와 영화 포스터가 걸린 원형 전시실");
   const scene=new THREE.Scene();G.scene=scene;
@@ -799,9 +849,16 @@ function initGallery(){
   const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?74:56;cam.updateProjectionMatrix()};
   new ResizeObserver(resize).observe(stage);resize();
   bindGallery(renderer.domElement);
-  $("#loading").remove();G.ready=true;
+  $("#loading").remove();G.ready=true;clearTimeout(G.watch);
   goTo(0,true);
   requestAnimationFrame(loop);
+  showGuide();
+}
+let guideShown=false;
+function showGuide(){
+  if(guideShown||!G.ready||S.mode!=="gallery"||!$("#gate").hidden)return;
+  guideShown=true;const h=$("#ghint");
+  setTimeout(()=>{h.classList.add("show");setTimeout(()=>h.classList.remove("show"),3500)},400);
 }
 function applyTheme(){
   if(!G.scene)return;
@@ -910,6 +967,7 @@ function pick(e){
 let lastCap=-1;const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const smooth=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t)};
 function loop(){
+  if(G.failed)return;
   requestAnimationFrame(loop);
   if(S.mode!=="gallery"||document.hidden)return;
   if(!G.dragging&&Math.abs(G.vel||0)>1e-6){G.target=clampT(G.target+G.vel);G.vel*=.88;if(G.target===tMin()||G.target===tMax())G.vel=0}
@@ -926,7 +984,7 @@ function caption(it){
   if(it.hall){const h=it.hall;$("#capK").textContent=`${h.no} · ${h.from} — ${h.to}`;$("#capH").textContent=h.n;src.textContent=h.sub;btn.textContent=`${h.no} 작품 목록 →`;return}
   const y=it.year||it.x.y,q=QUOTES[y]||["",""];
   $("#capK").textContent=String(y);
-  $("#capH").textContent=`“${q[0]}”`;src.textContent=`— ${q[1]}`;
+  $("#capH").textContent=`“${q[0]}”`;src.textContent=`— ${qSrc(y)}`;
   btn.textContent=it.x?`《${it.x.t}》 작품 보기 →`:"이 해의 작품 목록 →";
 }
 document.addEventListener("keydown",e=>{
@@ -1071,7 +1129,7 @@ function openCurtain(){
   if(GATE.busy)return;GATE.busy=true;
   const gate=$("#gate");gate.classList.remove("pulling");gate.classList.add("open");
   try{sessionStorage.setItem("r2k-entered","1")}catch(e){}
-  setTimeout(()=>{gate.classList.add("leaving");setTimeout(()=>{gate.hidden=true},REDUCED?0:500)},REDUCED?100:2300);
+  setTimeout(()=>{gate.classList.add("leaving");setTimeout(()=>{gate.hidden=true;showGuide();if(G.pendingNotice){notice(G.pendingNotice);G.pendingNotice=null}},REDUCED?0:500)},REDUCED?100:2300);
 }
 function initGate(){
   let entered=false;try{entered=sessionStorage.getItem("r2k-entered")==="1"}catch(e){}
@@ -1095,7 +1153,8 @@ function applyMode(){
   const g=S.mode==="gallery";
   $("#stage").hidden=!g;$("#listmode").hidden=g;
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));
-  store.set("r2k-mode",S.mode);
+  if(!G.failed)store.set("r2k-mode",S.mode);
+  if(g&&G.failed){S.mode="list";notice(FAIL_MSG);return applyMode()}
   if(!g)renderList();
   if(g&&!G.renderer)initGallery();
   if(g)lastCap=-1;
