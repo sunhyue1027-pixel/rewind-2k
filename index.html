@@ -78,7 +78,7 @@ nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-osd);font-size:22px;color:var(--muted)}
 /* retro hall: warm dim room, film grain, CRT scanlines and a vignette over the 3D view */
 .stage{--st-ink:#f6e6c4;--st-dim:#d9b98a;--st-bg:#2a1a10;background:var(--st-bg)}
-.stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 50%,rgba(20,8,0,.6) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
+.stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(30,14,4,.55),transparent 34%),radial-gradient(ellipse 75% 70% at 50% 45%,transparent 50%,rgba(20,8,0,.6) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
 .stage .loading{color:var(--st-dim);background:var(--st-bg)}
 .stage .cap h1{color:var(--st-ink);text-shadow:0 2px 0 #3a1c08,0 0 22px rgba(0,0,0,.8)}
 .stage .vtoggle{border-color:var(--st-dim);background:rgba(42,26,16,.78);color:var(--st-ink)}
@@ -765,13 +765,13 @@ function woodCanvas(panels){
   if(panels){g.strokeStyle="rgba(20,8,2,.7)";g.lineWidth=6;g.strokeRect(24,24,W-48,H-48);g.strokeStyle="rgba(200,140,80,.35)";g.lineWidth=2;g.strokeRect(30,30,W-60,H-60);g.fillStyle="rgba(15,6,1,.8)";g.fillRect(0,0,4,H)}
   grain(g,W,H,.06);return c;
 }
+/* floor: a calm cream and mocha checkerboard with fine grout lines */
 function carpetCanvas(){
-  const W=256,c=document.createElement("canvas");c.width=c.height=W;const g=c.getContext("2d");
-  g.fillStyle="#6e1f24";g.fillRect(0,0,W,W);
-  const dia=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill()};
-  [[0,0],[W,0],[0,W],[W,W],[W/2,W/2]].forEach(([x,y])=>{dia(x,y,70,"#1f5a5a");dia(x,y,52,"#6e1f24");dia(x,y,36,"#d69a35");dia(x,y,20,"#6e1f24");dia(x,y,8,"#e9c98a")});
-  [[W/2,0],[0,W/2],[W,W/2],[W/2,W]].forEach(([x,y])=>{g.fillStyle="#d69a35";g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fill();g.fillStyle="#1f5a5a";g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()});
-  grain(g,W,W,.09);return c;
+  const W=256,T=W/2,c=document.createElement("canvas");c.width=c.height=W;const g=c.getContext("2d");
+  [[0,0,"#ead9b5"],[T,0,"#8a5a36"],[0,T,"#8a5a36"],[T,T,"#ead9b5"]].forEach(([x,y,col])=>{g.fillStyle=col;g.fillRect(x,y,T,T)});
+  const sh=g.createLinearGradient(0,0,W,W);sh.addColorStop(0,"rgba(255,248,230,.10)");sh.addColorStop(1,"rgba(0,0,0,.06)");g.fillStyle=sh;g.fillRect(0,0,W,W);
+  g.fillStyle="rgba(60,35,15,.45)";g.fillRect(0,0,W,2);g.fillRect(0,T-1,W,2);g.fillRect(0,0,2,W);g.fillRect(T-1,0,2,W);
+  grain(g,W,W,.025);return c;
 }
 function ceilingCanvas(){
   const W=128,c=document.createElement("canvas");c.width=c.height=W;const g=c.getContext("2d");
@@ -801,7 +801,7 @@ function initGallery(){
   const circ=2*Math.PI*R;
   G.wallMat=new THREE.MeshBasicMaterial({side:THREE.BackSide,map:repTex(friezeCanvas(),Math.round(circ/2.2),1)});
   const wall=new THREE.Mesh(new THREE.CylinderGeometry(R,R,CEIL,160,1,true),G.wallMat);wall.position.y=CEIL/2;scene.add(wall);
-  G.floorMat=new THREE.MeshBasicMaterial({map:repTex(carpetCanvas(),34,34)});
+  G.floorMat=new THREE.MeshBasicMaterial({map:repTex(carpetCanvas(),20,20)});
   const floor=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.floorMat);floor.rotation.x=-Math.PI/2;scene.add(floor);
   G.ceilMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:repTex(ceilingCanvas(),26,26)});
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
