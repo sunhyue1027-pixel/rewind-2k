@@ -385,6 +385,8 @@ dl.spec dd{margin:0}
 .valance::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 26px);height:16px;background:repeating-linear-gradient(90deg,#f0c75e 0 2px,#a8741e 2px 4px);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 .val-trim{position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(#f3d27a,#b07e22)}
 .gate.open .valance{transform:translateY(calc(-100% - 60px));opacity:0}
+/* curtain text kept only for screen readers */
+.ct-title,.gate-foot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 .ct-title{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-55%);width:min(640px,86vw);text-align:center;pointer-events:none;transition:opacity .5s}
 .gate.open .ct-title,.gate.pulling .ct-title{opacity:0}
 .ct-title .gate-k{margin:0;font-family:var(--f-display);font-size:12px;letter-spacing:.34em;color:#f6d98f;text-shadow:0 2px 6px rgba(0,0,0,.7)}
