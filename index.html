@@ -2,7 +2,17 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>REWIND 2K</title>
+<title>REWIND 2K · 그 시절 우리가 사랑했던 K-DRAMA</title>
+<meta name="description" content="1998년부터 2013년까지, 해마다 드라마 한 편과 영화 한 편씩 32편을 건 레트로 가상 전시관.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="REWIND 2K · 그 시절 우리가 사랑했던 K-DRAMA">
+<meta property="og:description" content="1998 — 2013, 커튼을 열고 들어가는 레트로 K-드라마 전시관.">
+<meta property="og:url" content="https://sunhyue1027-pixel.github.io/rewind-2k/">
+<meta property="og:image" content="https://sunhyue1027-pixel.github.io/rewind-2k/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232a1a10'/%3E%3Cpath d='M6 8h24v50C22 50 12 40 6 26z' fill='%23b01a28'/%3E%3Cpath d='M58 8H34v50c8-8 18-18 24-32z' fill='%23b01a28'/%3E%3Crect x='4' y='6' width='56' height='8' rx='2' fill='%23e8a93b'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +45,14 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .label{font-size:12px;letter-spacing:.08em;color:var(--muted)}
 .osd{font-family:var(--f-osd);letter-spacing:.04em}
 
-/* header */
+/* header: dark walnut bar with brass accents and a 70s stripe */
+header.top{--bg:#2a1a10;--fg:#f3e3c2;--muted:#c9a477;--line:rgba(233,196,140,.3);color:var(--fg)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;pointer-events:none;background:linear-gradient(#7a3b1e 0 2px,#e0662b 2px 4px,#e8a93b 4px 6px)}
+header.top nav.main a[aria-current="page"]{color:#e8a93b;text-decoration-color:#e8a93b}
+header.top nav.main a:hover{color:#e8a93b}
+.search .sbox{--surface:#f8eed6;--fg:#3a2314;--muted:#7a5536;--line:rgba(90,52,24,.28);color:var(--fg);border:2px solid #5a3418;box-shadow:6px 6px 0 #e8a93b,0 30px 60px -20px rgba(0,0,0,.5)}
+.search .sbox li .y{font-family:"NeoDunggeunmo",var(--f-osd);color:#c4561f}
+.search .sbox li button.act,.search .sbox li button:hover{background:rgba(232,169,59,.25)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--bg);border-bottom:1px solid var(--line);height:var(--hdr)}
 .top .bar{height:100%;display:flex;align-items:center;gap:22px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
@@ -254,11 +271,8 @@ dl.spec dd{margin:0}
 .wishbtn{margin-top:24px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--fg);font-family:var(--f-serif);font-weight:700;font-size:15px}
 .wishbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 
-/* pager review form: a Y2K translucent plastic pager with a green LCD */
 .pager{margin-top:16px;border-radius:30px;padding:14px 16px 16px;background:linear-gradient(160deg,#7fd0ea 0%,#3a9cc4 45%,#1f6f96 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(0,0,0,.22),0 14px 26px -14px rgba(0,0,0,.55);color:#0e2b3a;position:relative}
 .pager::before{content:"";position:absolute;left:18px;right:40%;top:6px;height:10px;border-radius:10px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
-.pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 8px 10px;font-family:var(--f-display);font-size:10px;letter-spacing:.18em;color:#eaf8ff}
-.pg-led{width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;animation:led 1.4s steps(1) infinite}
 @keyframes led{50%{opacity:.25}}
 .lcd{border-radius:12px;padding:12px 14px;background:#b4c99c;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 0 0 3px #164c66;color:#1f3317;font-family:"Nanum Gothic Coding",var(--f-osd),monospace}
 .lcd-bar{display:flex;justify-content:space-between;font-family:var(--f-osd);font-size:16px;line-height:1;opacity:.8;margin-bottom:8px}
@@ -273,32 +287,8 @@ dl.spec dd{margin:0}
 .lcd-foot .err{font-weight:700}
 .codes{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .codes button{font-family:"Nanum Gothic Coding",monospace;font-size:12px;border:1px dashed rgba(31,51,23,.5);border-radius:4px;padding:1px 6px;color:#1f3317}
-.pg-keys{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;align-items:center}
-.pg-keys .note{margin-right:auto;font-size:11px;color:#e3f6ff;line-height:1.4}
-.pg-keys button{border-radius:999px;padding:8px 16px;font-family:var(--f-display);font-size:11px;letter-spacing:.12em;color:#0e2b3a;background:linear-gradient(#f4fbff,#bfe3f2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 0 #134a63}
-.pg-keys button:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
-.pg-keys .send{background:linear-gradient(#ffe36b,#f2b705)}
 
 @font-face{font-family:"NeoDunggeunmo";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.3/NeoDunggeunmo.woff") format("woff");font-display:swap}
-/* virtual-pet review form: an egg-shaped Y2K toy */
-.gotchi .gt-screen,.gotchi .gt-screen input,.gotchi .gt-screen textarea,.gotchi .gt-screen label,.gotchi .codes button,.gotchi .gt-status,.gotchi .gt-pet p,.gotchi .gt-keys small,.gotchi .gt-note{font-family:"NeoDunggeunmo","Nanum Gothic Coding",monospace}
-.gotchi{margin-top:18px;display:flex;flex-direction:column;align-items:center}
-.gt-egg{width:min(420px,100%);padding:30px 34px 26px;border-radius:50% 50% 46% 46% / 38% 38% 30% 30%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75),transparent 28%),radial-gradient(circle,rgba(255,255,255,.35) 2px,transparent 2.5px) 0 0/18px 18px,linear-gradient(160deg,#ffb8d9,#c99bff 55%,#8fb4ff);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -8px 14px rgba(80,30,120,.25),0 18px 30px -16px rgba(60,20,90,.55);position:relative}
-.gt-brand{text-align:center;font-family:var(--f-display);font-weight:900;font-size:12px;letter-spacing:.3em;color:#fff;text-shadow:0 1px 0 rgba(80,30,120,.4);margin-bottom:10px}
-.gt-screen{background:#c5d1ad;box-shadow:inset 0 3px 8px rgba(0,0,0,.3),0 0 0 4px #6b4b8f,0 0 0 7px rgba(255,255,255,.5);border-radius:16px}
-.gt-status{display:flex;justify-content:space-between;font-family:"DotGothic16","Nanum Gothic Coding",monospace;font-size:12px;opacity:.75}
-.gt-pet{display:flex;align-items:center;gap:12px;padding:6px 0 4px;border-bottom:1px dashed rgba(31,51,23,.35)}
-.gt-pet canvas{width:64px;height:64px;image-rendering:pixelated;flex:none;animation:petbob 1.2s steps(2) infinite}
-.gt-pet canvas.jump{animation:petjump .6s ease 2}
-@keyframes petbob{50%{transform:translateY(-3px)}}
-@keyframes petjump{40%{transform:translateY(-14px)}}
-.gt-pet p{margin:0;font-family:"DotGothic16","Nanum Gothic Coding",monospace;font-size:14px;line-height:1.4}
-.gt-keys{display:flex;justify-content:center;gap:22px;margin-top:16px}
-.gt-keys button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#4b2a6e}
-.gt-keys button span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:13px;background:radial-gradient(circle at 35% 30%,#fff9c9,#ffd23f 60%,#e0a800);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 3px 0 #9c6dd0}
-.gt-keys button:active span{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18),0 1px 0 #9c6dd0}
-.gt-keys small{font-size:11px;font-weight:700}
-.gt-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
 
 /* retro desktop window (late-90s PC) */
 .drawer{--bg:#ffffff;--surface:#f3f3f3;--fg:#000000;--muted:#555555;--line:#c3c3c3;color-scheme:light;color:#000;background:#c3c3c3;border:0;border-radius:0;padding:3px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #ffffff,0 34px 70px -24px rgba(0,0,0,.6)}
@@ -443,7 +433,9 @@ dl.spec dd{margin:0}
 @media (max-width:760px){.yband{grid-template-columns:minmax(0,1fr);gap:12px}.yhead{flex-direction:row;align-items:baseline;gap:12px}.yhead b{font-size:32px}}
 @media (max-width:560px){
   .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  nav.main{display:none}
+  .top .bar{gap:12px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  nav.main{gap:11px;font-size:14px}
+  .tools{gap:10px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
   .hint{display:none}
   .nav-arrows{right:50%;transform:translateX(50%);bottom:16px}
@@ -480,7 +472,9 @@ dl.spec dd{margin:0}
 
 <main id="main">
   <section class="stage" id="stage" aria-label="3D 전시실">
-    <div class="loading" id="loading">LOADING TAPES…</div>
+    <div class="loading" id="loading">막이 오르는 중…</div>
+    <div class="nav-arrows"><button type="button" id="galPrev" aria-label="이전 작품">←</button><button type="button" id="galNext" aria-label="다음 작품">→</button></div>
+    <p class="hint">드래그 · 휠 · ← → 키로 이동<br>포스터를 누르면 작품 정보</p>
     <div class="vtoggle" role="group" aria-label="보기 방식">
       <button type="button" data-mode="gallery" aria-pressed="true">갤러리</button>
       <button type="button" data-mode="list" aria-pressed="false">목록</button>
@@ -544,7 +538,7 @@ dl.spec dd{margin:0}
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drTitle"></div>
 <div class="search" id="search" hidden>
   <div class="sbox" role="dialog" aria-label="작품 검색">
-    <input id="q" type="text" placeholder="제목, 배우, 연도로 검색 (예: 송혜교, 2003)" autocomplete="off">
+    <input id="q" type="text" placeholder="제목, 배우, 연도로 검색 (예: 송혜교, 2003, 유성화원)" autocomplete="off">
     <ul id="sres"></ul>
     <div class="foot"><span>↑↓ 이동 · Enter 열기</span><span>Esc 닫기</span></div>
   </div>
@@ -722,29 +716,6 @@ function hallCanvas(h){
   g.fillStyle="#111";g.font="22px NeoDunggeunmo, monospace";g.fillText(`${h.from} — ${h.to}`,34,500);
   return c;
 }
-function gridTexture(){
-  const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
-  g.fillStyle="#ffffff";g.fillRect(0,0,256,256);g.strokeStyle="rgba(150,120,175,.35)";g.lineWidth=3;g.strokeRect(0,0,256,256);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(26,26);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;
-}
-function sparkles(){
-  const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");
-  const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.25,"rgba(255,220,245,.9)");gr.addColorStop(1,"rgba(255,220,245,0)");
-  g.fillStyle=gr;g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?7:32;g.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r)}g.closePath();g.fill();
-  const n=170,pos=new Float32Array(n*3);for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,r=18+Math.random()*12.5;pos[k*3]=Math.cos(a)*r;pos[k*3+1]=3.7+Math.random()*1.5;pos[k*3+2]=Math.sin(a)*r}
-  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-  return new THREE.Points(geo,new THREE.PointsMaterial({map:new THREE.CanvasTexture(c),size:.55,transparent:true,depthWrite:false,opacity:.9,color:0xffffff}));
-}
-function chromeText(g,txt,x,y,size,weight="900",fam="Unbounded, sans-serif"){
-  g.font=`${weight} ${size}px ${fam}`;const gr=g.createLinearGradient(0,y-size,0,y+size*.15);
-  gr.addColorStop(0,"#ffffff");gr.addColorStop(.4,"#b3a9c7");gr.addColorStop(.52,"#4a3f60");gr.addColorStop(.68,"#d9d1e8");gr.addColorStop(1,"#ffffff");
-  g.lineWidth=Math.max(4,size/10);g.strokeStyle="#4b3a63";g.strokeText(txt,x,y);g.fillStyle=gr;g.fillText(txt,x,y);
-}
-function y2kBg(g,W,H,dark){
-  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,dark?"#2a2133":"#f9e4f1");bg.addColorStop(.55,dark?"#3a2c48":"#e6dcf7");bg.addColorStop(1,dark?"#222033":"#dfe9fb");g.fillStyle=bg;g.fillRect(0,0,W,H);
-  g.strokeStyle=dark?"rgba(255,255,255,.08)":"rgba(140,110,170,.18)";g.lineWidth=1;for(let x=0;x<W;x+=28){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=28){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
-  g.fillStyle="#ffffff";[[W-50,60,14],[W-90,110,8],[50,H-70,10]].forEach(([x,y,r])=>{g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?r/4:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()});
-}
 function haloTexture(){
   const c=document.createElement("canvas");c.width=256;c.height=512;const g=c.getContext("2d");
   const r=g.createRadialGradient(128,170,10,128,220,240);r.addColorStop(0,"rgba(255,255,255,.95)");r.addColorStop(.45,"rgba(255,255,255,.55)");r.addColorStop(1,"rgba(255,255,255,0)");
@@ -864,69 +835,6 @@ function preparePosters(){
     im.onerror=()=>res();im.src=`posters/${x.img}.jpg`;
   })));
 }
-const HALL_COL={h1:0xe6bdb8,h2:0xe2c27a,h3:0xa9565f,h4:0xb5c8d8};
-const HALL_OBJ={h1:["pager","삐삐"],h2:["flip","폴더폰"],h3:["mp3","MP3 플레이어"],h4:["smart","초기 스마트폰"]};
-function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function objCanvas(kind){
-  const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d");
-  const lg=(x0,y0,x1,y1,stops)=>{const l=g.createLinearGradient(x0,y0,x1,y1);stops.forEach(([o,s])=>l.addColorStop(o,s));return l};
-  g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=24;g.shadowOffsetY=12;
-  if(kind==="pager"){
-    rr(g,226,112,60,52,10);g.fillStyle="#2a3354";g.fill();
-    rr(g,96,150,320,210,46);g.fillStyle=lg(0,150,0,360,[[0,"#4a5d9a"],[1,"#1b2440"]]);g.fill();g.shadowColor="transparent";
-    rr(g,108,160,296,40,20);g.fillStyle="rgba(255,255,255,.18)";g.fill();
-    rr(g,140,188,232,96,12);g.fillStyle="#b9d0a5";g.fill();g.strokeStyle="#0f1630";g.lineWidth=6;g.stroke();
-    g.fillStyle="#1f3317";g.font="84px VT323, monospace";g.fillText("486",168,268);g.font="34px VT323, monospace";g.fillText("♥",318,224);
-    [[190,322],[256,322],[322,322]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,17,0,7);g.fillStyle=lg(0,y-17,0,y+17,[[0,"#f2f2f2"],[1,"#9aa0ad"]]);g.fill()});
-  }else if(kind==="flip"){
-    rr(g,178,36,156,214,30);g.fillStyle=lg(178,0,334,0,[[0,"#e9ecf2"],[.5,"#b9bfcb"],[1,"#eef0f4"]]);g.fill();g.shadowColor="transparent";
-    rr(g,196,64,120,150,10);g.fillStyle=lg(0,64,0,214,[[0,"#c7dcff"],[1,"#7fa6e6"]]);g.fill();
-    g.fillStyle="#123";g.font="22px NeoDunggeunmo, monospace";g.fillText("문자 1통",210,120);g.font="40px NeoDunggeunmo, monospace";g.fillText("♡",236,180);
-    rr(g,172,246,168,30,14);g.fillStyle=lg(0,246,0,276,[[0,"#8a909c"],[1,"#4c515b"]]);g.fill();
-    rr(g,178,272,156,214,30);g.fillStyle=lg(178,0,334,0,[[0,"#e9ecf2"],[.5,"#b9bfcb"],[1,"#eef0f4"]]);g.fill();
-    g.beginPath();g.arc(256,316,22,0,7);g.fillStyle="#cfd4dd";g.fill();g.strokeStyle="#8a909c";g.lineWidth=3;g.stroke();
-    for(let r=0;r<4;r++)for(let k=0;k<3;k++){rr(g,200+k*40,352+r*32,32,22,8);g.fillStyle="#f6f7f9";g.fill();g.strokeStyle="#9aa0ad";g.lineWidth=2;g.stroke()}
-  }else if(kind==="mp3"){
-    g.strokeStyle="#f4f4f4";g.lineWidth=5;g.beginPath();g.moveTo(256,70);g.bezierCurveTo(256,20,150,30,140,110);g.moveTo(256,70);g.bezierCurveTo(256,20,362,30,372,110);g.stroke();
-    [[140,120],[372,120]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,16,0,7);g.fillStyle="#f8f8f8";g.fill()});
-    rr(g,190,76,132,360,40);g.fillStyle=lg(190,0,322,0,[[0,"#ffffff"],[.6,"#e7e8ee"],[1,"#c9ccd6"]]);g.fill();g.shadowColor="transparent";
-    rr(g,210,108,92,82,10);g.fillStyle=lg(0,108,0,190,[[0,"#bfe3ff"],[1,"#79b8ec"]]);g.fill();
-    g.fillStyle="#0e2a44";g.font="30px VT323, monospace";g.fillText("♪ TRACK 01",214,140);g.fillText("▶ 03:21",222,176);
-    g.beginPath();g.arc(256,300,52,0,7);g.fillStyle="#e3e6ec";g.fill();g.strokeStyle="#b3b8c3";g.lineWidth=3;g.stroke();
-    g.beginPath();g.arc(256,300,20,0,7);g.fillStyle="#cdd2db";g.fill();
-    g.fillStyle="#7b8290";g.font="20px sans-serif";g.fillText("▶❚❚",238,307);g.fillText("+",250,264);g.fillText("–",251,344);
-  }else{
-    rr(g,160,34,192,444,38);g.fillStyle=lg(160,0,352,0,[[0,"#2a2a2e"],[.5,"#111114"],[1,"#2a2a2e"]]);g.fill();g.shadowColor="transparent";
-    rr(g,176,86,160,312,6);g.fillStyle=lg(0,86,0,398,[[0,"#3c6fd0"],[1,"#8fb9ff"]]);g.fill();
-    const col=["#ff6b6b","#ffd166","#06d6a0","#4cc9f0","#b388ff","#ff8fab","#90be6d","#f9844a"];
-    for(let r=0;r<5;r++)for(let k=0;k<4;k++){rr(g,186+k*38,100+r*52,28,28,7);g.fillStyle=col[(r*4+k)%col.length];g.fill()}
-    g.fillStyle="#ffffff";g.font="22px VT323, monospace";g.fillText("12:00",232,382);
-    g.beginPath();g.arc(256,436,18,0,7);g.strokeStyle="#5a5a60";g.lineWidth=4;g.stroke();
-    rr(g,228,58,56,8,4);g.fillStyle="#3a3a40";g.fill();
-  }
-  return c;
-}
-function signCanvas(h){
-  const c=document.createElement("canvas");c.width=1024;c.height=180;const g=c.getContext("2d");
-  g.fillStyle="#ffffff";g.textAlign="center";g.font="700 92px 'Gowun Batang', serif";g.fillText(`${h.no} · ${h.n}`,512,110);
-  g.font="34px NeoDunggeunmo, monospace";g.fillStyle="rgba(255,255,255,.85)";g.fillText(`${h.from} — ${h.to}`,512,160);return c;
-}
-function labelCanvas(name,h){
-  const c=document.createElement("canvas");c.width=512;c.height=160;const g=c.getContext("2d");
-  g.fillStyle="#ffffff";g.fillRect(0,0,512,160);g.fillStyle="#141414";g.font="700 56px 'Gowun Batang', serif";g.fillText(name,28,74);
-  g.fillStyle="#555";g.font="28px NeoDunggeunmo, monospace";g.fillText(`${h.no} 대표 물건 · ${h.from}–${h.to}`,28,128);return c;
-}
-function buildHalls(){
-  G.hallMats=[];const N=G.items.length,st=G.step;
-  const idx=G.items.map((it,i)=>it.hall?i:-1).filter(i=>i>=0);
-  idx.forEach((hi,k)=>{
-    const h=G.items[hi].hall,aS=ang(hi)+st/2,aE=k<idx.length-1?ang(idx[k+1])+st/2:ang(N-1)-st/2,len=aS-aE;
-    const m={col:HALL_COL[h.id],wall:new THREE.MeshBasicMaterial({side:THREE.BackSide}),ceil:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),pillar:new THREE.MeshLambertMaterial(),door:new THREE.MeshLambertMaterial()};G.hallMats.push(m);
-    const wall=new THREE.Mesh(new THREE.CylinderGeometry(R-.03,R-.03,CEIL,96,1,true,Math.PI/2-aS,len),m.wall);wall.position.y=CEIL/2;G.group.add(wall);
-    const ceil=new THREE.Mesh(new THREE.RingGeometry(PILLAR,R,96,1,aE,len),m.ceil);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL-.01;G.group.add(ceil);
-  });
-  applyTheme();
-}
 const ang=i=>-i*G.step;
 const PW=1.85,PH=2.78;
 function buildWall(){
@@ -959,7 +867,7 @@ function buildWall(){
     if(it.year||it.hall||it.end){
       const cv=it.year?yearCanvas(it.year,it.n):hallCanvas(it.hall);const big=!it.year;
       const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(cv)}));const k=big?1.45:1;m.scale.set(k,k,1);m.position.set(0,PY-.1,.034);g.add(m);
-      if(!it.year)dress(g,1.35*k,1.89*k,PY-.1);
+
     }else{
       const x=it.x;
       const p=new THREE.Mesh(geoP,new THREE.MeshBasicMaterial({map:tex(x._canvas||artCanvas(x))}));p.position.set(0,PY,.034);p.userData.i=i;g.add(p);G.hits.push(p);
@@ -983,6 +891,7 @@ const DRAG=.0026;
 let snapT=null;
 function scheduleSnap(){clearTimeout(snapT);snapT=setTimeout(()=>goTo(idxAt(G.target)),260)}
 function bindGallery(el){
+  $("#galPrev").onclick=()=>step(-1);$("#galNext").onclick=()=>step(1);
   el.addEventListener("wheel",e=>{e.preventDefault();G.vel=0;G.target=clampT(G.target-(e.deltaY+e.deltaX)*.0009)},{passive:false});
   let down=null,moved=0;
   let lastX=0,lastT=0;
@@ -1006,7 +915,6 @@ function loop(){
   if(S.mode!=="gallery"||document.hidden)return;
   if(!G.dragging&&Math.abs(G.vel||0)>1e-6){G.target=clampT(G.target+G.vel);G.vel*=.88;if(G.target===tMin()||G.target===tMax())G.vel=0}
   G.theta+=(G.target-G.theta)*(G.dragging?.22:.1);
-  if(G.stars&&!REDUCED)G.stars.material.opacity=.65+Math.sin(performance.now()/700)*.25;
   const a=G.theta;
   G.cam.position.set(Math.cos(a)*CAM_R,1.9,Math.sin(a)*CAM_R);
   const la=a+LOOK;G.cam.lookAt(Math.cos(la)*LOOK_R,2.0,Math.sin(la)*LOOK_R);
@@ -1028,24 +936,6 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}
 });
 
-/* ---------- virtual pet (review form) ---------- */
-function drawPet(mood,heart){
-  const cv=$("#petCv");if(!cv)return;const g=cv.getContext("2d");g.clearRect(0,0,16,16);g.fillStyle="#1f3317";
-  const P=(x,y,w=1,h=1)=>g.fillRect(x,y,w,h);
-  for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=((x+.5-8)/6.4)**2+((y+.5-9)/5.6)**2;if(d>.72&&d<=1.06)P(x,y)}
-  P(4,2);P(5,3);P(11,2);P(10,3);P(5,15,2);P(9,15,2);
-  if(mood==="happy"){P(5,8);P(6,7);P(7,8);P(9,8);P(10,7);P(11,8);P(6,11);P(7,12,2);P(9,11)}
-  else if(mood==="sad"){P(5,7,2,2);P(9,7,2,2);P(5,10);P(5,11);P(6,12);P(7,11,2);P(9,12)}
-  else{P(5,7,2,2);P(9,7,2,2);P(7,11,2)}
-  if(heart){P(12,4);P(14,4);P(12,5,3);P(13,6)}
-}
-function petMood(stars,say,jump){
-  const mood=stars>=4?"happy":stars>=1&&stars<=2?"sad":"plain";
-  drawPet(mood,!!jump);
-  const msg=say||(stars===0?"별점을 주면 기뻐해요":stars<=2?"시무룩… 아쉬웠나요?":stars===3?"그럭저럭 괜찮았군요!":"신나요! 최고였나 봐요 ♪");
-  const p=$("#petSay");if(p)p.textContent=msg;
-  const cv=$("#petCv");if(cv&&jump){cv.classList.remove("jump");void cv.offsetWidth;cv.classList.add("jump")}
-}
 /* ---------- detail modal, reviews ---------- */
 const NICK=["별빛소녀","하늘사랑♡","★천사★","비디오키드","나우누리_민","삐삐486","보라빛향기","천리안러버","♡토끼♡","라디오스타","소리바다세대","하이텔_준","비디오테이프","노란우산","은하철도","새롬이"];
 const RV={};
@@ -1153,19 +1043,23 @@ $("#scrim").onclick=closeItem;
 let sIdx=0,sHits=[];
 function openSearch(){$("#search").hidden=false;$("#q").value="";runSearch();$("#q").focus()}
 function closeSearch(){$("#search").hidden=true}
-function runSearch(){const q=$("#q").value.trim().toLowerCase();sHits=T.filter(x=>!q||[x.t,x.o,x.cast,x.by,x.y,x.ye||""].join(" ").toLowerCase().includes(q)).slice(0,48);sIdx=0;drawSearch()}
+function runSearch(){
+  const q=$("#q").value.trim().toLowerCase(),hit=o=>[o.t,o.o,o.cast,o.by,o.y,o.ye||"",o.c||""].join(" ").toLowerCase().includes(q);
+  sHits=[];T.forEach(x=>{if(!q||hit(x)){sHits.push({x,v:0});return}(x.versions||[]).forEach((o,i)=>{if(hit({...o,c:o.c+"판"}))sHits.push({x,v:i+1})})});
+  sHits=sHits.slice(0,48);sIdx=0;drawSearch();
+}
 function drawSearch(){
-  $("#sres").innerHTML=sHits.length?sHits.map((x,i)=>`<li><button type="button" data-sid="${x.id}" class="${i===sIdx?"act":""}"><span class="y">${x.y}</span><span class="t">${esc(x.t)}</span><span class="o">${esc(x.o)}</span></button></li>`).join(""):`<li class="empty" style="padding:16px">검색 결과가 없습니다.</li>`;
+  $("#sres").innerHTML=sHits.length?sHits.map(({x,v},i)=>{const o=v?x.versions[v-1]:x;return `<li><button type="button" data-sid="${x.id}" data-sver="${v}" class="${i===sIdx?"act":""}"><span class="y">${o.y}</span><span class="t">${esc(o.t)}</span><span class="o">${v?esc(o.c+"판 · "+x.t):esc(o.o)}</span></button></li>`}).join(""):`<li class="empty" style="padding:16px">검색 결과가 없습니다.</li>`;
   const a=$("#sres .act");if(a)a.scrollIntoView({block:"nearest"});
 }
-function pickResult(id){closeSearch();if(S.mode==="gallery"&&G.ready){const i=nearestIndex(it=>it.x&&it.x.id===id);if(i>=0)goTo(i)}openItem(id)}
+function pickResult(id,ver){closeSearch();if(S.mode==="gallery"&&G.ready){const i=nearestIndex(it=>it.x&&it.x.id===id);if(i>=0)goTo(i)}ver=+ver||0;S.ver=ver;openItem(id,ver>0)}
 $("#q").addEventListener("input",runSearch);
 $("#q").addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"){sIdx=Math.min(sHits.length-1,sIdx+1);drawSearch();e.preventDefault()}
   if(e.key==="ArrowUp"){sIdx=Math.max(0,sIdx-1);drawSearch();e.preventDefault()}
-  if(e.key==="Enter"&&sHits[sIdx])pickResult(sHits[sIdx].id);
+  if(e.key==="Enter"&&sHits[sIdx])pickResult(sHits[sIdx].x.id,sHits[sIdx].v);
 });
-$("#search").addEventListener("click",e=>{if(e.target.id==="search")closeSearch();const b=e.target.closest("[data-sid]");if(b)pickResult(b.dataset.sid)});
+$("#search").addEventListener("click",e=>{if(e.target.id==="search")closeSearch();const b=e.target.closest("[data-sid]");if(b)pickResult(b.dataset.sid,b.dataset.sver)});
 $("#openSearch").onclick=openSearch;
 document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").hidden?openSearch():closeSearch()}
