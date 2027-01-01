@@ -175,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .listmode .yhead b{color:#c4561f;-webkit-text-stroke:0;text-shadow:3px 3px 0 rgba(232,169,59,.55)}
 .listmode .yhead::after{content:"";display:block;width:64px;height:10px;margin-top:12px;background:linear-gradient(#7a3b1e 0 2px,transparent 2px 4px,#e0662b 4px 6px,transparent 6px 8px,#e8a93b 8px 10px)}
 .listmode .grid.g3{gap:34px 26px}
-.listmode .card .poster{border:10px solid var(--lm-wood);box-shadow:inset 0 0 0 2px #d4a64a,0 14px 26px -14px rgba(40,18,4,.6);border-radius:2px}
+.listmode .card .poster{box-shadow:0 14px 26px -14px rgba(40,18,4,.6)}
 .listmode .card:hover .poster{transform:translateY(-4px) rotate(-.6deg)}
 .listmode .card .plq{align-self:flex-start;background:var(--lm-brass);color:#2e1c08;padding:6px 12px 7px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(107,74,24,.6),0 2px 4px -2px rgba(40,18,4,.5);max-width:100%}
 .listmode .card .plq .m{color:#4a3210}
@@ -945,12 +945,10 @@ function buildWall(){
   const ring=(r,h,y,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,240,1,true),mat);m.position.y=y;G.group.add(m)};
   const WH=.42;ring(RB-.012,WH,WH/2,G.woodMat);ring(RB-.02,.06,WH+.03,G.trimMat);ring(RB-.02,.1,BT-.05,G.trimMat);ring(RB-.015,.05,.025,G.trimMat);
   const geoH=new THREE.PlaneGeometry(1,1),geoL=new THREE.CylinderGeometry(.035,.035,1,12),geoS=new THREE.BoxGeometry(.05,.05,.22);
-  /* walnut frame with a brass liner, a brass picture lamp and its warm pool of light */
+  /* a brass picture lamp and its warm pool of light (posters hang unframed) */
   const dress=(g,w,h,py)=>{
     const add=(geo,mat,sx,sy,sz,x,y,z,rz)=>{const o=new THREE.Mesh(geo,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);if(rz)o.rotation.z=rz;g.add(o);return o};
     add(geoH,G.haloMat,w+1.7,h+2.3,1,0,py+.3,.008);
-    add(geoB,G.walnutMat,w+.24,h+.24,.04,0,py,.01);
-    add(geoB,G.brassMat,w+.06,h+.06,.05,0,py,.006);
     const top=py+h/2+.12;
     add(geoS,G.brassMat,1,1,1,0,top+.2,.11);
     add(geoL,G.brassMat,1,w*.55,1,0,top+.22,.22,Math.PI/2);
@@ -962,7 +960,7 @@ function buildWall(){
     if(it.year||it.hall||it.end){
       const cv=it.year?yearCanvas(it.year,it.n):hallCanvas(it.hall);const big=!it.year;
       const m=new THREE.Mesh(geoY,new THREE.MeshBasicMaterial({map:tex(cv)}));const k=big?1.45:1;m.scale.set(k,k,1);m.position.set(0,PY-.1,.034);g.add(m);
-      dress(g,1.35*k,1.89*k,PY-.1);
+      if(!it.year)dress(g,1.35*k,1.89*k,PY-.1);
     }else{
       const x=it.x;
       const p=new THREE.Mesh(geoP,new THREE.MeshBasicMaterial({map:tex(x._canvas||artCanvas(x))}));p.position.set(0,PY,.034);p.userData.i=i;g.add(p);G.hits.push(p);
