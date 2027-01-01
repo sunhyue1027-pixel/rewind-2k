@@ -369,58 +369,53 @@ dl.spec dd{margin:0}
   .dr-hero h2{font-size:24px}
 }
 
-/* entrance: put the ticket cassette into a tape player */
-.gate{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:auto;background:rgba(18,18,20,.55);backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));transition:opacity .5s}
+/* entrance: a wooden wall of vintage TVs; turn a dial or press a button and dive through a screen into the hall */
+.gate{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 38%,#4a2e18 0%,#24150b 55%,#0d0704 100%);padding:calc(env(safe-area-inset-top,0px) + 16px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(14px,env(safe-area-inset-left,0px));transition:opacity .55s ease}
+.gate::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
 .gate.leaving{opacity:0}
-.gate-box{width:min(760px,100%);background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);padding:26px 30px 22px;text-align:center;transition:transform .5s}
-.gate.leaving .gate-box{transform:scale(.96)}
-.gate-k{margin:0;font-family:var(--f-display);font-size:11px;letter-spacing:.3em;color:var(--muted)}
-.gate h1{margin:8px 0 4px;font-family:var(--f-serif);font-weight:700;font-size:clamp(22px,3vw,30px);text-wrap:balance}
-.gate-sub{margin:0;font-family:var(--f-serif);color:var(--muted)}
-.gate-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,52px);margin:22px 0 10px;flex-wrap:wrap;min-height:250px}
-.table3d{width:100%;height:360px;margin-top:10px;perspective:1500px;display:grid;place-items:center;overflow:visible}
-.plane{position:relative;width:640px;height:300px;transform:translate(34px,22px) rotateX(50deg) rotateZ(-26deg) scale(.92);transform-style:preserve-3d}
-.deck{position:absolute;left:10px;top:10px;width:300px;height:270px;transform-style:preserve-3d}
-.dk-front{position:absolute;left:0;right:0;bottom:0;height:30px;transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(#d9d0c0,#c4b9a6);border-radius:0 0 14px 14px}
-.dk-side{position:absolute;top:0;bottom:0;right:0;width:30px;transform-origin:100% 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#cfc5b3,#b9ad98)}
-.dk-surf{position:absolute;inset:0;transform:translateZ(30px);transform-style:preserve-3d;border-radius:18px;background:linear-gradient(160deg,#f7f4ed,#e7e0d3 70%,#dbd2c2);box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
-.dk-top{position:absolute;left:18px;right:18px;top:9px;display:flex;align-items:center;justify-content:space-between;font-family:var(--f-display);font-size:9px;letter-spacing:.16em;color:#7a7062}
-.dk-led{width:7px;height:7px;border-radius:50%;background:#9a9288}
-.deck.playing .dk-led{background:#e86b6b;box-shadow:0 0 6px #e86b6b}
-.dk-well{position:absolute;left:24px;top:30px;width:252px;height:160px;border-radius:12px;background:radial-gradient(120% 90% at 50% 30%,#3a3835,#1d1c1a);box-shadow:inset 0 6px 16px rgba(0,0,0,.8)}
-.dk-lid{position:absolute;left:20px;top:26px;width:260px;height:168px;border-radius:12px;transform-origin:50% 0;transform:translateZ(3px) rotateX(0deg);transition:transform .6s cubic-bezier(.35,1.4,.55,1);background:rgba(58,54,50,.34);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
-.deck.open .dk-lid{transform:translateZ(3px) rotateX(80deg)}
-.dk-glass{position:absolute;inset:0;border-radius:12px;background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%)}
-.dk-lcd{position:absolute;left:22px;right:22px;top:202px;display:flex;justify-content:space-between;gap:8px;background:#b9cbd9;border-radius:6px;padding:3px 8px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3);font-family:var(--f-osd);font-size:16px;color:#22313b;white-space:nowrap;overflow:hidden}
-.dk-lcd #dkText{font-family:"NeoDunggeunmo",var(--f-osd),monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis}
-.dk-keys{position:absolute;left:22px;right:22px;top:234px;display:flex;gap:4px}
-.dk-keys i{flex:1;font-style:normal;height:22px;display:grid;place-items:center;font-size:10px;color:#5d5548;border-radius:4px;background:linear-gradient(#fcfaf5,#e4ddcf);box-shadow:0 3px 0 #b9af9d;transition:transform .15s,box-shadow .15s,background .15s}
-.deck.playing #dkPlay{transform:translateY(3px);box-shadow:0 0 0 #b9af9d;background:linear-gradient(#f1cdc8,#e2aea8)}
-.tape{position:absolute;left:350px;top:66px;width:264px;height:168px;transform:translateZ(1px);border-radius:9px;cursor:grab;touch-action:none;padding:0;display:block;background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),rgba(46,46,50,.82);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 16px 24px -12px rgba(40,20,20,.55);transition:transform .55s cubic-bezier(.4,0,.3,1);z-index:4;color:#2b2520;text-align:left;overflow:visible}
-.tape.drag{cursor:grabbing;transition:none}
-.tape.flying{cursor:default}
-.tape.flying .tp-ribbon{display:none}
-.sc{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2f2,#8d8d92 70%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.sc::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#555;transform:rotate(35deg)}
-.s1{left:6px;top:6px}.s2{right:6px;top:6px}.s3{left:6px;bottom:6px}.s4{right:6px;bottom:6px}
-.tp-label{position:absolute;left:16px;right:16px;top:10px;height:104px;border-radius:4px;overflow:hidden;background:#efe7d3;box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.tp-lines{display:flex;flex-direction:column;justify-content:flex-end;height:46px;padding:0 10px 4px;background:repeating-linear-gradient(transparent 0 13px,rgba(140,115,90,.35) 13px 14px)}
-.tp-title{font-family:var(--f-display);font-weight:900;font-size:14px;line-height:1.1;color:#2b2520}
-.tp-sub{font-family:var(--f-serif);font-size:9.5px;color:#5a5048}
-.tp-band{position:absolute;left:0;right:0;bottom:6px;height:46px;background:#e2c27a;display:flex;align-items:center;gap:8px;padding:0 8px}
-.tp-side{font-family:var(--f-display);font-weight:900;font-size:15px;color:#2b2520;width:16px;text-align:center}
-.tp-no{font-family:var(--f-osd);font-size:13px;color:#2b2520;margin-left:auto}
-.tp-win{display:flex;align-items:center;justify-content:space-between;flex:1;max-width:150px;margin:0 auto;height:34px;padding:0 10px;border-radius:6px;background:linear-gradient(#24211e,#151311);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
-.tp-arrow{font-size:10px;color:#e2c27a}
-.reel{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle,#151311 0 4px,transparent 4.5px),repeating-conic-gradient(#f4f1ea 0 22deg,#b9b3a8 22deg 60deg);box-shadow:0 0 0 2px #e9e4da}
-.tp-bottom{position:absolute;left:22%;right:22%;bottom:0;height:30px;background:rgba(18,18,20,.55);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:space-around;padding:0 14%}
-.tp-bottom i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-.tp-ribbon{position:absolute;left:38%;top:calc(100% - 4px);width:140px;height:70px;pointer-events:none}
-.tape.spin .reel{animation:reel 1s linear infinite}
-@keyframes reel{to{transform:rotate(360deg)}}
-.gate-foot{margin:6px 0 0;font-size:13px;color:var(--muted)}
-@media (max-width:720px){.table3d{height:230px}.plane{transform:translate(10px,10px) scale(.6) rotateX(50deg) rotateZ(-26deg)}.gate-box{padding:20px 16px}}
-@media (prefers-reduced-motion:reduce){.tape.spin .reel{animation:none}}
+.tvroom{display:flex;flex-direction:column;align-items:center;gap:14px;will-change:transform}
+.tvroom.zoom{transition:transform 1.15s cubic-bezier(.55,0,.85,.35)}
+.tvwall{container-type:inline-size;position:relative;width:min(520px,92vw,calc((100vh - 90px)*.6));width:min(520px,92vw,calc((100dvh - 90px)*.6));border-radius:8px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,rgba(60,30,12,.10) 0 .5cqw,transparent .5cqw 2.3cqw,rgba(170,112,64,.08) 2.3cqw 2.8cqw,transparent 2.8cqw 5.1cqw),linear-gradient(100deg,#9a6438,#86542f 40%,#7a4a28 70%,#8d5a32);
+  box-shadow:inset 0 0 0 .5cqw rgba(40,20,8,.35),0 50px 90px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(255,190,110,.18)}
+.tw-in{padding:5cqw 6cqw 0}
+.tw-plate{margin:0 auto 4.5cqw;width:fit-content;max-width:100%;padding:2.2cqw 4.5cqw 2.4cqw;text-align:center;border-radius:.8cqw;background:linear-gradient(135deg,#f0d48a,#c0903f 45%,#e8c677 60%,#a97a30);box-shadow:inset 0 0 0 .35cqw rgba(107,74,24,.7),0 1cqw 2cqw -1cqw rgba(0,0,0,.6)}
+.tw-plate .gate-k{margin:0;font-family:var(--f-display);font-size:max(9px,2.1cqw);letter-spacing:.3em;color:#4a3210}
+.tw-plate h1{margin:.6cqw 0 0;font-family:var(--f-serif);font-weight:700;font-size:max(13px,3.6cqw);line-height:1.25;color:#2e1c08;text-wrap:balance;word-break:keep-all}
+.tvgrid{display:grid;grid-template-columns:1fr 1fr;gap:4cqw 5cqw;align-items:center}
+.tv{position:relative;display:grid;gap:2cqw;padding:2.6cqw;border-radius:3.4cqw;background:linear-gradient(160deg,#2a2a2a,#121212 55%,#0a0a0a);box-shadow:inset 0 .3cqw 0 rgba(255,255,255,.08),0 2cqw 3cqw -1.5cqw rgba(0,0,0,.75)}
+.tv.side{grid-template-columns:1fr 7cqw;align-items:center}
+.tv.below{grid-template-rows:auto auto}
+.tv:nth-child(2){transform:translateY(2cqw)}.tv:nth-child(3){transform:translateX(-1.5cqw)}.tv:nth-child(6){transform:translateY(-1cqw)}
+.tv-scr{position:relative;aspect-ratio:4/3;border-radius:16%/20%;overflow:hidden;background:radial-gradient(120% 100% at 40% 35%,#3a3f42,#15181a 70%,#0b0c0d);box-shadow:inset 0 0 2.5cqw rgba(0,0,0,.9),0 0 0 .5cqw #050505}
+.tv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.08);opacity:0;transform:scale(1.02)}
+.tv-scr::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.tv-scr::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%),rgba(120,160,210,.0);transition:background .3s}
+.tv-scr.on::after{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%),rgba(110,150,205,.22)}
+.tv-scr.on img{opacity:1;animation:crtOn .55s cubic-bezier(.2,.8,.2,1) both,crtFlick 2.4s steps(1) .6s infinite}
+.tv-ch{position:absolute;z-index:4;right:7%;top:6%;font-family:var(--f-osd);font-size:max(11px,3.4cqw);line-height:1;color:#d7f0ff;text-shadow:0 0 6px rgba(160,220,255,.9);opacity:0}
+.tv-scr.on .tv-ch{opacity:1;transition:opacity .2s .45s}
+.tv-flash{position:absolute;inset:0;z-index:5;background:#fff8e6;opacity:0;pointer-events:none}
+.tv-scr.enter .tv-flash{opacity:1;transition:opacity .5s ease-in .55s}
+@keyframes crtOn{0%{transform:scale(.7,.006);filter:grayscale(1) brightness(8)}35%{transform:scale(1.02,.012);filter:grayscale(1) brightness(5)}100%{transform:scale(1.02,1.02);filter:grayscale(1) contrast(1.2) brightness(1.08)}}
+@keyframes crtFlick{0%,100%{opacity:1}47%{opacity:.86}48%{opacity:1}83%{opacity:.93}}
+.tv-ctl{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 1cqw}
+.tv.side .tv-ctl{flex-direction:column;justify-content:center;gap:3cqw;padding:0}
+.knob{--r:0deg;width:6.2cqw;height:6.2cqw;min-width:22px;min-height:22px;border-radius:50%;flex:none;cursor:grab;touch-action:none;transform:rotate(var(--r));background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b656 35%,#a87a2c 70%,#6b4a18);box-shadow:0 .5cqw .8cqw rgba(0,0,0,.6),inset 0 0 0 .35cqw rgba(107,74,24,.55);position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:10%;width:.7cqw;min-width:2px;height:34%;margin-left:-.35cqw;border-radius:2px;background:#3a2410}
+.knob.turning{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.knob:active{cursor:grabbing}
+.pwr{width:3cqw;height:3cqw;min-width:12px;min-height:12px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fffaf0,#e8e0cc 60%,#b3a888);box-shadow:0 .4cqw 0 #6f6650,0 .6cqw .8cqw rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.pwr.red{background:radial-gradient(circle at 35% 30%,#ffd1c4,#d9573b 60%,#8e2c18)}
+.pwr:active,.pwr.pressed{transform:translateY(.35cqw);box-shadow:0 0 0 #6f6650,0 .2cqw .4cqw rgba(0,0,0,.5)}
+.knob:focus-visible,.pwr:focus-visible{outline:2px solid #ffe3a6;outline-offset:3px;border-radius:50%}
+.tw-vents{display:flex;justify-content:center;gap:4cqw;padding:5cqw 0 4cqw}
+.tw-vents i{width:20cqw;height:7cqw;background:repeating-linear-gradient(#120a05 0 1.2cqw,transparent 1.2cqw 2.9cqw)}
+.tw-base{height:3.2cqw;background:#1a0f08}
+.gate-foot{margin:0;font-family:"NeoDunggeunmo",var(--f-osd),monospace;font-size:14px;letter-spacing:.04em;color:#f3dfb4;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.gate-foot::after{content:"_";animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tv-scr.on img{animation:none}.tvroom.zoom{transition:none}}
 
 /* search */
 .search{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10vh) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:rgba(10,10,10,.45)}
@@ -536,36 +531,14 @@ dl.spec dd{margin:0}
 <footer><div class="wrap"><span>© REWIND 2K. 팬이 만든 비공식 소개 페이지입니다.</span><span>PLEASE BE KIND · REWIND</span></div></footer>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
-  <div class="gate-box">
-    <div class="gate-head">
-      <p class="gate-k">REWIND 2K · 특별전</p>
-      <h1 id="gateTitle">1998 — 2013 그 시절 우리가 사랑했던 K-DRAMA</h1>
-      <p class="gate-sub">티켓 테이프를 플레이어에 넣으면 전시가 시작됩니다.</p>
+  <div class="tvroom" id="tvroom">
+    <div class="tvwall"><div class="tw-in">
+      <div class="tw-plate"><p class="gate-k">REWIND 2K · 특별전</p><h1 id="gateTitle">1998 — 2013 그 시절 우리가 사랑했던 K-DRAMA</h1></div>
+      <div class="tvgrid" id="tvgrid"></div>
+      <div class="tw-vents" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="tw-base" aria-hidden="true"></div>
     </div>
-    <div class="gate-stage">
-      <div class="table3d"><div class="plane" id="plane">
-        <div class="deck open" id="deck" aria-hidden="true">
-          <div class="dk-front"></div><div class="dk-side"></div>
-          <div class="dk-surf">
-            <div class="dk-top"><span>REWIND·2K</span><span class="dk-led"></span><span>AUTO REVERSE</span></div>
-            <div class="dk-well" id="slot"></div>
-            <div class="dk-lid"><span class="dk-glass"></span></div>
-            <div class="dk-lcd"><span id="dkCount">000</span><span id="dkText">OPEN · 테이프를 넣어 주세요</span></div>
-            <div class="dk-keys"><i>◀◀</i><i id="dkPlay">▶</i><i>▶▶</i><i>■</i><i id="dkEject">⏏</i></div>
-          </div>
-        </div>
-        <button type="button" class="tape" id="tape" aria-label="티켓 테이프를 플레이어에 넣고 입장하기">
-        <i class="sc s1"></i><i class="sc s2"></i><i class="sc s3"></i><i class="sc s4"></i>
-        <span class="tp-label">
-          <span class="tp-lines"><b class="tp-title">REWIND 2K</b><span class="tp-sub">1998 — 2013 · ADMIT ONE</span></span>
-          <span class="tp-band"><span class="tp-side">A</span><span class="tp-win"><span class="reel"></span><span class="tp-arrow">➜</span><span class="reel"></span></span><span class="tp-no">C-60</span></span>
-        </span>
-        <span class="tp-bottom"><i></i><i></i><i></i><i></i></span>
-        <svg class="tp-ribbon" viewBox="0 0 140 70" aria-hidden="true"><path d="M58 2 C 60 22, 30 26, 34 44 S 70 60, 96 50 S 130 40, 136 66" fill="none" stroke="#2a211a" stroke-width="2.4" stroke-linecap="round"/><path d="M64 2 C 68 20, 44 30, 48 46 S 84 64, 112 58" fill="none" stroke="#3a2e24" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
-      </button>
-      </div></div>
-    </div>
-    <p class="gate-foot" id="gateFoot">테이프를 끌어서 플레이어에 넣거나, 테이프를 눌러 주세요.</p>
+    <p class="gate-foot" id="gateFoot">다이얼을 돌리거나 버튼을 눌러 TV를 켜 주세요</p>
   </div>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -1202,45 +1175,59 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(!$("#search").hidden)closeSearch();else closeItem()}
 });
 
-/* ---------- entrance: ticket cassette into the tape player ---------- */
+/* ---------- entrance: turn on the TV wall and dive into a screen ---------- */
 const GATE={busy:false};
-const PL={rx:50,rz:-26,tx:482,ty:150,wx:160,wy:120};
-function toPlane(dx,dy){const sc=$("#plane").getBoundingClientRect().width/700||1,ry=dy/Math.cos(PL.rx*Math.PI/180),a=-PL.rz*Math.PI/180;return [(dx*Math.cos(a)-ry*Math.sin(a))/sc,(dx*Math.sin(a)+ry*Math.cos(a))/sc]}
-function insertTape(fromDrag){
+const TV_LAYOUT=["below","side","side","below","below","below"];
+function buildTVs(){
+  const pool=T.filter(x=>x.img),picks=[];
+  for(let k=0;k<6;k++)picks.push(pool[Math.round(k*(pool.length-1)/5)]);
+  $("#tvgrid").innerHTML=picks.map((x,i)=>{
+    const lay=TV_LAYOUT[i],ch=String(x.y).slice(2);
+    const ctl=lay==="side"?`<button type="button" class="knob" aria-label="다이얼을 돌려 TV 켜고 입장하기"></button><button type="button" class="pwr" aria-label="전원 버튼 눌러 입장하기"></button>`
+      :`<button type="button" class="pwr" aria-label="전원 버튼 눌러 입장하기"></button><button type="button" class="pwr red" aria-label="전원 버튼 눌러 입장하기"></button><button type="button" class="knob" aria-label="다이얼을 돌려 TV 켜고 입장하기"></button>`;
+    return `<div class="tv ${lay}"><div class="tv-scr"><img src="posters/${x.img}.jpg" alt="" draggable="false"><span class="tv-ch">CH ${ch}</span><span class="tv-flash"></span></div><div class="tv-ctl">${ctl}</div></div>`;
+  }).join("");
+}
+function powerOn(tv,ctl){
   if(GATE.busy)return;GATE.busy=true;
-  const tape=$("#tape"),deck=$("#deck");tape.classList.remove("drag");tape.classList.add("flying");tape.setAttribute("aria-disabled","true");
-  const dx=PL.wx-PL.tx,dy=PL.wy-PL.ty,sc=.92;
-  $("#gateFoot").textContent="테이프를 넣는 중…";
-  const steps=fromDrag?[[`translate3d(${dx}px,${dy}px,31px) scale(${sc})`,"transform .34s cubic-bezier(.3,0,.5,1)",REDUCED?0:360]]
-    :[[`translate3d(${dx}px,${dy}px,70px) scale(${sc})`,"transform .5s cubic-bezier(.3,.6,.4,1)",REDUCED?0:520],[`translate3d(${dx}px,${dy}px,31px) scale(${sc})`,"transform .3s cubic-bezier(.5,0,.7,1)",REDUCED?0:330]];
-  let t=0;steps.forEach(([tr,tn,d])=>{setTimeout(()=>{tape.style.transition=tn;tape.style.transform=tr},t);t+=d});
-  setTimeout(()=>{deck.classList.remove("open");$("#dkText").textContent="CLOSE"},t);t+=REDUCED?0:600;
+  if(ctl){if(ctl.classList.contains("knob")){const r=parseFloat(getComputedStyle(ctl).getPropertyValue("--r"))||0;ctl.classList.add("turning");ctl.style.setProperty("--r",(Math.abs(r)<60?r+110:r)+"deg")}else ctl.classList.add("pressed")}
+  $("#gateFoot").textContent="찰칵 — 채널을 맞추는 중";
+  const tvs=[...document.querySelectorAll("#tvgrid .tv")],order=[tv,...tvs.filter(t=>t!==tv)];
+  order.forEach((t,k)=>setTimeout(()=>t.querySelector(".tv-scr").classList.add("on"),REDUCED?0:250+k*130));
+  const scr=tv.querySelector(".tv-scr");
+  setTimeout(()=>{scr.querySelector(".tv-ch").textContent="▶ 입장";$("#gateFoot").textContent="▶ 극장으로 들어갑니다"},REDUCED?0:1250);
   setTimeout(()=>{
-    deck.classList.add("playing");tape.classList.add("spin");
-    $("#dkText").textContent="▶ SIDE A · 1998 — 2013";$("#gateFoot").textContent="▶ 재생 중 · 전시장으로 들어갑니다";
-    let n=0;const iv=setInterval(()=>{n+=3;$("#dkCount").textContent=String(n).padStart(3,"0");if(n>=60)clearInterval(iv)},40);
-  },t);t+=REDUCED?400:1500;
-  setTimeout(()=>{
-    try{sessionStorage.setItem("r2k-entered","1")}catch(e){}
-    $("#gate").classList.add("leaving");setTimeout(()=>{$("#gate").hidden=true},REDUCED?0:520);
-  },t);
+    if(REDUCED){leaveGate();return}
+    const room=$("#tvroom"),rr=room.getBoundingClientRect(),sr=scr.getBoundingClientRect();
+    const ox=sr.left+sr.width/2-rr.left,oy=sr.top+sr.height/2-rr.top;
+    const S=Math.max(innerWidth/sr.width,innerHeight/sr.height)*1.25;
+    const dx=innerWidth/2-(sr.left+sr.width/2),dy=innerHeight/2-(sr.top+sr.height/2);
+    room.style.transformOrigin=`${ox}px ${oy}px`;room.classList.add("zoom");scr.classList.add("enter");
+    requestAnimationFrame(()=>{room.style.transform=`translate(${dx}px,${dy}px) scale(${S})`});
+    setTimeout(leaveGate,1100);
+  },REDUCED?300:1750);
+}
+function leaveGate(){
+  try{sessionStorage.setItem("r2k-entered","1")}catch(e){}
+  $("#gate").classList.add("leaving");setTimeout(()=>{$("#gate").hidden=true},REDUCED?0:560);
 }
 function initGate(){
   let entered=false;try{entered=sessionStorage.getItem("r2k-entered")==="1"}catch(e){}
   if(entered)return;
-  $("#gate").hidden=false;
-  const tape=$("#tape");let st=null,moved=0;
-  tape.addEventListener("pointerdown",e=>{if(GATE.busy)return;st={x:e.clientX,y:e.clientY};moved=0;tape.setPointerCapture(e.pointerId);tape.classList.add("drag")});
-  tape.addEventListener("pointermove",e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;moved=Math.max(moved,Math.hypot(dx,dy));const [lx,ly]=toPlane(dx,dy);st.lx=lx;st.ly=ly;tape.style.transform=`translate3d(${lx}px,${ly}px,40px)`});
-  const end=()=>{
-    if(!st)return;
-    const lx=(st.lx||0),ly=(st.ly||0),near=Math.hypot(PL.tx+lx-PL.wx,PL.ty+ly-PL.wy)<130;st=null;
-    insertTape(moved>=6);
-  };
-  tape.addEventListener("pointerup",end);tape.addEventListener("pointercancel",()=>{st=null;tape.classList.remove("drag");tape.style.transform=""});
-  tape.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();insertTape()}});
-  document.addEventListener("keydown",e=>{if($("#gate").hidden)return;if(e.key==="Tab"||e.key==="Enter"||e.key===" ")return;e.stopImmediatePropagation()},true);
-  setTimeout(()=>tape.focus({preventScroll:true}),50);
+  buildTVs();$("#gate").hidden=false;
+  document.querySelectorAll("#tvgrid .tv").forEach(tv=>{
+    tv.querySelectorAll(".pwr").forEach(b=>b.addEventListener("click",()=>powerOn(tv,b)));
+    const k=tv.querySelector(".knob");let st=null;
+    const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+    k.addEventListener("pointerdown",e=>{if(GATE.busy)return;st={a:ang(e),r:parseFloat(k.style.getPropertyValue("--r"))||0,turned:0};k.setPointerCapture(e.pointerId);e.preventDefault()});
+    k.addEventListener("pointermove",e=>{if(!st)return;let d=ang(e)-st.a;d=((d+540)%360)-180;st.a=ang(e);st.r+=d;st.turned+=Math.abs(d);k.style.setProperty("--r",st.r+"deg");if(st.turned>70){st=null;powerOn(tv,k)}});
+    const end=()=>{if(!st)return;const moved=st.turned;st=null;if(moved<8)powerOn(tv,k)};
+    k.addEventListener("pointerup",end);k.addEventListener("pointercancel",()=>{st=null});
+    k.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();powerOn(tv,k)}});
+    k.addEventListener("click",e=>{if(e.detail===0)powerOn(tv,k)});
+  });
+  document.addEventListener("keydown",e=>{if($("#gate").hidden)return;if(e.key==="Tab"||e.key==="Enter"||e.key===" ")return;if(e.target.closest&&e.target.closest(".knob"))return;e.stopImmediatePropagation()},true);
+  setTimeout(()=>{const k=document.querySelector("#tvgrid .knob");if(k)k.focus({preventScroll:true})},50);
 }
 initGate();
 
