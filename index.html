@@ -195,10 +195,10 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px;font-size:13px;color:var(--muted)}
 
 /* retro list: cream paper room, walnut-framed posters, brass labels, 70s stripes */
-.listmode{--lm-bg:#f2e4c4;--lm-card:#f8eed6;--lm-ink:#3a2314;--lm-dim:#7a5536;--lm-line:rgba(90,52,24,.28);--lm-wood:#5a3418;--lm-brass:linear-gradient(135deg,#f0d48a,#c0903f 45%,#e8c677 60%,#a97a30);
+.listmode{--lm-bg:#140c09;--lm-card:#1e1410;--lm-ink:#f6ead4;--lm-dim:#c9a985;--lm-line:rgba(255,150,100,.22);--lm-wood:#ff5a24;--lm-brass:linear-gradient(135deg,#f0d48a,#c0903f 45%,#e8c677 60%,#a97a30);
   color:var(--lm-ink);background:var(--lm-bg);box-shadow:0 0 0 100vmax var(--lm-bg);clip-path:inset(0 -100vmax)}
-:root[data-theme="dark"] .listmode{--lm-bg:#1d130c;--lm-card:#2a1c12;--lm-ink:#f3e3c2;--lm-dim:#c9a477;--lm-line:rgba(233,196,140,.22);--lm-wood:#3a2313}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .listmode{--lm-bg:#1d130c;--lm-card:#2a1c12;--lm-ink:#f3e3c2;--lm-dim:#c9a477;--lm-line:rgba(233,196,140,.22);--lm-wood:#3a2313}}
+:root[data-theme="dark"] .listmode{--lm-bg:#140c09;--lm-card:#1e1410;--lm-ink:#f6ead4;--lm-dim:#c9a985;--lm-line:rgba(255,150,100,.22);--lm-wood:#ff5a24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .listmode{--lm-bg:#140c09;--lm-card:#1e1410;--lm-ink:#f6ead4;--lm-dim:#c9a985;--lm-line:rgba(255,150,100,.22);--lm-wood:#ff5a24}}
 .listmode .lm-head{border-bottom:0!important;position:relative;padding-bottom:22px!important}
 .listmode .lm-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#7a3b1e 0 4px,transparent 4px 5px,#e0662b 5px 9px,transparent 9px 10px,#e8a93b 10px 14px)}
 .listmode .vtoggle{border-color:var(--lm-wood);background:var(--lm-card);color:var(--lm-ink)}
@@ -237,6 +237,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .listmode .yq q{color:var(--lm-ink)}
 .listmode .yq small{color:var(--lm-dim)}
 .listmode .yq{border-left-color:#e8a93b}
+/* night cinema: marquee bulbs, letter-board years, a showtime board */
+.listmode{--bulbs:radial-gradient(circle at 9px 7px,#fff6d8 0 2.5px,rgba(255,200,120,.55) 3.5px,transparent 6px) 0 0/18px 14px repeat-x}
+.listmode .lm-head::after{height:14px;background:var(--bulbs);filter:drop-shadow(0 0 4px rgba(255,170,80,.8));animation:bulbRun 1.6s steps(2) infinite}
+@keyframes bulbRun{50%{background-position:9px 0}}
+.listmode .vtoggle button[aria-pressed="true"],.listmode .subview button[aria-pressed="true"]{background:#ff4d1c;color:#fff;box-shadow:0 0 12px rgba(255,80,28,.6)}
+.listmode .cbar h2{font-family:"Bagel Fat One",var(--f-display);color:#fff3c4;text-shadow:0 0 6px #ff7a3a,0 0 18px rgba(255,77,28,.8)}
+.listmode .cbar .count{background:#ff4d1c;box-shadow:0 0 10px rgba(255,80,28,.6)}
+.listmode .cbar .clear{color:#ffb36b}
+.listmode .yband{border-top-color:var(--lm-line)}
+.listmode .yhead b{display:inline-block;padding:6px 14px 4px;background:#f6f4ee;color:#141414;text-shadow:none;font-size:40px;box-shadow:0 0 0 3px #141414,0 0 0 7px #ff4d1c,0 0 22px 6px rgba(255,80,28,.45)}
+.listmode .yhead::after{width:92px;height:14px;margin-top:16px;background:var(--bulbs);filter:drop-shadow(0 0 3px rgba(255,170,80,.8))}
+.listmode .yq q{color:#ffe3b8;text-shadow:0 0 14px rgba(255,120,50,.35)}
+.listmode .yq{border-left-color:#ff4d1c}
+.listmode .list{border:0;background:#0b0807;box-shadow:0 0 0 3px #141414,0 0 0 9px #ff4d1c,0 0 30px 8px rgba(255,80,28,.35);margin:14px 9px}
+.listmode .list::before{content:"상영 시간표  ·  SHOWTIMES";display:block;padding:10px 14px 8px;background:#f6f4ee;color:#d8281e;font-family:"NeoDunggeunmo",var(--f-osd);font-size:16px;letter-spacing:.12em;text-align:center;white-space:pre;border-bottom:3px solid #141414}
+.listmode .lrow{border-bottom:1px dashed rgba(255,255,255,.1);font-family:"NeoDunggeunmo",var(--f-body)}
+.listmode .lrow:nth-child(even){background:rgba(255,255,255,.03)}
+.listmode .lrow:hover{background:rgba(255,77,28,.2);color:#fff}
+.listmode .lrow .y{color:#ffb36b}
+.listmode .lrow .t{font-family:"NeoDunggeunmo",var(--f-serif);font-weight:400;color:#fff3c4}
+.listmode .lrow .k{color:#ff8a4a}
+.listmode section.info{background:var(--lm-card);border:0;box-shadow:0 0 0 3px #141414,0 0 0 8px #ff4d1c,0 0 30px 6px rgba(255,80,28,.3);margin:40px 8px 0}
+.listmode section.info h3{color:#ff8a4a}
+.listmode section.info .report a{color:#ffb36b}
 
 /* detail modal */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px)}
@@ -373,6 +397,80 @@ dl.spec dd{margin:0}
 .t-prompt #pgMsg{color:#ffff55}
 .cur{font-style:normal;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+
+/* cinema detail: the modal is a lit lightbox, the title a white marquee plate, the review form an admission ticket */
+.drawer{--bg:#0d0908;--surface:#1a1210;--fg:#f6ead4;--muted:#c4ab8c;--line:rgba(255,160,110,.22);color-scheme:dark;color:#f6ead4;background:#0d0908;padding:0;border:10px solid #ff4d1c;border-radius:6px;outline:2px solid #ffb98a;outline-offset:-7px;box-shadow:0 0 0 1px #7a1a06,0 0 30px 4px rgba(255,80,28,.6),0 0 110px 24px rgba(255,80,28,.22),0 40px 80px -20px #000}
+.win-title{height:auto;gap:10px;padding:10px 10px 10px 14px;background:#f6f4ee;color:#141414;font-family:var(--f-display);font-size:13px;letter-spacing:.14em;border-bottom:3px solid #141414;position:relative;margin-bottom:14px}
+.win-title::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 9px 7px,#fff6d8 0 2.5px,rgba(255,200,120,.55) 3.5px,transparent 6px) 0 0/18px 14px repeat-x;filter:drop-shadow(0 0 4px rgba(255,170,80,.8));animation:bulbRun 1.6s steps(2) infinite}
+@keyframes bulbRun{50%{background-position:9px 0}}
+.wt-ic{width:22px;height:22px;border-radius:50%;background:#d8281e;box-shadow:none;color:#f6f4ee;display:grid;place-items:center;font-weight:900;font-size:11px;letter-spacing:0}
+.wt-t{flex:none;font-weight:700;color:#d8281e}
+.wt-now{flex:1;min-width:0;font-family:var(--f-serif);font-style:italic;font-weight:700;letter-spacing:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt-btns button{width:30px;height:30px;border-radius:50%;background:#141414;color:#f6f4ee;font-size:18px;box-shadow:none}
+.wt-btns button:hover{background:#d8281e}
+.wt-btns button:active{box-shadow:none}
+.win-body{background:radial-gradient(ellipse 80% 40% at 50% 0,rgba(255,110,50,.12),transparent 70%),#0d0908;margin:0;padding:24px 30px 0;box-shadow:none;scrollbar-color:#ff5a24 #1a1210}
+.win-body::-webkit-scrollbar-track{background:#1a1210}.win-body::-webkit-scrollbar-thumb{background:#ff5a24}
+.win-status{gap:0;padding:0;background:#f6f4ee;color:#141414;border-top:3px solid #141414;font-size:12px;letter-spacing:.06em}
+.win-status span{box-shadow:none;padding:6px 12px;border-left:2px dashed #141414}
+.win-status span:first-child{border-left:0}
+.drawer .ver-wrap{padding:14px}
+.drawer .poster{outline:none;box-shadow:0 0 0 8px #0a0a0c,0 0 0 14px #ff4d1c,0 0 0 15px #7a1a06,0 0 26px 14px rgba(255,80,28,.4)}
+.drawer .dr-hero h2{font-family:"Bagel Fat One",var(--f-display);font-weight:400;letter-spacing:0;line-height:1.2;color:#fff3c4;text-shadow:0 0 8px rgba(255,122,58,.9),0 0 24px rgba(255,77,28,.6)}
+.drawer .dr-hero .o{color:#c4ab8c}
+.drawer .stars{color:#ffc247}.drawer .stars .off{color:rgba(255,255,255,.16)}
+.drawer .avg b{color:#fff3c4}
+.drawer dl.spec{background:#15100d;border:1px solid rgba(255,138,74,.35);border-radius:4px;padding:16px 18px}
+.drawer dl.spec dt{font-family:"NeoDunggeunmo",var(--f-osd);color:#ff8a4a}
+.drawer h3{font-family:"NeoDunggeunmo",var(--f-body);color:#ffb36b;letter-spacing:.08em}
+.drawer h3::before{content:"●";color:#ff4d1c;margin-right:8px;text-shadow:0 0 8px #ff4d1c}
+.drawer h3{justify-content:flex-start}.drawer h3 small{margin-left:auto}
+.drawer .win-body p{color:#eadcc4}
+.drawer .scene{border-left:3px solid #ff4d1c;color:#fff3c4}
+.drawer .wishbtn,.drawer .tags button,.drawer .ver-tabs button,.drawer .more button{box-shadow:none;font-family:"NeoDunggeunmo",var(--f-body)}
+.drawer .tags button,.drawer .ver-tabs button{background:transparent;color:#ffb36b;border:1px solid rgba(255,138,74,.6);border-radius:999px}
+.drawer .tags button:hover{background:#ff4d1c;color:#fff;border-color:#ff4d1c}
+.drawer .ver-tabs button[aria-selected="true"],.drawer .ver-tabs button:active{background:#ff4d1c;color:#fff;border-color:#ff4d1c;box-shadow:none}
+.drawer .ver-nav{border-radius:50%;background:#141414;color:#fff3c4;box-shadow:0 0 0 2px #ff4d1c}
+.drawer .rv{background:#f6f1e4;color:#1a1a1a;border:0;border-left:5px solid #d8281e;border-radius:3px}
+.drawer .rv p{color:#2a1a10}
+.drawer .rv-h .tag.me{border-color:#1a1a1a;color:#1a1a1a}
+.drawer .rv-h .del{color:#7a5a3a}
+.drawer .rv-h .stars{color:#d8281e}.drawer .rv-h .stars .off{color:#d9c6a0}
+.drawer .reviews .empty{color:#c4ab8c}
+.drawer .wishbtn{background:#ff4d1c;color:#fff;border-radius:4px;font-size:16px;box-shadow:0 0 18px rgba(255,80,28,.55)}
+.drawer .wishbtn:hover{background:#ff6a34}
+.drawer .wishbtn[aria-pressed="true"],.drawer .wishbtn:active{background:#141414;color:#ffb36b;box-shadow:inset 0 0 0 2px #ff4d1c}
+.drawer .more{background:linear-gradient(to bottom,transparent,#0d0908 55%)}
+.drawer .more button{background:#141414;color:#ffb36b;border:1px solid #ff4d1c;border-radius:999px}
+.drawer .term .gt-note{color:#7a5a3a;margin:0;padding:0 24px 16px;font-size:12px}
+.term{margin-top:20px;border:0;box-shadow:none;background:#f3e6c8;color:#2a1a10;border-radius:6px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.term-head{background:#d8281e;color:#fff3c4;font-size:13px;letter-spacing:.1em;padding:8px 20px}
+.term-scr{background:transparent;color:#2a1a10;font-family:var(--f-body);padding:16px 24px 14px;border-top:2px dashed rgba(42,26,16,.35)}
+.term-scr p{color:#2a1a10}
+.drawer .term-scr p{color:#2a1a10}
+.term-scr .t-dim{color:#7a5a3a;font-size:14px}
+.term-scr .t-y{color:#d8281e;font-weight:700}
+.t-line{color:rgba(42,26,16,.3);letter-spacing:-.1em}
+.t-row label,.t-row>span:first-child{color:#8a3a10;font-family:"NeoDunggeunmo",var(--f-body);width:76px}
+.term input,.term textarea{color:#2a1a10;border-bottom:1px dashed #8a6a48}
+.term input::placeholder,.term textarea::placeholder{color:#a88a68}
+.term input:focus,.term textarea:focus{background:rgba(255,255,255,.55)}
+.term .lcd-stars button{color:#d9c6a0;font-size:22px}
+.term .lcd-stars button.on{color:#d8281e}
+.term .codes{color:#7a5a3a}
+.term .codes button{color:#2a1a10;border:1px solid #c9a87a;border-radius:999px;padding:0 8px}
+.term .codes button:hover{background:#2a1a10;color:#f3e6c8}
+.t-menu button{color:#2a1a10;border:1px solid #2a1a10;border-radius:4px;padding:4px 14px;font-family:"NeoDunggeunmo",var(--f-body)}
+.t-menu button[type="submit"]{background:#d8281e;border-color:#d8281e;color:#fff}
+.t-menu button:hover,.t-menu button:focus-visible{background:#2a1a10;color:#f3e6c8}
+.t-menu #pgCount{color:#7a5a3a}
+.t-prompt{min-height:1.6em;margin-top:6px!important}
+.t-prompt #pgMsg{color:#d8281e;font-weight:700}
+@media (prefers-reduced-motion:reduce){.win-title::after,.listmode .lm-head::after{animation:none}}
+@media (max-width:560px){.win-body{padding:16px 14px 0}.drawer{border-width:7px}}
 
 /* scroll cue */
 .more{position:sticky;bottom:0;margin:22px -32px 0;padding:30px 0 14px;text-align:center;background:linear-gradient(to bottom,transparent,var(--bg) 55%);pointer-events:none}
@@ -1054,8 +1152,7 @@ function openItem(id,keep){
   const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",ln:null,eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
   dr.innerHTML=`
-    <div class="win-title"><span class="wt-ic" aria-hidden="true"></span><span class="wt-t">${esc(v.t)}.txt - 작품 정보</span><span class="wt-btns"><button type="button" tabindex="-1" aria-hidden="true">_</button><button type="button" tabindex="-1" aria-hidden="true">□</button><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
-    <div class="win-menu" aria-hidden="true"><span><u>파</u>일(F)</span><span><u>편</u>집(E)</span><span><u>보</u>기(V)</span><span><u>도</u>움말(H)</span></div>
+    <div class="win-title"><span class="wt-ic" aria-hidden="true">R</span><span class="wt-t">REWIND 2K</span><span class="wt-now">Now Showing</span><span class="wt-btns"><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
     <div class="win-body" id="winBody">
     <div class="dr-hero${v._src&&v._asp>.85?" land":""}"><div class="ver-wrap" id="verWrap">${poster(v)}${vs.length>1?`<button type="button" class="ver-nav prev" data-ver="${S.ver-1}" aria-label="이전 버전 포스터">‹</button><button type="button" class="ver-nav next" data-ver="${S.ver+1}" aria-label="다음 버전 포스터">›</button>`:""}</div><div>
       ${vs.length>1?`<div class="ver-tabs" role="tablist" aria-label="나라별 버전">${vs.map((o,i)=>`<button type="button" role="tab" aria-selected="${i===S.ver}" data-ver="${i}">${o.c} ${o.y}</button>`).join("")}</div>`:""}
@@ -1075,26 +1172,25 @@ function openItem(id,keep){
     <ul class="reviews">${all.map(r=>`<li class="rv"><div class="rv-h"><span class="who">${esc(r.n)}</span>${starStr(r.r)}<span class="tag me">내 후기</span>${r.mine?`<button type="button" class="del" data-del="${r.ts}">삭제</button>`:""}</div><p>${esc(r.t)}</p></li>`).join("")||`<li class="empty">아직 후기가 없습니다. 아래에서 첫 후기를 남겨 주세요.</li>`}</ul>
     <button class="wishbtn" type="button" id="wishBtn" aria-pressed="${on}">${on?"♥ 찜한 작품":"♡ 찜하기"}</button>
     <form class="term" id="pager" novalidate aria-label="후기 작성">
-      <div class="term-head"><span>■ 통신 에뮬레이터</span><span>접속됨 · 14400bps</span></div>
+      <div class="term-head"><span>ADMIT ONE · 관객 한 줄 평</span><span>No. ${String(hashStr(x.t)%1000000).padStart(6,"0")}</span></div>
       <div class="term-scr">
-        <p class="t-dim">ATDT 01410 … CONNECT 14400</p>
-        <p>REWIND 2K 통신망에 오신 것을 환영합니다.</p>
-        <p class="t-y">[감상평 게시판] 《${esc(x.t)}》 · 글 ${all.length}개</p>
+        <p class="t-dim">상영이 끝났어요. 불이 켜지기 전에 한 줄 남겨 주세요.</p>
+        <p class="t-y">상영작 《${esc(x.t)}》 · 후기 ${all.length}개</p>
         <p class="t-line" aria-hidden="true">────────────────────────────────</p>
-        <div class="t-row"><label for="pgName">대화명 &gt;</label><input id="pgName" maxlength="12" placeholder="닉네임 (예: 별빛소녀)" value="${esc(draft.n)}"></div>
-        <div class="t-row"><span>별점&nbsp;&nbsp; &gt;</span><span class="lcd-stars" role="radiogroup" aria-label="별점 선택">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${PAGER.stars===i}" aria-label="${i}점" data-star="${i}" class="${i<=PAGER.stars?"on":""}">★</button>`).join("")}</span></div>
-        <div class="t-row top"><label for="pgText">내용&nbsp;&nbsp; &gt;</label><textarea id="pgText" rows="3" maxlength="80" placeholder="이 작품, 그때 어땠나요?">${esc(draft.t)}</textarea></div>
+        <div class="t-row"><label for="pgName">관객명</label><input id="pgName" maxlength="12" placeholder="닉네임 (예: 별빛소녀)" value="${esc(draft.n)}"></div>
+        <div class="t-row"><span>별점</span><span class="lcd-stars" role="radiogroup" aria-label="별점 선택">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${PAGER.stars===i}" aria-label="${i}점" data-star="${i}" class="${i<=PAGER.stars?"on":""}">★</button>`).join("")}</span></div>
+        <div class="t-row top"><label for="pgText">한 줄 평</label><textarea id="pgText" rows="3" maxlength="80" placeholder="이 작품, 그때 어땠나요?">${esc(draft.t)}</textarea></div>
         <div class="codes" aria-label="특수문자 넣기"><span>특수문자:</span><button type="button" data-code="^^">^^</button><button type="button" data-code="ㅠㅠ">ㅠㅠ</button><button type="button" data-code="♡">♡</button><button type="button" data-code="ㅋㅋ">ㅋㅋ</button><button type="button" data-code="(*^^*)">(*^^*)</button></div>
         <p class="t-line" aria-hidden="true">────────────────────────────────</p>
-        <div class="t-menu"><button type="submit">[1] 글 올리기</button><button type="button" id="pgClear">[2] 다시 쓰기</button><span id="pgCount">${draft.t.length}/80</span></div>
-        <p class="t-prompt">선택 &gt; <span id="pgMsg" aria-live="polite"></span><i class="cur" aria-hidden="true">_</i></p>
+        <div class="t-menu"><button type="submit">후기 남기기</button><button type="button" id="pgClear">다시 쓰기</button><span id="pgCount">${draft.t.length}/80</span></div>
+        <p class="t-prompt"><span id="pgMsg" aria-live="polite"></span></p>
       </div>
       <p class="gt-note">후기는 이 브라우저에만 저장됩니다.</p>
     </form>
     <div class="more" id="more"><button type="button" id="moreBtn"><i>▼</i> 아래에 별점 · 후기 · 후기 쓰기가 있어요</button></div>
     <div class="dr-end"></div>
     </div>
-    <div class="win-status"><span>${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><span>후기 ${all.length}개</span><span>REWIND 2K</span></div>`;
+    <div class="win-status"><span>${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><span>후기 ${all.length}개</span><span>REWIND 2K CINEMA</span></div>`;
   dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
   const wb=$("#winBody");wb.scrollTop=prevScroll;wb.addEventListener("scroll",updateMore,{passive:true});
   if(!keep)$("#closeDr").focus({preventScroll:true});
