@@ -922,7 +922,7 @@ function wallpaperCanvas(){
 /* inner wall: a plain deep red, quiet so the eye stays on the posters */
 function deepRedCanvas(){
   const W=128,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  g.fillStyle="#6a0a18";g.fillRect(0,0,W,H);
+  g.fillStyle="#4a0510";g.fillRect(0,0,W,H);
   for(let k=0;k<14;k++){const x=Math.random()*W;g.strokeStyle=`rgba(${Math.random()<.5?"30,0,4":"150,24,40"},${.03+Math.random()*.05})`;g.lineWidth=2+Math.random()*4;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
   grain(g,W,H,.015);return c;
 }
@@ -990,7 +990,7 @@ function initGallery3D(){
   G.haloTex=haloTexture();G.haloMat=new THREE.MeshBasicMaterial({map:G.haloTex,color:0xffc46b,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   G.frameMat=new THREE.MeshLambertMaterial({color:0xc9a25a});
   G.glowMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:glowTexture(),color:0xff9a48,transparent:true,opacity:.36,depthWrite:false,blending:THREE.AdditiveBlending});G.caseMat=new THREE.MeshLambertMaterial({color:0x1a0d08});
-  G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(wallpaperCanvas(),Math.round(circ/.9),1)});
+  G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(deepRedCanvas(),Math.round(circ/1.6),2)});
   G.woodMat=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(woodCanvas(true),Math.round(circ/1.1),1)});
   G.trimMat=new THREE.MeshLambertMaterial({color:0x1f060d,side:THREE.DoubleSide});
   G.walnutMat=new THREE.MeshLambertMaterial({color:0xffffff,map:repTex(woodCanvas(false),1,1)});
@@ -1069,7 +1069,7 @@ function buildWall(){
   const band=new THREE.Mesh(new THREE.CylinderGeometry(RB,RB,BT,240,1,true),G.panelMat);band.position.y=BT/2;G.group.add(band);
   const cap=new THREE.Mesh(new THREE.RingGeometry(RB-.06,R,240),G.trimMat);cap.rotation.x=-Math.PI/2;cap.position.y=BT;G.group.add(cap);
   const ring=(r,h,y,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,240,1,true),mat);m.position.y=y;G.group.add(m)};
-  const WH=.42;ring(RB-.012,WH,WH/2,G.woodMat);ring(RB-.02,.06,WH+.03,G.trimMat);ring(RB-.02,.1,BT-.05,G.trimMat);ring(RB-.015,.05,.025,G.trimMat);
+  ring(RB-.02,.1,BT-.05,G.trimMat);
   const geoH=new THREE.PlaneGeometry(1,1),geoL=new THREE.CylinderGeometry(.035,.035,1,12),geoS=new THREE.BoxGeometry(.05,.05,.22);
   /* each poster sits in a glowing cinema lightbox; the plate under it names the title */
   const lightbox=(g,x,w,h,py,a)=>{
