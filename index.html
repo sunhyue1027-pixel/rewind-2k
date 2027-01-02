@@ -1057,7 +1057,6 @@ function buildWall(){
   disposeGroup();
   const list=T.filter(byRegion).sort((a,b)=>a.y-b.y||a.ord-b.ord);
   const items=list.map(x=>({x}));
-  items.push({end:true});
   const dims=x=>{const asp=x._src?x._asp:PW/PH;let w=PW,h=PH;if(asp>.85){w=asp>=1.3?2.9:2.2*Math.sqrt(asp);h=w/asp}return [w,h]};
   items.forEach(it=>{it.fw=it.x?dims(it.x)[0]+LB.side*2:1.35*1.45});
   const RBm=R-.35,total=items.reduce((a,it)=>a+it.fw,0),gapM=(2*Math.PI*RBm-total)/items.length;
