@@ -475,6 +475,10 @@ dl.spec dd{margin:0}
 @media (prefers-reduced-motion:reduce){.win-title::after,.listmode .lm-head::after{animation:none}}
 @media (max-width:560px){.win-body{padding:16px 14px 0}.drawer{border-width:7px}}
 
+/* no header plate: only the close button floats over the top-right corner */
+.drawer .win-title{position:absolute;top:12px;right:14px;z-index:5;height:auto;padding:0;margin:0;background:none;border:0}
+.drawer .win-title::after{display:none}
+.drawer .wt-btns button{box-shadow:0 0 0 2px #ff4d1c,0 4px 10px rgba(0,0,0,.5)}
 /* scroll cue */
 .more{position:sticky;bottom:0;margin:22px -32px 0;padding:30px 0 14px;text-align:center;background:linear-gradient(to bottom,transparent,var(--bg) 55%);pointer-events:none}
 .more button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);background:var(--bg);border-radius:999px;padding:5px 14px;font-family:var(--f-serif);font-size:13px}
@@ -1171,7 +1175,7 @@ function openItem(id,keep){
   const vs=[{...x,c:"한국"},...(x.versions||[]).map(o=>({...x,versions:null,s:"",ln:null,eps:null,...o}))];
   if(!keep)S.ver=0;S.ver=Math.min(S.ver||0,vs.length-1);const v=vs[S.ver];
   dr.innerHTML=`
-    <div class="win-title"><span class="wt-ic" aria-hidden="true">R</span><span class="wt-t">REWIND 2K</span><span class="wt-now">Now Showing</span><span class="wt-btns"><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
+    <div class="win-title"><span class="wt-btns"><button type="button" id="closeDr" aria-label="닫기">×</button></span></div>
     <div class="win-body" id="winBody">
     <div class="dr-hero${v._src&&v._asp>.85?" land":""}"><div class="ver-wrap" id="verWrap">${poster(v)}${vs.length>1?`<button type="button" class="ver-nav prev" data-ver="${S.ver-1}" aria-label="이전 버전 포스터">‹</button><button type="button" class="ver-nav next" data-ver="${S.ver+1}" aria-label="다음 버전 포스터">›</button>`:""}</div><div>
       ${vs.length>1?`<div class="ver-tabs" role="tablist" aria-label="나라별 버전">${vs.map((o,i)=>`<button type="button" role="tab" aria-selected="${i===S.ver}" data-ver="${i}">${o.c} ${o.y}</button>`).join("")}</div>`:""}
