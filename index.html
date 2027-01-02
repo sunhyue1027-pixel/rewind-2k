@@ -217,7 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .listmode .yhead b{color:#c4561f;-webkit-text-stroke:0;text-shadow:3px 3px 0 rgba(232,169,59,.55)}
 .listmode .yhead::after{content:"";display:block;width:64px;height:10px;margin-top:12px;background:linear-gradient(#7a3b1e 0 2px,transparent 2px 4px,#e0662b 4px 6px,transparent 6px 8px,#e8a93b 8px 10px)}
 .listmode .grid.g3{gap:34px 26px}
-.listmode .card .lbox{display:block;padding:10px 10px 0;background:#0a0a0c;border:10px solid #ff4d1c;border-radius:4px;box-shadow:inset 0 0 0 2px #1a0806,0 0 0 2px #ffb98a inset,0 0 0 1px #7a1a06,0 0 18px 2px rgba(255,80,28,.65),0 0 60px 10px rgba(255,80,28,.28);transition:transform .25s ease,box-shadow .25s ease}
+.listmode .card .lbox{display:block;padding:10px;background:#0a0a0c;border:10px solid #ff4d1c;border-radius:4px;box-shadow:inset 0 0 0 2px #1a0806,0 0 0 2px #ffb98a inset,0 0 0 1px #7a1a06,0 0 18px 2px rgba(255,80,28,.65),0 0 60px 10px rgba(255,80,28,.28);transition:transform .25s ease,box-shadow .25s ease}
 .listmode .card .lbox .poster{box-shadow:none}
 .listmode .card:hover .lbox{transform:translateY(-4px);box-shadow:inset 0 0 0 2px #1a0806,0 0 0 2px #ffb98a inset,0 0 0 1px #7a1a06,0 0 26px 4px rgba(255,90,32,.8),0 0 80px 16px rgba(255,90,32,.35)}
 .listmode .card:hover .poster{transform:none}
@@ -771,7 +771,7 @@ function renderList(){
   const out=$("#out");
   if(!list.length){out.innerHTML=`<p class="empty">${S.wishOnly?"아직 찜한 작품이 없습니다. 작품을 열고 '찜하기'를 눌러 보세요.":"조건에 맞는 작품이 없습니다. 지역이나 컬렉션 필터를 해제해 보세요."}</p>`}
   else if(S.view==="gallery"){
-    const card=x=>`<button class="card" type="button" data-id="${x.id}"><span class="lbox">${poster(x)}<span class="np" aria-hidden="true"><i>R</i>REWIND 2K<em>Now Showing</em></span></span><span class="plq"><span class="n">${esc(x.t)}</span><span class="m">${yrLabel(x)} · ${esc(x.by.replace("감독 ",""))}</span></span></button>`;
+    const card=x=>`<button class="card" type="button" data-id="${x.id}"><span class="lbox">${poster(x)}</span><span class="plq"><span class="n">${esc(x.t)}</span><span class="m">${esc(x.by.replace("감독 ",""))}</span></span></button>`;
     const yrs=[...new Set(list.map(x=>x.y))];
     const yq=y=>QUOTES[y]?`<figure class="yq"><q>${esc(QUOTES[y][0])}</q><small>— ${esc(qSrc(y))}</small></figure>`:"";
     out.innerHTML=yrs.map(y=>{return `<section class="yband"><div class="yhead"><b>${y}</b></div><div class="grid g3">${list.filter(x=>x.y===y).map(card).join("")}</div>${yq(y)}</section>`}).join("");
@@ -859,7 +859,7 @@ function hallCanvas(h){
   return c;
 }
 /* cinema lightbox: glowing red-orange case, black mat, white "now showing" plate with the title */
-const LB={side:.24,top:.52,plate:.36,bot:.6,ppm:260};
+const LB={side:.24,top:.52,plate:.36,bot:.48,ppm:260};
 function lightboxCanvas(x,w,h){
   const k=LB.ppm,fw=w+LB.side*2,fh=h+LB.top+LB.bot,W=Math.round(fw*k),H=Math.round(fh*k);
   const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
@@ -884,16 +884,12 @@ function lightboxCanvas(x,w,h){
   const py=Math.round((LB.top+h+.08)*k),ph=Math.round(LB.plate*k*.62),px=Math.round(band+.1*k),pw=W-px*2;
   g.fillStyle="#f6f4ee";g.fillRect(px,py,pw,ph);g.strokeStyle="#1a1a1a";g.lineWidth=3;g.strokeRect(px+4,py+4,pw-8,ph-8);
   const cy=py+ph/2;g.textBaseline="middle";
-  g.fillStyle="#d8281e";g.beginPath();g.arc(px+ph*.55,cy,ph*.26,0,Math.PI*2);g.fill();
-  g.fillStyle="#f6f4ee";g.font=`900 ${Math.round(ph*.26)}px Unbounded, sans-serif`;g.textAlign="center";g.fillText("R",px+ph*.55,cy+1);
-  g.textAlign="right";g.fillStyle="#d8281e";g.font=`italic 700 ${Math.round(ph*.34)}px 'Gowun Batang', serif`;const yr=String(yrLabel(x));g.fillText(yr,px+pw-ph*.35,cy);
-  const yw=g.measureText(yr).width;
-  g.textAlign="left";g.fillStyle="#1a1a1a";let fs=Math.round(ph*.46);const room=pw-ph*1.15-yw-ph*.6;
+  const by=x.by.replace("감독 ","");g.textAlign="right";g.fillStyle="#8a1a1a";g.font=`italic 700 ${Math.round(ph*.34)}px 'Gowun Batang', serif`;g.fillText(by,px+pw-ph*.35,cy);
+  const bw=g.measureText(by).width;
+  g.textAlign="left";g.fillStyle="#1a1a1a";let fs=Math.round(ph*.46);const room=pw-ph*.7-bw-ph*.5;
   do{g.font=`700 ${fs}px 'Gowun Batang', serif`;fs-=2}while(g.measureText(x.t).width>room&&fs>14);
   let t=x.t;while(g.measureText(t).width>room&&t.length>2)t=t.slice(0,-2)+"…";
-  g.fillText(t,px+ph*1.05,cy+1);
-  g.textAlign="center";g.fillStyle="rgba(255,236,210,.9)";g.font=`500 ${Math.round(.07*k)}px Unbounded, sans-serif`;
-  g.fillText("NOW SHOWING",W/2,py+ph+(H-band-py-ph)/2);
+  g.fillText(t,px+ph*.35,cy+1);
   return c;
 }
 function glowTexture(){
@@ -1213,7 +1209,7 @@ function openItem(id,keep){
     <div class="more" id="more"><button type="button" id="moreBtn"><i>▼</i> 아래에 별점 · 후기 · 후기 쓰기가 있어요</button></div>
     <div class="dr-end"></div>
     </div>
-    <div class="win-status"><span>${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><span>후기 ${all.length}개</span><span>REWIND 2K CINEMA</span></div>`;
+    <div class="win-status"><span>${x.k==="drama"?"TV 드라마":"극장 영화"} · ${vs.length>1?v.c:regOf(x)}</span><span>후기 ${all.length}개</span></div>`;
   dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#scrim").classList.add("open");
   const wb=$("#winBody");wb.scrollTop=prevScroll;wb.addEventListener("scroll",updateMore,{passive:true});
   if(!keep)$("#closeDr").focus({preventScroll:true});
