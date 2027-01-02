@@ -893,16 +893,6 @@ function lightboxCanvas(x,w,h){
   g.fillText("NOW SHOWING",W/2,py+ph+(H-band-py-ph)/2);
   return c;
 }
-function sconceCanvas(){
-  const W=256,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  const gold=g.createLinearGradient(0,0,W,H);gold.addColorStop(0,"#fbe3a0");gold.addColorStop(.45,"#c89232");gold.addColorStop(.6,"#f3d27a");gold.addColorStop(1,"#8a5a16");
-  g.save();g.shadowColor="#ffd690";g.shadowBlur=30;g.fillStyle="#fff1cc";g.beginPath();g.moveTo(40,120);g.arc(128,120,88,Math.PI,0);g.closePath();g.fill();g.restore();
-  g.strokeStyle="rgba(140,90,20,.7)";g.lineWidth=4;for(let k=1;k<6;k++){const a=Math.PI+k*Math.PI/6;g.beginPath();g.moveTo(128,120);g.lineTo(128+Math.cos(a)*88,120+Math.sin(a)*88);g.stroke()}
-  g.fillStyle=gold;g.fillRect(30,118,196,14);g.fillRect(64,132,128,12);g.fillRect(98,144,60,12);
-  g.beginPath();g.moveTo(108,156);g.lineTo(148,156);g.lineTo(136,236);g.lineTo(120,236);g.closePath();g.fill();
-  g.beginPath();g.arc(128,240,12,0,Math.PI*2);g.fill();
-  return c;
-}
 function glowTexture(){
   const c=document.createElement("canvas");c.width=256;c.height=320;const g=c.getContext("2d");
   g.shadowColor="#fff";g.shadowBlur=46;g.fillStyle="#fff";g.fillRect(58,58,140,204);g.shadowBlur=80;g.fillRect(58,58,140,204);
@@ -922,8 +912,8 @@ function grain(g,W,H,a){for(let k=0;k<W*H/40;k++){g.fillStyle=Math.random()<.5?`
 /* poster wall: smooth, plain honey-walnut wood so the posters carry the colour */
 function wallpaperCanvas(){
   const W=128,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  g.fillStyle="#7c0a1c";g.fillRect(0,0,W,H);
-  for(let k=0;k<26;k++){const x=4+Math.random()*(W-8);g.strokeStyle=`rgba(${Math.random()<.5?"36,0,6":"186,34,52"},${.06+Math.random()*.1})`;g.lineWidth=1+Math.random()*2.5;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+3,H*.35,x-3,H*.65,x,H);g.stroke()}
+  g.fillStyle="#3c040e";g.fillRect(0,0,W,H);
+  for(let k=0;k<26;k++){const x=4+Math.random()*(W-8);g.strokeStyle=`rgba(${Math.random()<.5?"22,0,4":"128,20,36"},${.06+Math.random()*.1})`;g.lineWidth=1+Math.random()*2.5;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+3,H*.35,x-3,H*.65,x,H);g.stroke()}
   grain(g,W,H,.025);return c;
 }
 function woodCanvas(panels){
@@ -989,7 +979,6 @@ function initGallery3D(){
   const ceil=new THREE.Mesh(new THREE.CircleGeometry(R,120),G.ceilMat);ceil.rotation.x=Math.PI/2;ceil.position.y=CEIL;scene.add(ceil);
   G.haloTex=haloTexture();G.haloMat=new THREE.MeshBasicMaterial({map:G.haloTex,color:0xffc46b,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   G.frameMat=new THREE.MeshLambertMaterial({color:0xc9a25a});
-  G.sconceMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sconceCanvas()),transparent:true});G.upMat=new THREE.MeshBasicMaterial({map:G.haloTex,color:0xffb060,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending});
   G.glowMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:glowTexture(),color:0xff9a48,transparent:true,opacity:.36,depthWrite:false,blending:THREE.AdditiveBlending});G.caseMat=new THREE.MeshLambertMaterial({color:0x1a0d08});
   G.panelMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(wallpaperCanvas(),Math.round(circ/.9),1)});
   G.woodMat=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide,map:repTex(woodCanvas(true),Math.round(circ/1.1),1)});
@@ -1002,7 +991,7 @@ function initGallery3D(){
   G.pillarMat=new THREE.MeshLambertMaterial({color:0xffffff,map:repTex(woodCanvas(true),Math.round(2*Math.PI*PILLAR/1.1),4)});
   const pillar=new THREE.Mesh(new THREE.CylinderGeometry(PILLAR,PILLAR,CEIL,160,1,false),G.pillarMat);pillar.position.y=CEIL/2;scene.add(pillar);
   G.pedMat=new THREE.MeshLambertMaterial({color:0xffffff});G.glassMat=new THREE.MeshBasicMaterial({color:0xddeeff,transparent:true,opacity:.16,depthWrite:false});
-  [G.sconceMat,G.upMat,G.glowMat,G.caseMat,G.haloMat,G.frameMat,G.panelMat,G.woodMat,G.trimMat,G.walnutMat,G.brassMat,G.bulbMat,G.pedMat,G.glassMat].forEach(m=>m.userData.keep=true);
+  [G.glowMat,G.caseMat,G.haloMat,G.frameMat,G.panelMat,G.woodMat,G.trimMat,G.walnutMat,G.brassMat,G.bulbMat,G.pedMat,G.glassMat].forEach(m=>m.userData.keep=true);
   applyTheme();
   G.theta=0;G.target=0;G.ray=new THREE.Raycaster();G.ptr=new THREE.Vector2();
   buildWall();
@@ -1023,7 +1012,7 @@ function showGuide(){
 function applyTheme(){
   if(!G.scene)return;
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const c=dark?{wall:0x8a7a6a,panel:0x7a6a5a,floor:0x8a7a72,ceil:0x807060,fog:0x170308,halo:.75,amb:.12,hemi:.5,wood:0x8a7a6a,frame:0x5a5048}:{wall:0xffffff,panel:0xffffff,floor:0xffffff,ceil:0xffffff,fog:0x360610,halo:.6,amb:.3,hemi:.9,wood:0xffffff,frame:0x7a6a60};
+  const c=dark?{wall:0x8a7a6a,panel:0x8a7a6a,floor:0x8a7a72,ceil:0x807060,fog:0x170308,halo:.75,amb:.12,hemi:.5,wood:0x8a7a6a,frame:0x5a5048}:{wall:0xffffff,panel:0xffffff,floor:0xffffff,ceil:0xffffff,fog:0x360610,halo:.6,amb:.3,hemi:.9,wood:0xffffff,frame:0x7a6a60};
   const L=(m,h)=>m.setHex(h).convertSRGBToLinear();L(G.wallMat.color,c.wall);L(G.panelMat.color,c.panel);L(G.floorMat.color,c.floor);L(G.ceilMat.color,c.ceil);L(G.scene.fog.color,c.fog);L(G.woodMat.color,c.wood);L(G.pillarMat.color,c.wood);L(G.walnutMat.color,c.frame);G.haloMat.opacity=c.halo;G.amb.intensity=c.amb;G.hemi.intensity=c.hemi;
   G.renderer.setClearColor(c.fog);
   const shade=(hx,k)=>{const r=(hx>>16)&255,g=(hx>>8)&255,b=hx&255;return (Math.round(r*k)<<16)|(Math.round(g*k)<<8)|Math.round(b*k)};
@@ -1094,17 +1083,6 @@ function buildWall(){
     }
     G.group.add(g);
   });
-  addSconces();
-}
-function addSconces(){
-  const RB=R-.35,n=G.items.length,geo=new THREE.PlaneGeometry(1,1);
-  for(let i=0;i<n;i++){
-    const a0=G.angs[i],a1=i+1<n?G.angs[i+1]:G.angs[0]+Math.PI*2,a=-(a0+a1)/2;
-    const g=new THREE.Group();g.position.set(Math.cos(a)*RB,0,Math.sin(a)*RB);g.lookAt(0,0,0);
-    const up=new THREE.Mesh(geo,G.upMat);up.rotation.z=Math.PI;up.scale.set(1.5,2.6,1);up.position.set(0,3.02+1.2,.03);up.renderOrder=1;g.add(up);
-    const sc=new THREE.Mesh(geo,G.sconceMat);sc.scale.set(.56,.56,1);sc.position.set(0,2.9,.06);sc.renderOrder=2;g.add(sc);
-    G.group.add(g);
-  }
 }
 const wrapA=a=>{const t=Math.PI*2;return ((a%t)+t)%t};
 const clampI=i=>{const n=G.items.length;return ((i%n)+n)%n};
